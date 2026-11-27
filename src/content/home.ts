@@ -3,7 +3,7 @@ export const homeContent = {
     kicker: "Islamabad · Data Science · Software systems",
     title: "I build software and data systems.",
     introduction:
-      "a Data Science student with a strong C++ foundation. I work across data, databases, and product software.",
+      "a Data Science student and an occasional open-source contributor. I have a strong C++ foundation and work across data, databases, and product software.",
     primaryAction: "See selected work",
     currentLabel: "Currently",
     current:

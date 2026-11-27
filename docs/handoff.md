@@ -256,7 +256,7 @@ override the source of truth or this live implementation map.
 
 ## Open source showcase
 
-The homepage Open source section follows the current-role strip and features
+The homepage Open source section follows Selected Work and Experience and features
 the first three entries from `/open-source`, a static showcase of merged public
 upstream pull requests. Edit the ranked list and verification date in
 `src/content/open-source.ts`. Each repository, PR number, scope, and status is

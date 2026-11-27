@@ -146,6 +146,8 @@ export default function Home() {
                 <a
                   className="text-link"
                   href={`https://github.com/${repository}/pull/${pull}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`Merged PR #${pull} in ${repository}`}
                 >
                   Merged PR #{pull} <span aria-hidden="true">↗</span>

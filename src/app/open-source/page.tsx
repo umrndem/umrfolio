@@ -29,7 +29,11 @@ export default function OpenSourcePage() {
               <article>
                 <p className="oss__repository">{repository}</p>
                 <h2>
-                  <a href={`https://github.com/${repository}/pull/${pull}`}>
+                  <a
+                    href={`https://github.com/${repository}/pull/${pull}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {title} <span aria-hidden="true">↗</span>
                   </a>
                 </h2>

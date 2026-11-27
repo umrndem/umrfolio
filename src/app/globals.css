@@ -3365,7 +3365,7 @@ svg {
 }
 
 .oss__entry a span,
-.oss__status[data-status="Merged"] {
+.oss__status {
   color: var(--color-brand-emphasis);
 }
 

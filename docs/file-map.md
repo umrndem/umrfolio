@@ -27,6 +27,7 @@ framework files are intentionally not documented line by line.
 | `src/content/profile.ts` | Name, location, email, education, socials, portrait, résumé | Updating identity, contact, education, public profile media | Must agree with source of truth; referenced assets must exist in `public/` |
 | `src/content/acknowledgements.ts` | Approved public names/labels, acknowledgements, privacy states, order, and closing copy | Adding, editing, anonymizing, reordering, or removing an acknowledgement | Follow `docs/acknowledgements.md`; never infer entries from private notes |
 | `src/content/navigation.ts` | Header links and canonical homepage section IDs | Adding/removing a top-level homepage section | Page/footer IDs consume `sectionIds`; validation rejects unknown targets |
+| `src/content/open-source.ts` | Ranked public upstream PRs and verification date | Refreshing the open source showcase | Verify scope and status against each linked PR |
 | `src/content/home.ts` | Hero, range explanation, work heading, experience, approach, about, footer copy | Normal homepage copy updates | Keep factual claims evidence-backed; acknowledgements have their own module |
 | `src/content/projects.ts` | Project order, prominence, visibility, cards, case studies, core/deployment/integration tags, repository links, media | Any project update | `projects` is the publication-safe filtered export; never bypass it in routes. Homepage order also drives next-project links and positional card surfaces. |
 | `src/content/project-surfaces.ts` | Positional lead-red opacity scale and ink | Changing the Selected Work surface scale or ink rules | Surfaces are positional; never key colors to project names |
@@ -44,6 +45,7 @@ framework files are intentionally not documented line by line.
 | `src/app/acknowledgements/page.tsx` | Dedicated editorial acknowledgement page and metadata | Changing acknowledgement presentation or route metadata | Render only approved fields from `src/content/acknowledgements.ts` |
 | `src/app/work/[slug]/page.tsx` | Every project case-study route and route metadata | Case-study presentation or route-level metadata changes | Routes derive only from filtered `projects` |
 | `src/app/opengraph-image.tsx` | Default generated social preview | Social-image composition changes | Values must stay public-safe; palette hex values mirror the CSS identity |
+| `src/app/open-source/page.tsx` | Ranked open source showcase and metadata | Changing showcase presentation or metadata | List is maintained in `src/content/open-source.ts` |
 | `src/app/sitemap.ts` | `/sitemap.xml` | Public route rules change | Must continue excluding hidden/confidential work |
 | `src/app/robots.ts` | `/robots.txt` | Crawler policy or sitemap location changes | Do not treat robots as access control |
 | `src/app/icon.svg` | Browser favicon | Identity mark changes | This is an App Router metadata asset, not a `public/icons/` file |

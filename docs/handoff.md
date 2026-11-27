@@ -253,3 +253,13 @@ public/private-sanitized project route in both themes.
 
 Historical discovery/evidence documents remain useful inputs, but they do not
 override the source of truth or this live implementation map.
+
+## Open source showcase
+
+Selected Work links to `/open-source`, a static showcase of public
+upstream pull requests. Edit the ranked list and verification date in
+`src/content/open-source.ts`. Each repository, PR number, scope, and status is
+repository-verified from the public GitHub record. Rank by technical scope
+and upstream acceptance, with substantive open work and documentation also
+included. Skip administrative entries, coursework, and closed unmerged PRs.
+Recheck GitHub status when updating the list.

@@ -7,6 +7,8 @@ export const sectionIds = {
   contact: "contact",
 } as const;
 
+export const openSourceLink = { label: "Open source", href: "/open-source" };
+
 export const primaryNavigation = [
   { label: "Work", href: `/#${sectionIds.work}` },
   { label: "Approach", href: `/#${sectionIds.approach}` },

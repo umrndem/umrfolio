@@ -33,6 +33,7 @@ project metadata, navigation, or frequently edited homepage copy.
 │   │   ├── layout.tsx              global shell and metadata
 │   │   ├── page.tsx                homepage composition
 │   │   ├── acknowledgements/       dedicated acknowledgement route
+│   │   ├── open-source/           ranked upstream PR showcase
 │   │   ├── work/[slug]/page.tsx    generated case-study route
 │   │   ├── globals.css             tokens and all visual styling
 │   │   ├── opengraph-image.tsx     generated social preview
@@ -64,6 +65,7 @@ RootLayout
 │   ├── foundation
 │   └── SiteFooter                 contact form + socials
 ├── /acknowledgements              approved public thanks
+├── /open-source                   ranked upstream pull requests
 │   ├── editorial introduction and praise
 │   ├── privacy-safe acknowledgement entries
 │   ├── restrained return link
@@ -215,7 +217,8 @@ The generated favicon and default Open Graph image use App Router files under
 `site-settings.ts` supplies global title and descriptions. `layout.tsx` builds
 global Metadata, project and acknowledgement routes declare route-specific
 metadata, and `opengraph-image.tsx` renders the shared social image. `sitemap.ts`
-includes the homepage, acknowledgements, and only published project routes.
+includes the homepage, acknowledgements, open source showcase, and published
+project routes.
 `robots.ts` points crawlers to that sitemap.
 
 `getSiteUrl()` in `src/content/site-settings.ts` supplies the production

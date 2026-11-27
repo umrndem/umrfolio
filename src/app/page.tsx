@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { ProjectCard } from "@/components/ProjectCard";
 import { RangeLine } from "@/components/RangeLine";
@@ -7,7 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { StructuredData } from "@/components/StructuredData";
 import { TypingHeadline } from "@/components/TypingHeadline";
 import { homeContent } from "@/content/home";
-import { sectionIds } from "@/content/navigation";
+import { openSourceLink, sectionIds } from "@/content/navigation";
 import { profile, socialLinks } from "@/content/profile";
 import { getProjectSurfaceAssignment } from "@/content/project-surfaces";
 import { projects } from "@/content/projects";
@@ -84,6 +85,9 @@ export default function Home() {
             note={homeContent.work.note}
           />
         </Reveal>
+        <Link className="text-link oss__home-link" href={openSourceLink.href}>
+          View open source contributions <span aria-hidden="true">↗</span>
+        </Link>
         <div className="project-list">
           {projects.map((project, index) => {
             const surface = getProjectSurfaceAssignment(index, projects.length);

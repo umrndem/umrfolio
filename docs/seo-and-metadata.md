@@ -13,6 +13,7 @@ is no separate SEO CMS or duplicated route catalogue.
 | Metadata composition and homepage canonical | `src/app/layout.tsx` |
 | Project title/description/canonical/Open Graph | `src/app/work/[slug]/page.tsx`, using `projects.ts` |
 | Acknowledgement metadata/canonical | `src/app/acknowledgements/page.tsx` |
+| Open source metadata/canonical | `src/app/open-source/page.tsx` |
 | Default social image | `src/app/opengraph-image.tsx` |
 | Social-image alt text | `src/content/site-settings.ts` |
 | Favicon | `src/app/icon.svg` |
@@ -79,6 +80,7 @@ is intentional: do not create a more impressive hidden SEO claim.
 
 - Homepage: `/`
 - Acknowledgements: `/acknowledgements`
+- Open source: `/open-source`
 - Project page: `/work/<project.slug>`
 
 `metadataBase` resolves these against `NEXT_PUBLIC_SITE_URL`.

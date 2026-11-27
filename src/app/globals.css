@@ -3275,3 +3275,127 @@ svg {
     forced-color-adjust: none;
   }
 }
+
+.oss__home-link {
+  margin-bottom: 1.25rem;
+}
+
+.oss {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding-inline: var(--page-edge);
+  padding-bottom: var(--section-space);
+}
+
+.oss__hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  padding-block: clamp(3rem, 8vw, 8rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.oss__hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 8.3vw, 8.25rem);
+  line-height: 0.93;
+  letter-spacing: -0.075em;
+}
+
+.oss__hero p {
+  max-width: 32ch;
+  margin: 0 0 1rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+.oss__list-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.25rem;
+}
+
+.oss__list-heading h2,
+.oss__list-heading p {
+  margin: 0;
+}
+
+.oss__list-heading p,
+.oss__repository,
+.oss__status {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono), var(--font-mono-fallback);
+  font-size: 0.78rem;
+}
+
+.oss__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oss__entry article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr) auto;
+  gap: 0.4rem 1.5rem;
+  align-items: baseline;
+  padding: 1.1rem clamp(0.75rem, 2vw, 1.75rem);
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.oss__entry h3,
+.oss__entry p {
+  margin: 0;
+}
+
+.oss__entry h3 {
+  font-size: clamp(1.05rem, 1.75vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.oss__entry a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.oss__entry a span,
+.oss__status[data-status="Merged"] {
+  color: var(--color-brand-emphasis);
+}
+
+.oss__entry:nth-child(-n + 3) {
+  background: var(--color-surface-maroon);
+}
+
+.oss__entry:first-child article {
+  border-top: 3px solid var(--color-brand-primary);
+}
+
+.oss__summary {
+  grid-column: 2;
+  grid-row: 2;
+  max-width: 60ch;
+  color: var(--color-text-secondary);
+}
+
+.oss__entry:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 760px) {
+  .oss__hero,
+  .oss__entry article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oss__summary {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

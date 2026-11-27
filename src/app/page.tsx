@@ -9,6 +9,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { TypingHeadline } from "@/components/TypingHeadline";
 import { homeContent } from "@/content/home";
 import { openSourceLink, sectionIds } from "@/content/navigation";
+import { featuredContributions } from "@/content/open-source";
 import { profile, socialLinks } from "@/content/profile";
 import { getProjectSurfaceAssignment } from "@/content/project-surfaces";
 import { projects } from "@/content/projects";
@@ -60,6 +61,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="oss-feature" aria-labelledby="oss-feature-title">
+        <h2 id="oss-feature-title">{openSourceLink.label}</h2>
+        <ol className="oss-feature__list" role="list">
+          {featuredContributions.map(([repository, pull, title, summary]) => (
+            <li key={`${repository}#${pull}`}>
+              <article>
+                <p className="oss-feature__repository">{repository}</p>
+                <h3>{title}</h3>
+                <p className="oss-feature__summary">{summary}</p>
+                <a
+                  className="text-link"
+                  href={`https://github.com/${repository}/pull/${pull}`}
+                  aria-label={`Merged PR #${pull} in ${repository}`}
+                >
+                  Merged PR #{pull} <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ol>
+        <Link className="text-link" href={openSourceLink.href}>
+          View all merged contributions <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+
       <section className="range-section" aria-labelledby="range-title">
         <Reveal className="range-section__intro">
           <div>
@@ -85,9 +111,6 @@ export default function Home() {
             note={homeContent.work.note}
           />
         </Reveal>
-        <Link className="text-link oss__home-link" href={openSourceLink.href}>
-          View open source contributions <span aria-hidden="true">↗</span>
-        </Link>
         <div className="project-list">
           {projects.map((project, index) => {
             const surface = getProjectSurfaceAssignment(index, projects.length);

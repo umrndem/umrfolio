@@ -256,7 +256,8 @@ override the source of truth or this live implementation map.
 
 ## Open source showcase
 
-Selected Work links to `/open-source`, a static showcase of merged public
+The homepage Open source section follows the current-role strip and features
+the first three entries from `/open-source`, a static showcase of merged public
 upstream pull requests. Edit the ranked list and verification date in
 `src/content/open-source.ts`. Each repository, PR number, scope, and status is
 repository-verified from the public GitHub record. Rank by technical scope

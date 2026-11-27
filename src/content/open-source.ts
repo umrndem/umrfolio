@@ -14,16 +14,22 @@ type Contribution = readonly [
 // Repository-verified against the linked public GitHub pull requests on 2026-11-27.
 export const contributions: readonly Contribution[] = [
   [
-    "apache/sedona-db",
-    1596,
-    "Skip hidden columns in table previews",
-    "Uses the schema and display width to skip columns that table previews would hide. An integration test checks the projected scan and compares its output with the full-batch preview.",
-  ],
-  [
     "apache/datafusion-spark",
     373,
-    "Implement Spark-compatible find_in_set",
-    "Adds Spark-compatible string coercion and an integer return type to find_in_set. SQL regression cases cover nulls, implicit casts and mixed string layouts.",
+    "Bring Spark’s find_in_set behavior to DataFusion",
+    "Matched Spark’s string coercion and integer return type, with SQL regression tests for nulls, implicit casts, and mixed string layouts.",
+  ],
+  [
+    "gonum/gonum",
+    2137,
+    "Fix a rounding error in Gonum’s dot product",
+    "Keeps the intermediate dot product in double precision until the final result, with regression tests for rounding, cancellation, and empty inputs.",
+  ],
+  [
+    "apache/sedona-db",
+    1596,
+    "Scan fewer columns for the same table preview",
+    "Skips columns the preview would hide. An integration test checks that the scan requests fewer columns and the preview stays the same.",
   ],
   [
     "apache/arrow-go",
@@ -32,14 +38,14 @@ export const contributions: readonly Contribution[] = [
     "Sorts dictionary and data page encoding statistics before writing Parquet metadata. A round-trip test checks the order, so equivalent metadata no longer varies with Go map iteration.",
   ],
   [
-    "gonum/gonum",
-    2137,
-    "Fix Sdsdot rounding and zero-length behavior",
-  ],
-  [
     "xtensor-stack/xsimd",
     1460,
     "Fix real power special cases",
+  ],
+  [
+    "sinonjs/fake-timers",
+    617,
+    "Fix perf_hooks.performance.now while fake timers are installed",
   ],
   [
     "apache/arrow-nanoarrow",
@@ -70,11 +76,6 @@ export const contributions: readonly Contribution[] = [
     "apache/hamilton",
     1821,
     "Keep calendar dates and durations out of datetime stats",
-  ],
-  [
-    "sinonjs/fake-timers",
-    617,
-    "Fix perf_hooks.performance.now while fake timers are installed",
   ],
   [
     "chartist-js/chartist",
@@ -137,3 +138,5 @@ export const contributions: readonly Contribution[] = [
     "Fix monthdisplay section in the sample configuration",
   ],
 ];
+
+export const featuredContributions = contributions.slice(0, 3);

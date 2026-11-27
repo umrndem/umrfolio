@@ -23,30 +23,24 @@ export default function OpenSourcePage() {
           <p>Upstream work across data systems, numerical computing, visualization, and developer tools.</p>
         </header>
 
-        <section aria-labelledby="contributions-title">
-          <div className="oss__list-heading">
-            <h2 id="contributions-title">Selected contributions</h2>
-            <p>{contributions.length} merged pull requests · Verified {openSourcePage.statusDate}</p>
-          </div>
-          <ol className="oss__list" role="list">
-            {contributions.map(([repository, pull, title, summary]) => (
-              <li className="oss__entry" key={`${repository}#${pull}`}>
-                <article>
-                  <p className="oss__repository">{repository}</p>
-                  <h3>
-                    <a href={`https://github.com/${repository}/pull/${pull}`}>
-                      {title} <span aria-hidden="true">↗</span>
-                    </a>
-                  </h3>
-                  {summary && <p className="oss__summary">{summary}</p>}
-                  <p className="oss__status">
-                    Merged <span aria-hidden="true">·</span> PR #{pull}
-                  </p>
-                </article>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <ol className="oss__list" role="list">
+          {contributions.map(([repository, pull, title, summary]) => (
+            <li className="oss__entry" key={`${repository}#${pull}`}>
+              <article>
+                <p className="oss__repository">{repository}</p>
+                <h2>
+                  <a href={`https://github.com/${repository}/pull/${pull}`}>
+                    {title} <span aria-hidden="true">↗</span>
+                  </a>
+                </h2>
+                <p className="oss__summary">{summary}</p>
+                <p className="oss__status">
+                  Merged <span aria-hidden="true">·</span> PR #{pull}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
       <SiteFooter />
     </main>

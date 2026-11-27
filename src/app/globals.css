@@ -3380,21 +3380,6 @@ svg {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
 }
 
-.oss__list-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1.5rem;
-  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.25rem;
-}
-
-.oss__list-heading h2,
-.oss__list-heading p {
-  margin: 0;
-}
-
-.oss__list-heading p,
 .oss__repository,
 .oss__status {
   color: var(--color-text-secondary);
@@ -3403,7 +3388,7 @@ svg {
 }
 
 .oss__list {
-  margin: 0;
+  margin: clamp(1.75rem, 4vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -3418,12 +3403,12 @@ svg {
   overflow-wrap: anywhere;
 }
 
-.oss__entry h3,
+.oss__entry h2,
 .oss__entry p {
   margin: 0;
 }
 
-.oss__entry h3 {
+.oss__entry h2 {
   font-size: clamp(1.05rem, 1.75vw, 1.4rem);
   line-height: 1.2;
   letter-spacing: -0.025em;

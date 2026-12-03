@@ -10,7 +10,7 @@ type Contribution = readonly [
   summary: string,
 ];
 
-// Repository-verified against the linked public GitHub pull requests on 2026-11-27.
+// Repository-verified against the linked public GitHub pull requests on 2026-12-03.
 export const contributions: readonly Contribution[] = [
   [
     "apache/datafusion-spark",
@@ -29,6 +29,36 @@ export const contributions: readonly Contribution[] = [
     1596,
     "Scan fewer columns for the same table preview",
     "Skips columns the preview would hide. An integration test checks that the scan requests fewer columns and the preview stays the same.",
+  ],
+  [
+    "apache/druid",
+    20976,
+    "Preserve filter semantics after left joins",
+    "Keeps the original post-join filter alongside the pushed-down predicate so unmatched rows do not slip through stacked left joins.",
+  ],
+  [
+    "apache/arrow-go",
+    1709,
+    "Bound temporary buffers in the Arrow CSV writer",
+    "Formats default columns in reusable row chunks to avoid retaining record-sized string buffers. Custom converters still receive complete columns.",
+  ],
+  [
+    "xarray-contrib/xarray-spatial",
+    3770,
+    "Correct initial bearings in geodesic surface direction",
+    "Calculates the initial great-circle bearing to the selected target, with regression coverage at high latitudes and across the antimeridian.",
+  ],
+  [
+    "StingraySoftware/stingray",
+    1029,
+    "Keep partially exposed bins when rebinning light curves",
+    "Adds an opt-in exposure threshold so short good-time intervals can contribute to output bins. Preserves the existing default behavior.",
+  ],
+  [
+    "apache/arrow-nanoarrow",
+    1044,
+    "Cache strings read from R’s ALTREP vectors",
+    "Retains strings after their first read and reuses them during materialization, avoiding repeated conversion across garbage collections.",
   ],
   [
     "apache/arrow-go",
@@ -121,6 +151,42 @@ export const contributions: readonly Contribution[] = [
     "Keeps the chart action-menu icon fully opaque when the user requests higher contrast.",
   ],
   [
+    "apache/arrow-go",
+    1696,
+    "Return errors for invalid Arrow union imports",
+    "Validates imported union data and returns a regular invalid-input error when validation fails.",
+  ],
+  [
+    "apache/arrow-nanoarrow",
+    1038,
+    "Distinguish stream completion from reader errors",
+    "Tracks end-of-stream separately so an input callback error is propagated instead of being treated as successful stream completion.",
+  ],
+  [
+    "nonstd-lite/expected-lite",
+    89,
+    "Support const and volatile values in expected-lite",
+    "Fixes construction of qualified C++ values and adds compile-time regression coverage for construction and emplacement.",
+  ],
+  [
+    "pimutils/khal",
+    1512,
+    "Find search terms split across iCalendar lines",
+    "Unfolds continuation lines during search so words and URLs split across physical lines can still match.",
+  ],
+  [
+    "xtensor-stack/xsimd",
+    1464,
+    "Make xsimd’s pkg-config metadata architecture-independent",
+    "Removes an unused library directory from the header-only package’s metadata and verifies that consumer flags stay the same.",
+  ],
+  [
+    "apache/maven-compiler-plugin",
+    1222,
+    "Run the multi-release toolchain test on Maven 4",
+    "Updates JDK selection so the integration test exercises Java 8 base classes and Java 17 classes in the packaged multi-release JAR.",
+  ],
+  [
     "apache/sedona-db",
     1608,
     "Include Python methods in the table of contents",
@@ -143,6 +209,18 @@ export const contributions: readonly Contribution[] = [
     635,
     "Add B015 and B017 usage examples",
     "Adds runnable examples for discarded comparisons and overly broad exception assertions in pytest.",
+  ],
+  [
+    "PyCQA/flake8-bugbear",
+    656,
+    "Add B014 and B019 usage examples",
+    "Shows how to avoid redundant exception types and how a cached instance method can keep objects alive.",
+  ],
+  [
+    "PyCQA/flake8-bugbear",
+    654,
+    "Add B036 and B040 usage examples",
+    "Shows how to re-raise BaseException after cleanup and preserve an exception’s added note when re-raising.",
   ],
   [
     "chaijs/chai",

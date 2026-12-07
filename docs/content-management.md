@@ -148,6 +148,14 @@ contact CTA remains the ending of the primary flow. Page hierarchy, faith-panel
 role, list presentation, closing copy, and tone rules live in
 `docs/acknowledgements.md`.
 
+The approved open-source mentor entry is exported as
+`openSourceMentorAcknowledgement` from the same content module. It appears in
+the acknowledgement list and above the merged PRs on `/open-source`; edit the
+shared object to update both placements together.
+To remove this acknowledgement, remove its entry from the list and its aside
+and import from `src/app/open-source/page.tsx`, then delete the shared export and
+update `docs/acknowledgements.md`.
+
 ## Update the résumé
 
 1. Confirm the PDF is approved for public download and contains no private

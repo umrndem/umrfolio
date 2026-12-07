@@ -24,6 +24,19 @@ not a place to infer new relationships from private notes.
 | 3 | My brother | Someone to rise for | limited | user-verified, 25 July 2026 |
 | 4 | Ammaar Ahmed | Technical anchor | public | user-verified, 25 July 2026 |
 | 5 | Abdullah Khan | Identity design | public | user-verified, 25 July 2026 |
+| 6 | Ma’am Azka Atiq | Open-source mentorship | public | user-verified, 7 December 2026 |
+
+On 7 December 2026, Umar explicitly approved naming his teacher Ma’am Azka
+Atiq (spelled A-Z-K-A, A-T-I-Q) and thanking her for encouraging him to begin
+contributing to open source and mentoring him along the way. The approved scope
+includes the personal significance of that encouragement, without attributing
+authorship or review of individual PRs to her.
+
+The entry is exported as `openSourceMentorAcknowledgement` from
+`src/content/acknowledgements.ts` and reused above the merged-PR list on
+`/open-source`. Edit that shared object to keep both pages consistent. Public copy:
+
+> For encouraging me to start contributing to open source and mentoring me along the way. That first push meant a lot to me.
 
 ## Privacy meanings
 
@@ -61,7 +74,9 @@ Return link targets `/#work` (“Back to the work”).
    contribution.
 5. To anonymize an entry, replace its public display/context with approved
    indirect wording and set `privacy: "anonymous"`.
-6. To remove someone, delete the public entry and update this record.
+6. To remove someone, delete the public entry and update this record. For
+   `openSourceMentorAcknowledgement`, also remove the `/open-source` aside and
+   its import before deleting the shared export so both placements are removed.
 7. Run `npm run validate:content` and `npm run check`.
 
 Acknowledgements must not be generated automatically from repository history,

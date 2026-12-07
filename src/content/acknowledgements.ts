@@ -1,5 +1,15 @@
 import type { Acknowledgement } from "./types";
 
+export const openSourceMentorAcknowledgement = {
+  id: "azka-atiq",
+  publicDisplayName: "Ma’am Azka Atiq",
+  relationshipLabel: "Open-source mentorship",
+  acknowledgement:
+    "For encouraging me to start contributing to open source and mentoring me along the way. That first push meant a lot to me.",
+  privacy: "public",
+  order: 6,
+} as const satisfies Acknowledgement;
+
 export const acknowledgementsPage = {
   eyebrow: "Acknowledgements",
   /** Fixed display lines for the hero heading. */
@@ -56,6 +66,7 @@ export const acknowledgementsPage = {
       privacy: "public",
       order: 5,
     },
+    openSourceMentorAcknowledgement,
   ] satisfies readonly Acknowledgement[],
   closing:
     "Thank you for being part of my life and work.",

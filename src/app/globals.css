@@ -3380,6 +3380,36 @@ svg {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
 }
 
+.oss__acknowledgement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  gap: 0.75rem 1.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.oss__acknowledgement h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.oss__mentor-context,
+.oss__mentor-copy {
+  color: var(--color-text-secondary);
+}
+
+.oss__mentor-context {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+}
+
+.oss__mentor-copy {
+  max-width: 65ch;
+  margin: 0;
+}
+
 .oss__repository,
 .oss__status {
   color: var(--color-text-secondary);
@@ -3445,6 +3475,7 @@ svg {
 
 @media (max-width: 760px) {
   .oss__hero,
+  .oss__acknowledgement,
   .oss__entry article {
     grid-template-columns: minmax(0, 1fr);
   }

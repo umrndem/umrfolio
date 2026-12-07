@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
+import { openSourceMentorAcknowledgement } from "@/content/acknowledgements";
 import { openSourceLink } from "@/content/navigation";
 import { contributions, openSourcePage } from "@/content/open-source";
 
@@ -22,6 +23,20 @@ export default function OpenSourcePage() {
           <h1>Open source<br />contributions</h1>
           <p>Upstream work across data systems, numerical computing, visualization, and developer tools.</p>
         </header>
+
+        <aside className="oss__acknowledgement" aria-labelledby="open-source-mentor">
+          <div>
+            <h2 id="open-source-mentor">
+              {openSourceMentorAcknowledgement.publicDisplayName}
+            </h2>
+            <p className="oss__mentor-context">
+              {openSourceMentorAcknowledgement.relationshipLabel}
+            </p>
+          </div>
+          <p className="oss__mentor-copy">
+            {openSourceMentorAcknowledgement.acknowledgement}
+          </p>
+        </aside>
 
         <ol className="oss__list" role="list">
           {contributions.map(([repository, pull, title, summary]) => (

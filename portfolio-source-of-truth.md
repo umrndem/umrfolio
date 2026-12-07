@@ -4,7 +4,7 @@ Canonical human-provided identity and project facts for Muhammad Umar Nadeem’s
 portfolio. Live content in `src/content/` must stay within these boundaries.
 Do not invent missing details. Prefer recording uncertainty over assumption.
 
-**Last updated:** 10 November 2026
+**Last updated:** 7 December 2026
 
 ## Evidence labels
 
@@ -174,6 +174,13 @@ explicitly approved by Umar on 25 July 2026:
 - brother: relationship label only, no name;
 - Ammaar Ahmed: full name approved as the main technical anchor, with brotherly guidance;
 - Abdullah Khan: full name approved for designing the U/N logo / identity mark.
+
+On 7 December 2026, Umar also explicitly approved **Ma’am Azka Atiq** (spelled
+A-Z-K-A, A-T-I-Q), his teacher, for public acknowledgement on the acknowledgements
+page and above the merged-PR list on the open-source page. She encouraged him to
+start contributing to open source and mentored him along the way; that initial
+encouragement meant a lot to him. These facts and the public name are
+**user-verified**. No authorship or review of individual PRs is attributed to her.
 
 These acknowledgements describe personal support and influence. They must not
 imply project authorship, employment, formal mentorship, or technical

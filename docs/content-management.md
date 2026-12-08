@@ -27,11 +27,11 @@ leave the claim out.
 | Content | File |
 |---|---|
 | Profile, contact, education, portrait, résumé, socials | `src/content/profile.ts` |
-| Header navigation and homepage anchors | `src/content/navigation.ts` |
+| Bottom navigation and homepage anchors | `src/content/navigation.ts` |
 | Homepage narrative, experience, approach, foundation, footer | `src/content/home.ts` |
 | Acknowledgement page copy, public display forms, privacy states, order | `src/content/acknowledgements.ts` |
 | Project cards, ordering, status, visibility, technologies, deployment, integrations, case studies, media | `src/content/projects.ts` |
-| Homepage card surface progression (positional red scale) | `src/content/project-surfaces.ts` |
+| Neutral project surfaces and visual tokens | `src/app/globals.css` |
 | Global title, descriptions, availability | `src/content/site-settings.ts` |
 
 Use these files instead of repeating a value in a component.
@@ -243,8 +243,8 @@ Project order is the order of objects in `allProjects`.
 - Move an entire object to reorder cards and next-project navigation.
 - Set `display: "featured"` for expanded featured-card treatment.
 - Set `display: "supporting"` for the quieter card treatment.
-- The first published card receives the strongest maroon treatment; ensure the
-  first entry is intentionally the lead story.
+- Keep the first entry intentionally the lead story. All cards use neutral
+  surfaces; order does not assign a color.
 
 Run the full project list after reordering to confirm the visual rhythm and
 next-project sequence.

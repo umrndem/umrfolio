@@ -10,6 +10,9 @@ framework files are intentionally not documented line by line.
 |---|---|---|---|
 | `README.md` | Repository entry, commands, editing map, privacy summary | Normal workflow or entry paths change | Detailed procedures that belong in `docs/` |
 | `AGENTS.md` | Rules and routing for coding agents | Agent constraints or required verification changes | Portfolio copy |
+| `PRODUCT.md` | Product context and user-approved visual commitments | Product scope or binding design constraints change | New portfolio facts or publication approvals |
+| `DESIGN.md` | Portable visual tokens and component guidance | The implemented design system changes | Factual portfolio content; runtime CSS belongs in `src/app/globals.css` |
+| `.impeccable/design.json` | Design-panel previews, motion, breakpoints, and metadata extending `DESIGN.md` | Regenerating `DESIGN.md` after visual-system changes | A competing token source or application behavior |
 | `portfolio-source-of-truth.md` | Canonical human-provided profile and factual boundaries | Umar explicitly corrects or approves facts | Inferred claims or implementation notes |
 | `.env.example` | Safe example for public deployment origin | A documented non-secret environment variable is added | Secret values or real credentials |
 | `package.json` | Runtime dependencies and developer commands | A command or justified dependency changes | Content or deployment secrets |
@@ -26,11 +29,10 @@ framework files are intentionally not documented line by line.
 |---|---|---|---|
 | `src/content/profile.ts` | Name, location, email, education, socials, portrait, résumé | Updating identity, contact, education, public profile media | Must agree with source of truth; referenced assets must exist in `public/` |
 | `src/content/acknowledgements.ts` | Approved public names/labels, acknowledgements, privacy states, order, and closing copy | Adding, editing, anonymizing, reordering, or removing an acknowledgement | Follow `docs/acknowledgements.md`; never infer entries from private notes |
-| `src/content/navigation.ts` | Header links and canonical homepage section IDs | Adding/removing a top-level homepage section | Page/footer IDs consume `sectionIds`; validation rejects unknown targets |
+| `src/content/navigation.ts` | Bottom-dock links and canonical homepage section IDs | Adding/removing a top-level homepage section | Page/footer IDs consume `sectionIds`; validation rejects unknown targets |
 | `src/content/open-source.ts` | Ranked public upstream PRs and verification date | Refreshing the open source showcase | Verify scope and status against each linked PR |
 | `src/content/home.ts` | Hero, range explanation, work heading, experience, approach, about, footer copy | Normal homepage copy updates | Keep factual claims evidence-backed; acknowledgements have their own module |
-| `src/content/projects.ts` | Project order, prominence, visibility, cards, case studies, core/deployment/integration tags, repository links, media | Any project update | `projects` is the publication-safe filtered export; never bypass it in routes. Homepage order also drives next-project links and positional card surfaces. |
-| `src/content/project-surfaces.ts` | Positional lead-red opacity scale and ink | Changing the Selected Work surface scale or ink rules | Surfaces are positional; never key colors to project names |
+| `src/content/projects.ts` | Project order, prominence, visibility, cards, case studies, core/deployment/integration tags, repository links, media | Any project update | `projects` is the publication-safe filtered export; never bypass it in routes. Homepage order also drives next-project links; neutral card surfaces do not depend on order. |
 | `src/content/technology-icons.ts` | Local SVG mapping for stack badges | Adding/changing a technology logo | Prefer exact display-name keys; validate files exist |
 | `src/content/site-settings.ts` | Global title, descriptions, availability label, site origin | Branding/metadata copy or deployment origin behavior changes | Default origin is `https://umrndem.com`; `NEXT_PUBLIC_SITE_URL` overrides it |
 | `src/content/types.ts` | Shared content model | A real rendering/content requirement needs a new field | Update validation and both content guides at the same time |
@@ -40,7 +42,7 @@ framework files are intentionally not documented line by line.
 
 | Path | Visible effect | Edit when | Relationships and cautions |
 |---|---|---|---|
-| `src/app/layout.tsx` | HTML shell, fonts, global metadata, pre-paint browser-state bootstraps, header, skip link, soft-nav scroll reset | Site-wide shell or metadata changes | Theme and logo bootstraps must remain before paint |
+| `src/app/layout.tsx` | HTML shell, fonts, global metadata, pre-paint theme bootstrap, static masthead, global bottom dock, skip link, soft-nav scroll reset | Site-wide shell or metadata changes | Theme bootstrap must remain before paint |
 | `src/app/page.tsx` | Homepage section composition | Adding/removing/reordering major sections | Normal copy belongs in `src/content/home.ts` |
 | `src/app/acknowledgements/page.tsx` | Dedicated editorial acknowledgement page and metadata | Changing acknowledgement presentation or route metadata | Render only approved fields from `src/content/acknowledgements.ts` |
 | `src/app/work/[slug]/page.tsx` | Every project case-study route and route metadata | Case-study presentation or route-level metadata changes | Routes derive only from filtered `projects` |
@@ -58,14 +60,14 @@ framework files are intentionally not documented line by line.
 
 | Path | Responsibility | Edit when | Keep out |
 |---|---|---|---|
-| `src/components/SiteHeader.tsx` | Shared mark, navigation, theme toggle, availability | Header structure changes | Duplicate navigation/contact data |
-| `src/components/PrimaryNav.tsx` | Client header nav; re-scrolls same-page anchors on repeat clicks | Primary-navigation behavior changes | Navigation labels/targets (`src/content/navigation.ts`) |
+| `src/components/SiteHeader.tsx` | Static mark, public identity/location, theme toggle | Header structure changes | Duplicate navigation/contact data |
+| `src/components/PrimaryNav.tsx` | Global floating bottom dock; current-section state and repeat anchor scrolling | Primary-navigation behavior changes | Navigation labels/targets (`src/content/navigation.ts`) |
 | `src/components/ScrollToTop.tsx` | Resets viewport to top on soft route changes; honors hash targets | Global soft-navigation scroll behavior | Homepage same-page hash clicks via `PrimaryNav` |
 | `src/components/CleanTrackingParams.tsx` | Strips `utm_*`/click-id query params from the address bar after load | Tracking-parameter handling changes | Functional query parameters |
 | `src/components/ScrollTopLink.tsx` | Link that also scrolls to top when the destination is already the current path | Same-path utility/footer links | Ordinary cross-route Links |
-| `src/components/LogoMark.tsx` | Interactive expandable logo and outside-tap collapse | Logo interaction changes | Brand colors and pre-paint persistence logic |
-| `src/components/TypingHeadline.tsx` | Accessible character reveal for the homepage headline | Hero typing behavior changes | Homepage copy |
-| `src/components/Reveal.tsx` | One-shot scroll entrance for headings and approach steps | Reveal timing or host element changes | Project-card choreography or ETS-style scrub scenes |
+| `src/components/LogoMark.tsx` | Logo expansion on hover or keyboard focus | Logo interaction changes | Brand colors and content-owned identity |
+| `src/components/TypingHeadline.tsx` | Legacy character-reveal component, no longer used by the homepage | Reusing or removing the legacy component | Homepage copy |
+| `src/components/Reveal.tsx` | Shared section wrappers; visible by default in the current CSS | Wrapper host element changes | Project-card choreography or ETS-style scrub scenes |
 | `src/components/SiteFooter.tsx` | Shared contact form shell, socials, optional résumé, acknowledgement utility link | Footer structure changes | Duplicate profile/social/acknowledgement content |
 | `src/components/ContactForm.tsx` | Client contact form posting to `/api/contact` | Form fields, status copy, or submission UX | Mail provider secrets or inbox logic |
 | `src/components/ThemeToggle.tsx` | Client-side theme switching and state accessibility | Theme interaction changes | Palette values |
@@ -81,7 +83,6 @@ framework files are intentionally not documented line by line.
 | Path | Responsibility | Edit when | Relationships |
 |---|---|---|---|
 | `src/systems/theme.ts` | Theme type, storage key, pre-paint bootstrap | Persistence or initial-theme logic changes | Used by layout and `ThemeToggle` |
-| `src/systems/logo-mark.ts` | Logo storage key and pre-paint expanded-state bootstrap | Logo persistence changes | Used by layout and `LogoMark` |
 | `src/lib/structured-data.ts` | Builds public Person JSON-LD | Structured-data fields change | Inputs come from profile/social/site settings |
 | `scripts/validate-content.ts` | CLI entry for content and asset checks | Validation inputs or file checks change | Runs through `npm run validate:content` and `npm test` |
 

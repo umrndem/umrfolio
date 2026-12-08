@@ -29,10 +29,9 @@ placed ahead of Snakinesis. Placement follows portfolio narrative and evidence:
 - DataPulse then carries the analytics / forecasting arc.
 - The financial pipeline closes as systems depth rather than a visual flagship.
 
-Project-card red→white (light) / red→near-black (dark) surfaces are **positional**:
-they follow homepage index and published count, not project names. Only the final
-visible card uses the near-white / deepest stop. See
-`src/content/project-surfaces.ts` and `docs/design-system.md`.
+Project panels use neutral surfaces in both themes. Narrative order and
+featured/supporting status do not assign colors; no surface scale needs updating
+when the published count changes. See `docs/design-system.md`.
 
 ## Flagship case studies
 

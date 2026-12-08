@@ -68,8 +68,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
           </div>
 
           <div className="case-study__title">
-            <p className="kicker">{project.eyebrow}</p>
             <h1>{project.title}</h1>
+            <p className="kicker">{project.eyebrow}</p>
             <p>{project.summary}</p>
           </div>
 

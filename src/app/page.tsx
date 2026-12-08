@@ -6,12 +6,10 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StructuredData } from "@/components/StructuredData";
-import { TypingHeadline } from "@/components/TypingHeadline";
 import { homeContent } from "@/content/home";
 import { openSourceLink, sectionIds } from "@/content/navigation";
 import { featuredContributions } from "@/content/open-source";
 import { profile, socialLinks } from "@/content/profile";
-import { getProjectSurfaceAssignment } from "@/content/project-surfaces";
 import { projects } from "@/content/projects";
 import {
   getSiteUrl,
@@ -27,13 +25,18 @@ export default function Home() {
     description: siteSettings.description,
   });
 
+  const headlineWords = homeContent.hero.title.split(" ");
+
   return (
     <main id="main-content" tabIndex={-1}>
       <StructuredData value={structuredData} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__copy">
-          <p className="kicker">{homeContent.hero.kicker}</p>
-          <TypingHeadline id="hero-title" text={homeContent.hero.title} />
+          <h1 id="hero-title">
+            <span>{headlineWords.slice(0, 2).join(" ")} </span>
+            <span>{headlineWords.slice(2, -2).join(" ")} </span>
+            <span className="hero__title-accent">{headlineWords.slice(-2).join(" ")}</span>
+          </h1>
           <p className="hero__intro">
             I’m {profile.shortName}, {homeContent.hero.introduction}
           </p>
@@ -52,6 +55,7 @@ export default function Home() {
           location={profile.location}
           placeholder={homeContent.hero.portraitPlaceholder}
         />
+        <p className="hero__coordinates">{homeContent.hero.kicker}</p>
       </section>
 
       <section className="current-section" aria-label={homeContent.hero.currentLabel}>
@@ -59,19 +63,6 @@ export default function Home() {
           <p>{homeContent.hero.currentLabel}</p>
           <p>{homeContent.hero.current}</p>
         </div>
-      </section>
-
-      <section className="range-section" aria-labelledby="range-title">
-        <Reveal className="range-section__intro">
-          <div>
-            <p className="kicker">{homeContent.range.kicker}</p>
-            <h2 id="range-title">{homeContent.range.title}</h2>
-          </div>
-        </Reveal>
-        <Reveal className="range-section__copy" delayMs={80}>
-          <p>{homeContent.range.description}</p>
-        </Reveal>
-        <RangeLine />
       </section>
 
       <section
@@ -87,23 +78,27 @@ export default function Home() {
           />
         </Reveal>
         <div className="project-list">
-          {projects.map((project, index) => {
-            const surface = getProjectSurfaceAssignment(index, projects.length);
-
-            return (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
-                featured={project.display === "featured"}
-                surfaceLevel={surface.level}
-                surfaceInk={surface.ink}
-                surfaceMode={surface.mode}
-                surfaceMixPercent={surface.mixPercent}
-              />
-            );
-          })}
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              featured={project.display === "featured"}
+            />
+          ))}
         </div>
+      </section>
+
+      <section className="range-section" aria-labelledby="range-title">
+        <Reveal className="range-section__intro">
+          <div>
+            <h2 id="range-title">{homeContent.range.title}</h2>
+            <p className="range-section__label">{homeContent.range.kicker}</p>
+          </div>
+        </Reveal>
+        <Reveal className="range-section__copy">
+          <p>{homeContent.range.description}</p>
+        </Reveal>
+        <RangeLine />
       </section>
 
       <section className="experience-section" aria-labelledby="experience-title">
@@ -174,8 +169,8 @@ export default function Home() {
           />
         </Reveal>
         <div className="approach-grid">
-          {homeContent.approach.steps.map((step, index) => (
-            <Reveal as="article" delayMs={index * 70} key={step.key}>
+          {homeContent.approach.steps.map((step) => (
+            <Reveal as="article" key={step.key}>
               <p className="approach-grid__number">{step.key}</p>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
@@ -184,7 +179,6 @@ export default function Home() {
           <Reveal
             as="article"
             className="approach-grid__statement"
-            delayMs={homeContent.approach.steps.length * 70}
           >
             <p className="kicker">{homeContent.approach.boundaryLabel}</p>
             <blockquote>{homeContent.approach.boundary}</blockquote>

@@ -36,3 +36,6 @@ data/processed/
 # Cloudflare Worker local secrets
 .dev.vars
 .dev.vars.*
+
+# Local visual-review captures
+.impeccable/review/

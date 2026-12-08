@@ -85,11 +85,10 @@ export default function AcknowledgementsPage() {
           aria-label="People acknowledged"
           className="acknowledgements__entries"
         >
-          {acknowledgementsPage.entries.map((entry, index) => (
+          {acknowledgementsPage.entries.map((entry) => (
             <Reveal
               as="article"
               className="acknowledgements__entry"
-              delayMs={index * 40}
               key={entry.id}
             >
               <span aria-hidden="true" className="acknowledgements__marker" />

@@ -44,8 +44,8 @@ Use this entire checklist before publishing a new project.
 - [ ] Three-to-five coherent `sections` with unique titles.
 - [ ] Public HTTPS `repositoryUrl` only if approved.
 - [ ] Object placed at intentional homepage/next-project position.
-- [ ] Positional card surface still progresses correctly for the new published
-      count (only the final card near-white; see `project-surfaces.ts`).
+- [ ] Neutral project panel remains readable in both themes; no positional
+      color assignment is required.
 - [ ] First published/featured treatment reviewed.
 
 ## 4. Media
@@ -83,8 +83,8 @@ Use this entire checklist before publishing a new project.
 - [ ] Technology labels sit on one badge line, wrapping cleanly only when the
       viewport is too narrow.
 - [ ] Secondary deployment/integration rows remain quieter than the core stack.
-- [ ] Logos remain readable on light, dark, and maroon card surfaces.
-- [ ] Maroon hierarchy remains balanced.
+- [ ] Logos remain readable on light and dark neutral project surfaces.
+- [ ] Solid maroon actions and the charcoal/neutral hierarchy remain balanced.
 - [ ] Reduced motion still preserves content.
 
 ## 7. Metadata and publication

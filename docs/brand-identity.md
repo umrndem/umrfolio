@@ -1,115 +1,76 @@
-# Brand identity — Clean leather maroon
+# Brand identity — Charcoal and maroon
 
-## Rationale
+## Direction
 
-Clean leather maroon is the portfolio’s major signature color. It connects the work’s technical seriousness with a confident editorial character and carries the material association of polished book leather without borrowing the speed, glow, saturation, or metallic cues of automotive and gaming identities.
+The user-approved December 2026 direction blends the portfolio’s existing U/N
+identity and maroon family with the restrained dark surfaces and bottom
+navigation of www.thealchemists.co. The portfolio retains its own content and approved
+assets. Reference imagery, copy, and commercial claims are not imported.
 
-Maroon is visible at first glance rather than reserved for tiny accents. The hero’s book-spine panel, selected section climates, lead project, primary actions, footer, labels, dividers, and active states establish a substantial maroon rhythm. Clean neutral surfaces continue to protect reading comfort and hierarchy. Near-black and grey remain structural rather than theatrical.
+Charcoal establishes the introduction, masthead, contact close, and floating
+dock. Neutral light or dark reading space carries project narratives. Solid
+maroon is concentrated in actions and evidence marks, with a lighter related
+accent on charcoal. Project backgrounds no longer fade through red tints.
 
-Light and dark modes use the same hierarchy rather than simple inversion:
+The distinguishing interaction is the shared bottom dock: it stays available
+while the visitor moves through the work, approach, background, and contact.
+Work/Approach and About/Contact flank the central U/N home mark.
+Large Space Grotesk headings provide contrast with Manrope prose and measured
+JetBrains Mono metadata. The existing outlined U/N mark remains recognizable.
 
-- clean neutral ground;
-- neutral primary typography;
-- strong maroon composition and active evidence;
-- pale or blackened maroon selected surfaces;
-- bright maroon endpoints;
-- restrained structural rules.
+## Core palette
 
-The visual balance targets approximately 35–45% maroon/red presence, 30–35% neutral surfaces, and 10–20% black, white, and grey structure. It is achieved compositionally rather than by painting every component red: strong maroon is concentrated in the hero, lead project, actions, and footer; soft maroon holds the range, about, selected cards, and case metadata; neutral space carries longer reading.
+`src/app/globals.css` is authoritative for every token and responsive rule.
 
-The existing technical range line remains the signature device. Its maroon span shows genuine project coverage, while its brighter maroon endpoint adds emphasis without introducing another accent family.
+| Role | Light | Dark |
+|---|---|---|
+| Page canvas, `--color-bg-primary` | `#f2f1ee` | `#151715` |
+| Secondary ground, `--color-bg-secondary` | `#ffffff` | `#1c1f1a` |
+| Panel, `--color-surface` | `#e9e8e4` | `#22251f` |
+| Hover panel, `--color-surface-hover` | `#e1e0dc` | `#2a2e25` |
+| Primary ink, `--color-text-primary` | `#191a19` | `#efefe8` |
+| Secondary ink, `--color-text-secondary` | `#545650` | `#bdc1b4` |
+| Muted ink, `--color-text-muted` | `#62645d` | `#a0a695` |
+| Brand text/marks, `--color-brand-primary` | `#b52b38` | `#e66a73` |
+| Filled action, `--color-brand-fill` | `#b52b38` | `#b52b38` |
+| Filled hover, `--color-brand-fill-hover` | `#962330` | `#962330` |
+| On-brand ink, `--color-on-brand` | `#ffffff` | `#ffffff` |
+| Focus, `--color-focus` | `#b52b38` | `#ed8990` |
 
-## Semantic palette
+The shared stage tokens are `--color-hero-bg: #151715`,
+`--color-hero-ink: #efefe8`, `--color-hero-muted: #b5b8ab`, and
+`--color-hero-accent: #e66a73`. The dock uses `--color-dock-bg: #22251f`
+with `--color-dock-ink: #efefe8` and a light active control. Footer controls
+use dedicated light text, placeholder, border, and error tokens against charcoal.
 
-### Light — paper
+The semantic token `--color-surface-maroon` is retained for existing consumers
+but now matches neutral `--color-surface`. No project-position color module
+remains.
 
-| Token | Value | Intended use |
-|---|---:|---|
-| `--color-bg-primary` | `#F8F5F6` | clean page ground |
-| `--color-bg-secondary` | `#FFFFFF` | lifted neutral ground |
-| `--color-surface` | `#F1ECEE` | quiet neutral material surfaces |
-| `--color-surface-hover` | `#F7EFF2` | quiet interactive response |
-| `--color-surface-maroon` | `#F2E3E8` | selected section and card climate |
-| `--color-text-primary` | `#1C191B` | headlines and body text |
-| `--color-text-secondary` | `#5F5559` | supporting prose |
-| `--color-text-muted` | `#766B70` | metadata and annotations |
-| `--color-brand-primary` | `#7B1E3A` | maroon identity and evidence marks |
-| `--color-brand-emphasis` | `#8C2344` | rich editorial emphasis |
-| `--color-brand-subtle` | `#F2E3E8` | pale maroon selected surface |
-| `--color-brand-deep` | `#5B1428` | deep leather-maroon structure |
-| `--color-brand-bright` | `#A12D50` | brighter maroon detail |
-| `--color-brand-fill` | `#7B1E3A` | major panels and interactive fills |
-| `--color-on-brand` | `#FFFFFF` | text on maroon fills |
-| `--color-support-accent` | `#A12D50` | range endpoint in the same color family |
-| `--color-structure` | `#1C191B` | structural near-black |
-| `--color-border` | `#D8CCD0` | ordinary rules |
-| `--color-border-emphasis` | `#B79CA5` | section boundaries |
-| `--color-focus` | `#A12D50` | keyboard focus |
+## Use and boundaries
 
-### Dark — ink
+- Preserve neutral reading surfaces and one solid maroon action family.
+- Do not add a red opacity progression, gradient text, saturated project fills,
+  background grid, or red image filter.
+- Keep publication status explicit in wording, independent of palette.
+- Keep profile and project imagery faithful to the approved originals.
+- Avoid copying the reference’s assets, identity, or factual claims.
+- Preserve the separate privacy boundaries for professional case studies and
+  personal acknowledgements.
 
-| Token | Value | Intended use |
-|---|---:|---|
-| `--color-bg-primary` | `#111113` | clean near-black canvas |
-| `--color-bg-secondary` | `#19191D` | lifted neutral ground |
-| `--color-surface` | `#1F1F23` | quiet neutral material surfaces |
-| `--color-surface-hover` | `#292329` | quiet interactive response |
-| `--color-surface-maroon` | `#241319` | blackened maroon section climate |
-| `--color-text-primary` | `#F4F1F2` | primary text |
-| `--color-text-secondary` | `#CEC5C8` | supporting prose |
-| `--color-text-muted` | `#A89DA1` | readable metadata |
-| `--color-brand-primary` | `#E18AA5` | accessible maroon text and marks |
-| `--color-brand-emphasis` | `#F0A8BD` | high-contrast editorial emphasis |
-| `--color-brand-subtle` | `#241319` | blackened maroon selected surface |
-| `--color-brand-deep` | `#5B1428` | deep leather-maroon structure |
-| `--color-brand-bright` | `#C94D72` | brighter maroon detail |
-| `--color-brand-fill` | `#8C2344` | major panels and interactive fills |
-| `--color-on-brand` | `#FFFFFF` | text on maroon fills |
-| `--color-support-accent` | `#C94D72` | range endpoint in the same color family |
-| `--color-structure` | `#0B0B0E` | structural near-black |
-| `--color-border` | `#3A3034` | ordinary rules |
-| `--color-border-emphasis` | `#65404B` | section boundaries |
-| `--color-focus` | `#F0A8BD` | keyboard focus |
+## Accessibility and themes
 
-Additional semantic tokens cover action text, links, selection, header translucency, availability status, and footer-specific contrast. Components consume these roles rather than raw color names.
+Both themes use semantic CSS roles and the existing pre-paint bootstrap. The
+masthead, hero, dock, and contact close keep their charcoal stage in both modes;
+reading surfaces respond to the selected theme. The theme control cycles
+system, light, and dark; a saved explicit choice wins over system preference.
 
-## Contrast and state rules
+Maintain WCAG AA contrast targets: ordinary text at least 4.5:1, large text and
+meaningful graphical boundaries at least 3:1. Verify actual foreground/background
+pairs, including dock active states, muted metadata, form placeholders, range
+marks, and focus rings. Existing historical palette ratios do not certify the
+new system. Reduced motion must leave all content visible.
 
-Verified contrast ratios against the primary ground:
-
-| Pair | Light | Dark |
-|---|---:|---:|
-| Primary text | `16.10:1` | `16.80:1` |
-| Secondary text | `6.61:1` | `11.18:1` |
-| Muted text | `4.72:1` | `7.19:1` |
-| Brand text | `9.28:1` | `7.53:1` |
-| Text on brand fill | `10.05:1` | `8.61:1` |
-| Focus against ground | `6.45:1` | `9.92:1` |
-
-Maroon never communicates a project state by itself; labels, hierarchy, and geometry carry the same information. Neutral hover states handle ordinary interaction. Maroon carries authorship, selection, progression, focus, meaningful action, and evidence boundaries.
-
-## Prohibited use
-
-- bright scarlet, racing red, neon red, or red glow;
-- pure-red surfaces against pure black;
-- metallic, carbon-fibre, glossy, or speed-line effects;
-- red treatment on every heading, link, card, icon, and border;
-- heavy red image filters;
-- multiple chart series distinguished only by nearby red values;
-- red motion flashes or light sweeps;
-- muddy burgundy, brown, rust, brick, or dried-blood tones;
-- adding accent colors that compete with maroon.
-
-## Theme behavior
-
-- The first visit follows `prefers-color-scheme`.
-- A manual light/dark choice persists in local storage.
-- A pre-paint bootstrap applies the saved or system theme before the interface renders.
-- Native `color-scheme`, focus, selection, reduced motion, and scrollbar behavior follow the active mode; metadata provides matching system light/dark theme colors.
-- The switch exposes dark-mode state with `aria-pressed`.
-
-## Remaining personal decisions
-
-1. Whether a future real portrait should remain neutrally graded or receive a very light maroon-shadow treatment.
-2. Whether the compact `U / N` register mark should remain the identity lockup once the final portrait and résumé are present.
-3. Whether the strong first-project treatment should remain positional or be assigned explicitly to the most representative project.
+See `docs/design-system.md` for composition and `docs/theme-maintenance.md` for
+behavior and verification. The favicon and social image use their own renderers;
+review those files when changing identity colors.

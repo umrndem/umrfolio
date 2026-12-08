@@ -9,7 +9,7 @@ modules. For editing steps, use `docs/content-management.md`.
 | Current experience | `src/content/home.ts` | Full-time Data Science student; completed ETS internship; current software development apprenticeship and volunteer Research Assistant role at Data Insight Lab, publicly dated September 2026 — present; responsibilities remain qualitative and bounded | Confirm responsibilities as the research role develops |
 | Technical range | `src/content/projects.ts` | Conceptual systems programming → people axis, not a proficiency score | Visitor comprehension review |
 | Selected work | `src/content/projects.ts` | Order: ETS Website, Sentinel, Snakinesis, RideFlow, DataPulse, Financial Tick Data Pipeline | Final lead choice; approved media |
-| Project-card surfaces | `src/content/project-surfaces.ts` + `data-surface` on cards | Positional opacity of lead red; only the last card is lowest tint | Recheck when published count changes |
+| Project-card surfaces | Semantic tokens in `src/app/globals.css` | Neutral surfaces in both themes; independent of project order | Recheck contrast when tokens change |
 | Core / deployment / integration tags | `technologies`, `deployment`, `integrations` on each project | Core stack remains primary; managed services and Turnstile are user-verified where listed | Live URL publication decisions |
 | Case studies | Each project’s `sections` + optional `infrastructureNote` | Proof and limitation are both required; private work is sanitized | Contribution splits and public-safe artifacts |
 | Approach | `src/content/home.ts` | AI assistance and human responsibility stated directly | Final tone review |

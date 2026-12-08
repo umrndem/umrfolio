@@ -71,7 +71,7 @@ or inventing DevOps expertise.
 
 ## 007 — Selected Work card surfaces are positional
 
-**Status:** accepted
+**Status:** superseded by decision 014 (8 December 2026)
 **Date:** 24 July 2026
 
 Homepage project-card backgrounds use a six-stop opacity scale of one lead red
@@ -95,7 +95,7 @@ non-public environment variables. Keep the direct `mailto:` fallback.
 
 ## 009 — Scroll motion stays one-shot and explanatory
 
-**Status:** accepted
+**Status:** refined by decision 014 (8 December 2026)
 **Date:** 25 July 2026
 
 Homepage motion uses IntersectionObserver for range-line fills and restrained
@@ -171,3 +171,26 @@ boundary panel. The existing required `limitation` field stays in the content
 model for maintainer review and validation, without rendering it in the public
 interface. Relevant availability and collaboration facts stay in project status,
 context, or narrative. Publication filters and factual boundaries are unchanged.
+
+## 014 — Shared bottom navigation and neutral project surfaces
+
+**Status:** accepted
+**Date:** 8 December 2026
+
+The user requested a portfolio redesign inspired by www.thealchemists.co, preserving
+existing content and a blend of the existing maroon identity. The root layout
+renders `PrimaryNav` once as a floating bottom dock on every route and width;
+`SiteHeader` becomes a static identity/theme masthead. The dock uses existing
+content-owned targets, keeps all four labels visible on mobile, and exposes the
+current homepage section accessibly. The top-header scroll compensation is
+replaced by 1.5rem document scroll padding with no negative section margins.
+
+Project panels use neutral theme tokens instead of position-dependent red
+opacity. The old surface-assignment module and card data attributes are removed,
+superseding decision 007. Ordering still controls narrative and next-project
+navigation, but no longer controls color. Space Grotesk has a distinct display
+role alongside the existing body and utility fonts. The headline is immediately
+visible; section wrappers no longer hide content before scroll. A single portrait
+entrance and explanatory range fills retain reduced-motion support, refining
+009. Content ownership, publication validation, and private-work boundaries are
+unchanged. No deployment is part of this local redesign.

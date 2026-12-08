@@ -3,29 +3,18 @@ import {
   visibilityLabels,
   type Project,
 } from "@/content/projects";
-import type { ProjectSurfaceInk } from "@/content/project-surfaces";
 import { ContentImage } from "./ContentImage";
 import { RangeLine } from "./RangeLine";
 import { TechnologyBadge } from "./TechnologyBadge";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
   featured?: boolean;
-  surfaceLevel: number;
-  surfaceInk: ProjectSurfaceInk;
-  surfaceMode?: "token" | "mix";
-  surfaceMixPercent?: number;
 };
 
 export function ProjectCard({
   project,
-  index,
   featured = false,
-  surfaceLevel,
-  surfaceInk,
-  surfaceMode = "token",
-  surfaceMixPercent = 0,
 }: ProjectCardProps) {
   const curated = project.homepageTechnologies;
   const isCurated = (label: string) => !curated || curated.includes(label);
@@ -34,33 +23,32 @@ export function ProjectCard({
   const deploymentItems = (project.deployment ?? []).filter(isCurated);
   const integrationItems = (project.integrations ?? []).filter(isCurated);
 
-  const mixStyle =
-    surfaceMode === "mix"
-      ? ({
-          "--project-surface-mix": `${surfaceMixPercent}%`,
-        } as React.CSSProperties)
-      : undefined;
-
   return (
     <article
       className={`project-card${featured ? " project-card--featured" : ""}`}
-      data-surface={surfaceMode === "token" ? surfaceLevel : undefined}
-      data-surface-mode={surfaceMode}
-      data-ink={surfaceInk}
-      style={mixStyle}
     >
       <div className="project-card__topline">
-        <p>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          {project.eyebrow}
-        </p>
+        <p>{project.eyebrow}</p>
         <p>{visibilityLabels[project.visibility]}</p>
       </div>
 
       <div className="project-card__body">
         <div>
           <h3>
-            <Link href={`/work/${project.slug}`}>{project.title}</Link>
+            <Link className="project-card__title-link" href={`/work/${project.slug}`}>
+              {project.title}
+              <span className="project-card__arrow" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 19 19 5M5 5h14v14"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </Link>
           </h3>
           <p className="project-card__summary">{project.summary}</p>
         </div>
@@ -126,7 +114,6 @@ export function ProjectCard({
               ))}
             </ul>
           ) : null}
-
         </div>
 
         <div className="project-card__actions">

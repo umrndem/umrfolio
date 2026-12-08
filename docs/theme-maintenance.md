@@ -9,7 +9,7 @@ is no theme package and no duplicated dark-mode component tree.
 |---|---|
 | `src/app/globals.css` | Light tokens on `:root`, dark overrides on `:root[data-theme="dark"]`, component behavior |
 | `src/systems/theme.ts` | Theme type, storage key, pre-paint bootstrap script |
-| `src/components/ThemeToggle.tsx` | User interaction, persistence, `aria-pressed` |
+| `src/components/ThemeToggle.tsx` | System/light/dark cycle, persistence, accessible mode label |
 | `src/app/layout.tsx` | Inline bootstrap placement, native color-scheme metadata, browser theme colors |
 | `src/app/icon.svg` | Static identity colors outside document CSS |
 | `src/app/opengraph-image.tsx` | Generated-image colors outside document CSS |
@@ -19,13 +19,13 @@ is no theme package and no duplicated dark-mode component tree.
 ```mermaid
 flowchart TD
   A[Document head starts] --> B[Read localStorage key]
-  B --> C{Stored light or dark?}
+  B --> C{Stored explicit light or dark?}
   C -- yes --> D[Use stored choice]
   C -- no --> E[Read prefers-color-scheme]
   D --> F[Set data-theme and colorScheme]
   E --> F
   F --> G[CSS and React render]
-  G --> H[ThemeToggle syncs aria-pressed]
+  G --> H[ThemeToggle syncs accessible mode label]
 ```
 
 `themeBootstrapScript` is injected in `<head>` before body content. It sets:
@@ -53,12 +53,9 @@ On first visit, with no saved value, the script reads:
 window.matchMedia("(prefers-color-scheme: dark)").matches
 ```
 
-The site chooses the system preference at page initialization. It does not
-currently listen for a live operating-system theme change while the page remains
-open. A manual portfolio choice takes priority on later loads.
-
-Add live system synchronization only if requested; do not override an explicit
-saved choice.
+In system mode, the site follows the preference at initialization and listens
+for later operating-system changes. Explicit light or dark mode takes priority
+and does not subscribe to system changes.
 
 ## Persistence
 
@@ -68,8 +65,10 @@ The storage key is:
 export const themeStorageKey = "umrfolio-theme";
 ```
 
-`ThemeToggle` alternates `light`/`dark`, writes the key to `localStorage`, updates
-the root dataset and native `style.colorScheme`, and sets `aria-pressed`.
+`ThemeToggle` cycles `system` → `light` → `dark`, writes the key to
+`localStorage`, and updates `data-theme`, `data-theme-mode`, native
+`style.colorScheme`, and its accessible mode label. The bootstrap defaults to
+`system` when no supported stored mode exists.
 
 Changing the storage key forgets existing users’ choices. Treat that as a small
 migration decision and record it in `docs/decisions.md`.
@@ -81,7 +80,7 @@ Light is the default:
 ```css
 :root {
   color-scheme: light;
-  --color-bg-primary: #f8f5f6;
+  --color-bg-primary: #f2f1ee;
   /* semantic light tokens */
 }
 ```
@@ -91,7 +90,7 @@ Dark overrides the same roles:
 ```css
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg-primary: #111113;
+  --color-bg-primary: #151715;
   /* semantic dark tokens */
 }
 ```
@@ -135,16 +134,16 @@ If page-background colors change, synchronize the `themeColor` values in
 
 ## Component theme behavior
 
-- Header background uses a mode-specific translucent token and backdrop blur.
-- Theme disc uses a half-filled semantic maroon/transparent construction.
-- Range/about/case surfaces switch from pale maroon to blackened maroon.
-- Lead project remains a strong maroon fill with mode-specific fill and readable
-  on-brand text.
-- Footer stays deep maroon in both modes with dedicated footer text tokens.
+- The static masthead, hero, footer, and floating bottom dock remain charcoal in
+  both modes, using dedicated stage/dock/footer tokens.
+- Reading canvases and project panels switch between off-white/neutral light
+  and charcoal/neutral dark; no project uses a red opacity scale.
+- Maroon filled actions retain white ink. Brand text uses a lighter accent in
+  dark mode rather than the filled-action token.
+- The theme disc and accessible label identify system/light/dark mode.
 - Profile/project images do not receive automatic color filters.
-- Native form/browser surfaces inherit `color-scheme`. The footer contact form uses
-footer tokens for light text on deep maroon; verify inputs, placeholders, focus
-rings, and status messages in both themes.
+- Native form/browser surfaces inherit `color-scheme`. Footer inputs use their
+  own text, placeholder, border, focus, and status tokens on charcoal.
 
 ## Charts and future diagrams
 
@@ -161,15 +160,15 @@ If a chart is added:
 
 ## Contrast requirements
 
-The current core token pairs and measured ratios are in
-`docs/brand-identity.md`. Maintain at least the project’s WCAG AA target:
+The core palette is in `docs/brand-identity.md`; calculate contrast against
+the actual adjacent surfaces when changing tokens. Maintain at least the project’s WCAG AA target:
 
 - 4.5:1 for ordinary text;
 - 3:1 for large text and meaningful graphical boundaries;
 - clearly visible keyboard focus against every adjacent surface.
 
 Also verify hover/focus states, text on brand fills, muted metadata, footer text,
-and selected maroon climates. Passing one page-background ratio does not prove
+and the fixed charcoal stages. Passing one page-background ratio does not prove
 the same token works on every surface.
 
 ## Manual theme test
@@ -188,8 +187,8 @@ the same token works on every surface.
 
 ### Manual choice
 
-1. Toggle to the opposite mode.
-2. Confirm `aria-pressed` changes.
+1. Cycle system → light → dark.
+2. Confirm the accessible mode label and `data-theme-mode` change.
 3. Reload and confirm persistence.
 4. Change system preference and reload; the saved manual choice should win.
 
@@ -197,9 +196,9 @@ the same token works on every surface.
 
 Check:
 
-- homepage hero, range, lead/supporting cards, about, footer;
+- homepage hero, range, all neutral project panels, about, footer;
 - at least one private/sanitized and one public case study;
-- header while scrolling;
+- static masthead and floating dock while scrolling, including active links;
 - focus rings and skip link;
 - profile placeholder/image;
 - optional project media and captions;
@@ -211,9 +210,10 @@ Emulate `prefers-reduced-motion: reduce` and confirm:
 
 - smooth scroll becomes automatic;
 - range animation and transitions collapse;
-- reveal sections and range fills show their final state immediately;
+- portrait entrance is suppressed; sections remain visible; range fills show
+  their final state immediately;
 - button hover does not translate;
-- project-card lift, shadow, cover, and arrow hover transforms are suppressed;
+- portrait, project cover, and arrow hover transforms are suppressed;
 - no content disappears.
 
 Finish with:

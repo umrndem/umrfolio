@@ -8,12 +8,12 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id={sectionIds.contact}>
       <div className="site-footer__lead">
-        <p className="kicker">{homeContent.footer.kicker}</p>
         <h2>
           {homeContent.footer.headline[0]}
           <br />
           {homeContent.footer.headline[1]}
         </h2>
+        <p className="site-footer__label">{homeContent.footer.kicker}</p>
         <p className="site-footer__availability">
           {homeContent.footer.availability}
         </p>

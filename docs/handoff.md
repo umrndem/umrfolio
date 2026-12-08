@@ -1,6 +1,6 @@
 # Maintainer handoff
 
-**Last reviewed:** 24 July 2026
+**Last reviewed:** 8 December 2026
 
 ## What this site is
 
@@ -11,6 +11,31 @@ claim boundaries.
 It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
+
+## Visual redesign — 8 December 2026
+
+- Blends the existing maroon/U/N identity with the dark, bottom-navigation
+  direction requested from www.thealchemists.co. Approved copy, project order, public
+  routes, and publication boundaries are unchanged.
+- Static identity masthead and shared floating bottom dock replace top primary
+  navigation. Work/Approach sit left of a central U/N home mark, with
+  About/Contact to its right; all four labels remain visible at mobile widths.
+- Charcoal hero/contact stages, neutral project panels, and solid maroon actions
+  replace the positional red opacity scale. The deleted project-surface module
+  is no longer part of the content model.
+- Space Grotesk display joins Manrope body and JetBrains Mono utility text.
+  Selected work precedes the technical range; section/project numbers and hero
+  typing are removed. Sections remain visible by default; portrait entrance and
+  range fills respect reduced motion.
+- Anchor padding is 1.5rem with no negative section scroll margins.
+- Work is local on `codex/portfolio-reimagined`; no push or deployment is
+  authorized. `npm run check` passed. Browser review covered all seven project
+  routes, open source, and acknowledgements at desktop/mobile in light/dark;
+  keyboard order/focus, skip navigation, repeated/cross-route anchors, theme
+  persistence, reduced motion, and narrow widths were verified. The original
+  U/N reveal is shared with the smaller dock mark; hover expands the bar and
+  moves its buttons. Expanded/idle states were checked at 1440, 390, and 320px.
+  Existing résumé changes remain uncommitted and outside this redesign.
 
 ## Copy cleanup — 10 November 2026
 
@@ -31,7 +56,7 @@ or remote content service.
 
 ## What is complete
 
-- Responsive homepage with introduction, technical range, selected work,
+- Responsive homepage with introduction, selected work, technical range,
   experience, approach, education, and contact.
 - Seven statically generated project case-study routes.
 - Dedicated privacy-gated `/acknowledgements` route linked quietly from the
@@ -44,10 +69,10 @@ or remote content service.
   galleries.
 - Content validation for required fields, slugs, visibility rules, URLs, ranges,
   alt text, dimensions, referenced files, and mapped technology icon files.
-- Clean leather-maroon light/dark system with saved preference and pre-paint
-  initialization.
-- Restrained scroll motion: IntersectionObserver-gated range fills, one-shot
-  section/approach reveals, and light project-card hover feedback.
+- Charcoal/maroon visual system with neutral light/dark reading surfaces, saved
+  theme preference, and pre-paint initialization.
+- Restrained motion: one portrait entrance, IntersectionObserver-gated range
+  fills, visible-by-default sections, and light hover feedback.
 - Global/project metadata, generated Open Graph image, favicon, Person JSON-LD,
   sitemap, and robots route.
 - Linting, strict type checking, content-integrity tests, production build, and
@@ -100,10 +125,9 @@ Read `docs/design-system.md`, `docs/brand-identity.md`, and
 The filtered `projects` export excludes hidden/confidential entries. Homepage,
 routes, sitemap, and next-project navigation must use that filtered export.
 
-The first published project receives the strongest maroon lead treatment through
-the positional surface scale (`data-surface="1"`), not because of its name.
-Keep the intended lead project first in `allProjects`. Card colors spread across
-six opacity stops of one lead red so only the final visible card is the lowest tint.
+Keep the intended lead project first in `allProjects` for narrative priority.
+All project panels use neutral surfaces; adding or reordering projects does not
+require assigning a color or recalculating a surface scale.
 
 ## Where case studies live
 
@@ -124,9 +148,8 @@ Adding a published project object automatically adds `/work/<slug>` through
 `src/components/ThemeToggle.tsx` controls manual selection. `layout.tsx` injects
 the bootstrap in `<head>`, and `globals.css` supplies both palettes.
 
-First visit follows system preference. A manual choice is saved in localStorage
-and wins on later loads. Live OS preference changes are not observed while the
-page is already open.
+The control cycles system/light/dark. System mode follows the OS at load and
+while the page is open; an explicit saved light/dark choice wins on later loads.
 
 ## How deployment works
 
@@ -181,13 +204,9 @@ Product/craft:
 - No redirect map exists for changed project slugs.
 - Project sections support a title plus one body paragraph; richer blocks should
   be added only when real case-study content needs them.
-- System theme changes are read at load, not subscribed live.
 - Unused public assets require manual review; validation catches missing
   referenced assets but does not guess whether an unreferenced file is safe to
   delete.
-- The strongest project-card treatment remains tied to first published order,
-  which is documented but should be reconsidered if project ordering becomes
-  more dynamic.
 
 These are not reasons to introduce a CMS or large framework.
 

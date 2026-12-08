@@ -54,12 +54,13 @@ project metadata, navigation, or frequently edited homepage copy.
 
 ```text
 RootLayout
-├── SiteHeader
+├── SiteHeader                    static identity masthead
+├── PrimaryNav                    global floating bottom dock
 ├── /                              homepage
 │   ├── hero
 │   ├── current work
-│   ├── technical range
 │   ├── selected projects
+│   ├── technical range
 │   ├── experience
 │   ├── approach
 │   ├── foundation
@@ -99,11 +100,12 @@ currently returns stub success; it is not a content API or CMS.
 `src/app/layout.tsx` owns:
 
 - document language;
-- self-hosted `next/font` variables;
+- self-hosted Space Grotesk display, Manrope body, and JetBrains Mono utility
+  `next/font` variables;
 - global metadata and canonical homepage URL;
 - the pre-paint theme bootstrap;
 - skip navigation;
-- the shared site header;
+- the static identity masthead and shared floating bottom navigation;
 - soft-navigation scroll reset via `ScrollToTop`;
 - address-bar cleanup of `utm_*`/click-id tracking parameters via
   `CleanTrackingParams` (link-in-bio and ad platforms append them to inbound
@@ -151,7 +153,11 @@ separate file.
 
 ### Site shell
 
-- `SiteHeader` renders navigation, theme control, and availability.
+- `SiteHeader` renders the static mark, public identity/location, and theme
+  control.
+- `PrimaryNav` renders the floating bottom dock once across all routes, using
+  the content-owned links and a scroll-aware current homepage section. All four
+  labels remain visible on mobile. Anchor clicks retain repeat-scroll behavior.
 - `SiteFooter` renders the contact action, social links, optional résumé, and
   quiet `/acknowledgements` utility link.
 - `ThemeToggle` and `LogoMark` are the small interactive client components in
@@ -164,8 +170,8 @@ separate file.
   only the exact areas supported by project evidence, joins adjacent selected
   areas without crossing unsupported gaps, and uses the same behavior for the
   full overview axis.
-- `Reveal` provides one-shot scroll entrances for section headings and approach
-  steps.
+- `Reveal` retains shared section wrappers; their content is visible by default.
+  The hero portrait has the single entrance, and range fills remain scroll-gated.
 - `SectionHeading` enforces homepage section hierarchy.
 - `ProfilePortrait` renders an approved profile image or the current placeholder.
 - `ContentImage` renders validated cover/gallery media and optional captions.
@@ -190,12 +196,12 @@ all components
 
 `src/systems/theme.ts` defines the storage key and the pre-paint script.
 `ThemeToggle` updates the root attribute, native `color-scheme`, persisted value,
-and `aria-pressed`. CSS provides the light fallback if JavaScript or storage is
-unavailable.
+and its accessible mode label. It cycles system/light/dark and listens for
+operating-system changes only while in system mode. CSS provides the light
+fallback if JavaScript or storage is unavailable.
 
-`src/systems/logo-mark.ts` similarly restores the logo’s short-lived expanded
-state before paint. `LogoMark` mirrors that root attribute in React, persists it
-through home navigation, and clears both representations after an outside tap.
+The outlined logo expands on hover or keyboard focus through CSS, without a
+persisted expanded state.
 
 See `docs/theme-maintenance.md` before changing this flow.
 

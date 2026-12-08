@@ -12,30 +12,41 @@ It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
 
-## Visual redesign — 8 December 2026
+## Corrected visual redesign — 8 December 2026
 
-- Blends the existing maroon/U/N identity with the dark, bottom-navigation
-  direction requested from www.thealchemists.co. Approved copy, project order, public
-  routes, and publication boundaries are unchanged.
-- Static identity masthead and shared floating bottom dock replace top primary
-  navigation. Work/Approach sit left of a central U/N home mark, with
-  About/Contact to its right; all four labels remain visible at mobile widths.
-- Charcoal hero/contact stages, neutral project panels, and solid maroon actions
-  replace the positional red opacity scale. The deleted project-surface module
-  is no longer part of the content model.
-- Space Grotesk display joins Manrope body and JetBrains Mono utility text.
-  Selected work precedes the technical range; section/project numbers and hero
-  typing are removed. Sections remain visible by default; portrait entrance and
-  range fills respect reduced motion.
-- Anchor padding is 1.5rem with no negative section scroll margins.
-- Work is local on `codex/portfolio-reimagined`; no push or deployment is
-  authorized. `npm run check` passed. Browser review covered all seven project
-  routes, open source, and acknowledgements at desktop/mobile in light/dark;
-  keyboard order/focus, skip navigation, repeated/cross-route anchors, theme
-  persistence, reduced motion, and narrow widths were verified. The original
-  U/N reveal is shared with the smaller dock mark; hover expands the bar and
-  moves its buttons. Expanded/idle states were checked at 1440, 390, and 320px.
-  Existing résumé changes remain uncommitted and outside this redesign.
+- Corrects the first pass's reading of www.thealchemists.co: art-led hero with
+  smaller approved h1, large portrait/introduction, compact native project
+  disclosures, split red range panel, experience, open source, bordered approach
+  grid with full-red hover panels, background, and large email contact close.
+- Main red is `#c71616`; neutral canvases are `#f6f6f2` and `#0c0c0c`. Complete
+  light/dark families include header, hero, footer, contact fields, and dock.
+- Theme selection is a labeled native System/Light/Dark select. Saved manual
+  choice wins over OS preference; System follows changes. Pre-paint initialization,
+  hydrated selection, native color-scheme, and browser theme-color stay in sync.
+- All seven projects retain their order, facts, groups, routes, and links inside
+  keyboard-accessible native `<details>` rows. Copy and privacy filters are intact.
+- New transparent red/chrome hero media is generated decoration, not a logo or
+  project evidence. Source PNG, exact prompt, and provenance are tracked; see
+  `docs/brand-artwork.md`. No reference assets were copied.
+- Original U/N geometry, five-layer animation, 440ms travel/reveal and 300ms fades
+  remain in header and smaller padded dock mark. The expanding bar's geometry
+  and mobile reflow remain unchanged. Width expansion is intentional.
+- `npm run check` passed on the corrected implementation. Production review
+  covered homepage, all seven case studies, open source, and acknowledgements
+  in two themes at desktop/mobile sizes (40 combinations), with no horizontal
+  overflow or wrong-theme surfaces. Keyboard disclosure/focus, repeated and
+  cross-route anchors (24px offset), footer/dock clearance, reduced motion, and
+  idle/expanded dock fit at 1440/768/390/320px were verified. Final visual review
+  found no material fixes. Manual/System selection, persistence, and opposite-OS
+  priority passed; minimum checked text contrast was 4.81:1 and field boundaries
+  were at least 3.53:1 in light / 3.75:1 in dark. Soft-navigation replacement of
+  browser theme metadata is repaired by a guarded head MutationObserver, verified
+  in both manual-theme directions and after reload without an observer loop.
+  `npm run check` passed again after that fix. Documentation synchronization
+  passed `npm run validate:docs` (40 Markdown files) and `git diff --check`.
+- Work remains local on `codex/portfolio-reimagined`; no push or deployment is
+  authorized. Existing résumé/source-of-truth and asset-guide edits remain
+  outside this design-documentation change.
 
 ## Copy cleanup — 10 November 2026
 
@@ -69,10 +80,10 @@ or remote content service.
   galleries.
 - Content validation for required fields, slugs, visibility rules, URLs, ranges,
   alt text, dimensions, referenced files, and mapped technology icon files.
-- Charcoal/maroon visual system with neutral light/dark reading surfaces, saved
-  theme preference, and pre-paint initialization.
-- Restrained motion: one portrait entrance, IntersectionObserver-gated range
-  fills, visible-by-default sections, and light hover feedback.
+- Main-red visual system with complete neutral light/dark palettes, native theme
+  selection, saved manual priority, and pre-paint/browser-chrome synchronization.
+- Restrained motion: IntersectionObserver-gated range fills, visible-by-default
+  sections, and short hover feedback; original U/N motion is preserved.
 - Global/project metadata, generated Open Graph image, favicon, Person JSON-LD,
   sitemap, and robots route.
 - Linting, strict type checking, content-integrity tests, production build, and
@@ -126,8 +137,9 @@ The filtered `projects` export excludes hidden/confidential entries. Homepage,
 routes, sitemap, and next-project navigation must use that filtered export.
 
 Keep the intended lead project first in `allProjects` for narrative priority.
-All project panels use neutral surfaces; adding or reordering projects does not
-require assigning a color or recalculating a surface scale.
+All project rows use neutral surfaces and native details/summary disclosure.
+Adding or reordering projects does not require assigning colors or recalculating
+a surface scale. Expanded panels retain the existing facts and links.
 
 ## Where case studies live
 
@@ -148,8 +160,9 @@ Adding a published project object automatically adds `/work/<slug>` through
 `src/components/ThemeToggle.tsx` controls manual selection. `layout.tsx` injects
 the bootstrap in `<head>`, and `globals.css` supplies both palettes.
 
-The control cycles system/light/dark. System mode follows the OS at load and
-while the page is open; an explicit saved light/dark choice wins on later loads.
+The native select exposes System, Light, and Dark. System follows the OS at load
+and while open; an explicit saved choice wins over later OS changes and reloads.
+The resolved hero background also updates browser theme-color metadata.
 
 ## How deployment works
 
@@ -260,6 +273,8 @@ public/private-sanitized project route in both themes.
 - Project model: `docs/project-content-guide.md`
 - Assets: `docs/assets-guide.md`
 - Design: `docs/design-system.md`
+- Brand identity: `docs/brand-identity.md`
+- Decorative artwork provenance: `docs/brand-artwork.md`
 - Theme: `docs/theme-maintenance.md`
 - SEO/metadata: `docs/seo-and-metadata.md`
 - Development workflow: `docs/development-workflow.md`

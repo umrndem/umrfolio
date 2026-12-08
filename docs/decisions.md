@@ -174,7 +174,7 @@ context, or narrative. Publication filters and factual boundaries are unchanged.
 
 ## 014 — Shared bottom navigation and neutral project surfaces
 
-**Status:** accepted
+**Status:** refined by decision 015 (8 December 2026)
 **Date:** 8 December 2026
 
 The user requested a portfolio redesign inspired by www.thealchemists.co, preserving
@@ -194,3 +194,36 @@ visible; section wrappers no longer hide content before scroll. A single portrai
 entrance and explanatory range fills retain reduced-motion support, refining
 009. Content ownership, publication validation, and private-work boundaries are
 unchanged. No deployment is part of this local redesign.
+
+## 015 — Correct reference structure, complete themes, and native work disclosures
+
+**Status:** accepted
+**Date:** 8 December 2026
+
+The first redesign understated the reference's broad color/media treatment and
+kept header, hero, footer, and dock charcoal even in Light mode. The correction
+uses substantial main-red (`#c71616`) artwork/panels and neutral light/dark
+canvases (`#f6f6f2` / `#0c0c0c`) across complete semantic token families.
+
+The homepage now leads with generated transparent red/chrome decorative art and
+a smaller approved h1, followed by portrait/introduction, compact work rows,
+split range panel, experience, open source, bordered approach grid, background,
+and email-led contact. The artwork is not a logo or project proof. Its source
+PNG, exact prompt, alpha-preserving export, and provenance remain tracked; no
+reference assets were copied. See `docs/brand-artwork.md`.
+
+`ProjectCard` uses native details/summary disclosure, preserving all seven
+projects, order, facts, groups, and links inside expanded panels. This reduces
+initial reading density without adding custom state or changing case-study
+routes/publication filters. The theme control exposes three explicit native
+select options, restores saved mode directly, and listens to future OS changes
+only in System mode. Bootstrap and hydrated updates synchronize native
+color-scheme and browser theme-color to the resolved hero canvas. A filtered,
+cleanup-backed head MutationObserver handles Next.js soft-navigation metadata
+replacement; guarded writes prevent an observer loop.
+
+The original U/N animation in header and smaller padded dock mark, its timing,
+and expanding-bar geometry are unchanged. The requested dock width transition
+is deliberate. Contact-field borders use dedicated theme tokens exceeding 3:1
+against adjacent surfaces. Content ownership, privacy, and deployment boundaries
+remain unchanged; this is a local correction, not deployment authorization.

@@ -57,14 +57,15 @@ RootLayout
 ├── SiteHeader                    static identity masthead
 ├── PrimaryNav                    global floating bottom dock
 ├── /                              homepage
-│   ├── hero
-│   ├── current work
-│   ├── selected projects
-│   ├── technical range
+│   ├── decorative-art hero
+│   ├── portrait / personal introduction / current work
+│   ├── selected projects          native details/summary rows
+│   ├── technical range            split solid-red panel + axis
 │   ├── experience
-│   ├── approach
-│   ├── foundation
-│   └── SiteFooter                 contact form + socials
+│   ├── open source
+│   ├── approach                   bordered two-column grid
+│   ├── background
+│   └── SiteFooter                 large email + contact form + socials
 ├── /acknowledgements              approved public thanks
 ├── /open-source                   ranked upstream pull requests
 │   ├── editorial introduction and praise
@@ -165,13 +166,16 @@ separate file.
 
 ### Content display
 
-- `ProjectCard` renders summary-level project evidence.
+- `ProjectCard` renders each project as a native `<details>`/`<summary>` row.
+  The collapsed summary contains eyebrow, title, and state icon; opening exposes
+  the existing evidence summary, metadata, optional media, range, stack groups,
+  and live/case-study links. No extra disclosure state library is required.
 - `RangeLine` maps a project onto the systems-programming-to-people axis, names and marks
   only the exact areas supported by project evidence, joins adjacent selected
   areas without crossing unsupported gaps, and uses the same behavior for the
   full overview axis.
 - `Reveal` retains shared section wrappers; their content is visible by default.
-  The hero portrait has the single entrance, and range fills remain scroll-gated.
+  Range fills remain scroll-gated; the portrait is static in this revision.
 - `SectionHeading` enforces homepage section hierarchy.
 - `ProfilePortrait` renders an approved profile image or the current placeholder.
 - `ContentImage` renders validated cover/gallery media and optional captions.
@@ -195,10 +199,15 @@ all components
 ```
 
 `src/systems/theme.ts` defines the storage key and the pre-paint script.
-`ThemeToggle` updates the root attribute, native `color-scheme`, persisted value,
-and its accessible mode label. It cycles system/light/dark and listens for
-operating-system changes only while in system mode. CSS provides the light
-fallback if JavaScript or storage is unavailable.
+`ThemeToggle` exposes a labeled native System/Light/Dark select. It restores
+storage directly, applies the root mode/theme and native `color-scheme`, persists
+changes, and listens for OS changes only in System mode. A saved manual mode
+wins. Bootstrap and hydrated control synchronize browser theme-color from the
+resolved `--color-hero-bg`, removing media restrictions. Complete header, hero,
+footer, field, and dock token families follow the selected theme. CSS provides
+the light fallback if JavaScript or storage is unavailable. A cleanup-backed
+head MutationObserver filters theme-color metadata changes during Next.js soft
+navigation; guarded attribute writes restore the resolved canvas without loops.
 
 The outlined logo expands on hover or keyboard focus through CSS, without a
 persisted expanded state.
@@ -214,6 +223,13 @@ See `docs/theme-maintenance.md` before changing this flow.
    and file existence.
 4. `next/image` renders profile and project images.
 5. The production build optimizes referenced images.
+
+Decorative hero media is a presentation asset rather than profile/project
+evidence: `page.tsx` renders `public/images/identity/red-ribbon.webp` with empty
+alt text in an `aria-hidden` container. Its source PNG and exact-prompt provenance
+live under `.impeccable/assets/`; the public WebP has a prompt sidecar. See
+`docs/brand-artwork.md`. This exception does not add generated project facts or
+change private-media publication rules.
 
 The generated favicon and default Open Graph image use App Router files under
 `src/app/`; they are not public-directory assets.

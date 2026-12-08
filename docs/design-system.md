@@ -1,123 +1,124 @@
-# Design system — Charcoal and maroon
+# Design system — Red, chrome, and neutral surfaces
 
-The December 2026 redesign pairs a charcoal introduction and closing contact
-section with neutral reading surfaces and solid maroon interactions. The user
-requested a blend of the existing identity and the reference at www.thealchemists.co,
-including bottom navigation and removal of the fading red project backgrounds.
-Approved content, project order, publication filters, and routes remain intact.
+The corrected December 2026 direction blends the existing U/N identity and main
+red with the structure studied across www.thealchemists.co: an art-led opening,
+large personal statement, compact project rows, split content bands, bordered
+service grid, and strong contact close. The reference interrupts its quiet canvas
+with substantial colored media, panels, and interactions. The first pass
+understated that color weight and incorrectly kept key surfaces charcoal in
+light mode. This implementation corrects both readings while preserving approved
+content, project order, routes, and publication boundaries.
 
 ## Token ownership
 
-All semantic colors, spacing, layout, responsive rules, focus, and motion live in
-`src/app/globals.css`. Light tokens are on `:root`; dark overrides use
-`:root[data-theme="dark"]`. Components consume these roles instead of defining
-independent colors. `docs/brand-identity.md` records the core palette.
+`src/app/globals.css` owns semantic colors, layout, spacing, focus, responsive
+rules, and motion. Light values live on `:root`; dark overrides live on
+`:root[data-theme="dark"]`. Header, hero, footer, fields, and dock all consume
+theme roles. `docs/brand-identity.md` lists the paired palette. Root `DESIGN.md`
+and `.impeccable/design.json` record the same system for design tools.
 
-The favicon, generated social image, and browser theme metadata render outside
-normal document CSS; review their corresponding palette values when changing
-brand colors.
+The favicon and generated social image render outside document CSS; review them
+separately after brand changes. Browser theme metadata is synchronized to the
+resolved `--color-hero-bg` by the theme system.
 
 ## Surfaces and color
 
 | Role | Tokens | Treatment |
 |---|---|---|
-| Reading canvas | `--color-bg-primary`, `--color-bg-secondary` | Off-white and white in light; charcoal neutrals in dark |
-| Editorial panels | `--color-surface`, `--color-surface-hover` | Neutral in both themes |
-| Brand interaction | `--color-brand-fill`, `--color-brand-fill-hover`, `--color-on-brand` | Solid maroon with white text |
-| Introduction and closing stage | `--color-hero-*`, `--color-footer-*` | Charcoal with dedicated light ink |
-| Floating navigation | `--color-dock-*` | Charcoal dock, light active state |
-| Structure and access | `--color-border*`, `--color-focus`, `--color-selection*` | Separators, visible focus, themed selection |
+| Canvas and panels | `--color-bg-*`, `--color-surface*` | Neutral warm white in light, neutral near-black in dark |
+| Main red | `--color-brand-fill`, `--color-band-bg` | Solid `#c71616` actions, range panel, and approach hover panels in both themes |
+| Brand text | `--color-brand-primary`, `--color-brand-emphasis` | Dark red in light; brighter readable red in dark |
+| Header and hero | `--color-hero-*` | Complete light/dark backgrounds, ink, muted text, rules, and accents |
+| Footer and fields | `--color-footer-*`, `--color-field-*` | Complete light/dark field, border, placeholder, and text families |
+| Floating dock | `--color-dock-*` | White dock/dark active control in light; dark dock/light active control in dark |
+| Structure and access | `--color-border*`, `--color-focus`, `--color-selection*` | Separators, visible focus, and selection |
 
-Project cards use neutral surfaces throughout. There is no index-based opacity
-scale, per-project palette, `data-surface`, or `data-ink` contract. Reordering or
-adding a project does not require color assignment. Featured status remains
-content-driven and does not imply different publication rights.
-
-The legacy semantic name `--color-surface-maroon` now resolves to a neutral
-surface; it does not authorize reintroducing pink or red-tinted reading panels.
+Project rows have no positional opacity scale or per-project color assignment.
+Reordering does not require color work. The legacy `--color-surface-maroon` name
+resolves to a neutral panel. Main red is a solid color, not a progressively faded
+project background or a red filter over media.
 
 ## Typography
 
-- **Display:** Space Grotesk, `--font-display`, for the principal headings.
-- **Body:** Manrope, `--font-sans`, for prose and navigation.
-- **Utility:** JetBrains Mono, `--font-mono`, for technical metadata.
-- All three use `next/font/google` in `src/app/layout.tsx` and are served as
-  local build assets. Keep fallback stacks centralized in the CSS tokens.
-- The existing U/N identity uses outlined vector paths. Both masthead and dock
-  reuse its original five-layer hover/focus expansion, with 440ms travel/reveal
-  and 300ms fades. The masthead retains its original 2.4rem logo height; the dock
-  scales the same geometry to 1.65rem. There is no persisted expanded state.
-- Headings use fluid sizes, deliberate line breaks, and balanced wrapping.
-  Ordinary paragraphs remain constrained to a readable measure.
-- Homepage section and project numbers are omitted; the published project order
-  remains the narrative order.
+- Space Grotesk (`--font-display`) supplies headings and large personal copy.
+- Manrope (`--font-sans`) supplies prose and navigation.
+- JetBrains Mono (`--font-mono`) supplies technical metadata.
+- Fonts load through `next/font/google` in `src/app/layout.tsx`; fallback stacks
+  remain centralized in CSS.
+- The art-led hero uses the approved h1 at `clamp(2rem, 3vw, 3rem)` and line height
+  `1.12`. The personal introduction follows at a larger editorial scale. This
+  replaces the oversized three-line typographic hero.
+- Selected Work uses a large centered heading; project titles use
+  `clamp(1.75rem, 3vw, 2.75rem)`. Preserve component-specific scales.
+- Homepage section and project numbers remain omitted. Approved approach step
+  keys still render inside the grid.
 
 ## Page geometry and navigation
 
-The homepage flow is introduction → current work → selected work → technical
-range → experience → open source → approach → background → contact. Copy remains
-owned by the existing `src/content/` modules.
+Homepage flow: art-led hero → portrait/personal introduction and current work →
+Selected Work → split technical range → experience → open source → approach →
+background → email-led contact close. Copy remains in `src/content/`.
 
-`SiteHeader` is a static masthead with the mark, identity, location, and theme
-control. `PrimaryNav` is rendered once by the root layout before route content.
-Its `.site-dock` floats near the bottom on every route and at every width. The
-central U/N home mark sits between Work/Approach and About/Contact. It reuses
-the original five-layer hover/focus expansion. The dock widens with the mark
-and moves its buttons outward; at 650px and below, the expanded state uses two
-rows around the wordmark while preserving the compact idle state. The U/N mark
-and all four labels remain visible at every width; there is no hamburger
-requirement. The home slot has 0.5rem horizontal internal padding and grows from
-3.5rem (3.25rem at 650px and below) to 7.5rem over the same 440ms reveal duration.
-Safe-area spacing and footer clearance keep the dock usable without covering the
-last interactive content.
+Transparent red/chrome artwork fills most of the hero stage, with smaller
+copy/actions at the lower left. Portrait and large introduction follow in a
+split section. The range has a substantial solid-red left panel and neutral
+copy/axis on the right. Approach places a heading beside a bordered two-column
+grid: three steps and the approved boundary statement. Hover-capable devices
+show full-red panels with light ink. Mobile stacks compositions in reading order.
 
-The dock uses existing targets from `src/content/navigation.ts`. The current
-homepage section is indicated visually and with `aria-current="location"`.
-Subroutes retain links back to homepage targets without inventing an active
-section. Repeated anchor clicks still scroll to their target.
+`SiteHeader` stays a static identity/theme masthead. The root layout renders
+`PrimaryNav` once before route content. The fixed bottom dock places Work and
+Approach before U/N, About and Contact after it. All four labels remain visible
+on mobile. The current homepage section has `aria-current="location"`; subroutes
+retain homepage targets. Repeated anchor clicks still scroll.
 
-Anchor spacing is `html { scroll-padding-top: var(--header-offset) }`, with
-`--header-offset: 1.5rem`. Bottom scroll padding reserves 6rem plus the device
-safe area, increasing to 8rem at 650px and below for the expanded two-row dock.
-Anchored sections have no negative scroll margins: there is no sticky top header
-to compensate for.
+Both marks preserve the original five-layer U/N expansion, geometry, 440ms
+travel/reveal, and 300ms fades. Header logo height is 2.4rem; the dock uses the
+same mark at 1.65rem with 0.5rem internal horizontal padding. Its home slot grows
+from 3.5rem (3.25rem at 650px and below) to 7.5rem on mark hover/focus, moving
+adjacent controls. At 650px and below, the expanded state uses two link rows;
+the idle state stays one row. This requested width animation is intentional.
 
-Use the fluid `--page-edge`, `--page-width`, `--section-space`,
-`--section-space-tight`, and `--footer-space` values from CSS. Do not hardcode a
-second geometry system in a component.
+Shared width caps at 94rem; page edges and section spacing come from CSS. At
+760px and below, edges are 1.25rem and standard section spacing is 4.5rem. Top
+anchor padding is 1.5rem with no negative section margins. Bottom scroll padding
+reserves 6rem plus safe area, or 8rem below the dock breakpoint.
 
 ## Content presentation
 
-- Project titles and arrows lead a continuous editorial project list. Context,
-  period, status, technical range, curated stack groups, and approved live/case
-  links remain available.
-- Core technologies, deployment/services, and security integrations retain
-  separate content groups. Neutral styling does not merge their meanings.
-- Case studies, open-source contributions, acknowledgements, and status routes
-  inherit the same reading palette, typography, navigation, and contact close.
-- Acknowledgements remain a separate privacy-gated route, linked quietly in the
-  footer. Preserve the approved faith foundation and public display forms.
-- Existing approved portrait and project media remain the only subject imagery.
-  A visual redesign does not approve new private-work screenshots or claims.
+- All seven projects render in the same approved order as native `<details>`
+  rows. `<summary>` exposes eyebrow, title, and plus icon. Opening reveals the
+  existing summary, context, period, status, visibility, optional approved media,
+  range, stack groups, and live/case-study links.
+- Rows begin collapsed. Native Enter/Space operation and open-state semantics
+  come from `<summary>`/`<details>`. The plus rotates when open. Links remain
+  inside the expanded panel rather than inside the summary.
+- Core stack, managed deployment/services, and integrations retain distinct
+  content groups and publication meaning.
+- Case studies, open source, acknowledgements, and status routes share the
+  reading palette and shell. Acknowledgements keep their separate privacy gate.
+- The red/chrome hero artwork is decorative generated media, not project proof,
+  a replacement logo, or a real system. See [brand-artwork.md](brand-artwork.md)
+  for the exact prompt and provenance paths.
 
 ## Interaction and accessibility
 
-Use semantic links and buttons with clear labels, visible hover and keyboard
-focus, and touch targets that remain usable at narrow widths. The skip link
-reaches `#main-content`. Native selection, caret, controls, and scrollbars follow
-the token system. Do not rely on color alone for the current section or project
-publication state.
+The labeled native theme select exposes System, Light, and Dark directly. Saved
+manual choices take priority over OS changes; System follows future changes.
+The resolved theme also updates native color-scheme and browser chrome.
 
-The hero portrait has one entrance; the headline renders immediately without a
-typing sequence. Section `.reveal` content is visible by default. The technical
-range retains its scroll-gated fill to explain supported areas rather than
-proficiency. Keep motion restrained and honor `prefers-reduced-motion: reduce`
-for smooth scrolling, entrances, transitions, and hover transforms.
+Keep visible focus, usable touch targets, skip navigation, and dock clearance.
+Contact-field boundaries exceed 3:1 against their adjacent surfaces in both
+themes. Ordinary text targets 4.5:1; large text/meaningful graphics target 3:1.
+Recalculate actual pairs after color changes.
+
+Sections stay visible by default; no typing sequence gates the h1. Scroll-gated
+technical-range fills retain reduced-motion final states. Reduced motion makes
+scrolling immediate and removes transition duration without removing native
+project disclosure behavior.
 
 ## Verification when changing this system
 
-Run `npm run check`. Inspect desktop and mobile in light and dark, keyboard
-focus and the skip link, reduced motion, bottom-dock clearance, anchor navigation,
-all affected case-study routes, and the diff for privacy and unrelated edits.
-Check ordinary text at 4.5:1 and large text/meaningful graphics at 3:1 against
-their actual adjacent surfaces. Do not infer contrast from the page canvas alone.
+Run `npm run check`. Inspect desktop/mobile in both themes, affected project
+routes, keyboard focus/disclosures, theme persistence/manual priority, reduced
+motion, anchors, idle/expanded dock states, and privacy/unrelated diffs.

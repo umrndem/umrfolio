@@ -5,6 +5,7 @@ import {
   isThemeMode,
   themeModes,
   themeStorageKey,
+  syncBrowserThemeColor,
   type ResolvedTheme,
   type ThemeMode,
 } from "@/systems/theme";
@@ -30,11 +31,12 @@ function applyTheme(theme: ResolvedTheme, mode: ThemeMode) {
   root.dataset.theme = theme;
   root.dataset.themeMode = mode;
   root.style.colorScheme = theme;
+  syncBrowserThemeColor();
 }
 
 export function ThemeToggle() {
-  // Start from the mode the bootstrap script recorded, so the button matches
-  // what is already painted (no flash, no hydration surprise).
+  // The server and initial client render agree; the pre-paint script owns the
+  // palette until the stored selection is restored after hydration.
   const [mode, setMode] = useState<ThemeMode>("system");
 
   useEffect(() => {
@@ -57,7 +59,7 @@ export function ThemeToggle() {
   // While following the system, react to *future* OS preference changes only.
   // Deliberately no immediate apply here: on mount `mode` is still the initial
   // "system" before the restore effect runs, so applying now would clobber a
-  // stored light/dark theme. The restore effect and cycleMode already set it.
+  // stored light/dark theme. The restore effect and selectMode already set it.
   useEffect(() => {
     if (mode !== "system") return;
     const query = window.matchMedia("(prefers-color-scheme: dark)");
@@ -66,9 +68,34 @@ export function ThemeToggle() {
     return () => query.removeEventListener("change", sync);
   }, [mode]);
 
-  function cycleMode() {
-    const next =
-      themeModes[(themeModes.indexOf(mode) + 1) % themeModes.length];
+  useEffect(() => {
+    const selector = 'meta[name="theme-color"]';
+    const containsThemeColor = (node: Node) =>
+      node instanceof Element &&
+      (node.matches(selector) || node.querySelector(selector) !== null);
+
+    // Next can replace viewport metadata during a soft navigation. Keep those
+    // tags aligned with the saved mode rather than their server-rendered values.
+    const observer = new MutationObserver((records) => {
+      const themeColorChanged = records.some((record) =>
+        record.type === "attributes"
+          ? record.target instanceof Element && record.target.matches(selector)
+          : [...record.addedNodes, ...record.removedNodes].some(containsThemeColor),
+      );
+      if (themeColorChanged) syncBrowserThemeColor();
+    });
+    observer.observe(document.head, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["content", "media"],
+    });
+    syncBrowserThemeColor();
+    return () => observer.disconnect();
+  }, []);
+
+  function selectMode(next: string) {
+    if (!isThemeMode(next)) return;
     setMode(next);
     applyTheme(resolveTheme(next), next);
     try {
@@ -78,21 +105,24 @@ export function ThemeToggle() {
     }
   }
 
-  const label = modeLabels[mode];
-
   return (
-    <button
-      className="theme-toggle"
-      type="button"
-      onClick={cycleMode}
-      aria-label={`Theme: ${label}. Click to change.`}
-      title="Change color theme (system / light / dark)"
-    >
+    <label className="theme-toggle">
+      <span className="sr-only">Color theme</span>
       <span
         className={`theme-toggle__disc theme-toggle__disc--${mode}`}
         aria-hidden="true"
       />
-      <span className="theme-toggle__label">{label}</span>
-    </button>
+      <select
+        className="theme-toggle__select"
+        value={mode}
+        onChange={(event) => selectMode(event.target.value)}
+      >
+        {themeModes.map((themeMode) => (
+          <option key={themeMode} value={themeMode}>
+            {modeLabels[themeMode]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

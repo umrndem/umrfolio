@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { ProjectCard } from "@/components/ProjectCard";
 import { RangeLine } from "@/components/RangeLine";
@@ -25,43 +26,52 @@ export default function Home() {
     description: siteSettings.description,
   });
 
-  const headlineWords = homeContent.hero.title.split(" ");
-
   return (
     <main id="main-content" tabIndex={-1}>
       <StructuredData value={structuredData} />
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__copy">
-          <h1 id="hero-title">
-            <span>{headlineWords.slice(0, 2).join(" ")} </span>
-            <span>{headlineWords.slice(2, -2).join(" ")} </span>
-            <span className="hero__title-accent">{headlineWords.slice(-2).join(" ")}</span>
-          </h1>
-          <p className="hero__intro">
-            I’m {profile.shortName}, {homeContent.hero.introduction}
-          </p>
-          <div className="hero__actions">
-            <a className="button-link" href={`#${sectionIds.work}`}>
-              {homeContent.hero.primaryAction} <span aria-hidden="true">↓</span>
-            </a>
-            <a className="text-link" href={`mailto:${profile.email}`}>
-              {profile.email} <span aria-hidden="true">↗</span>
-            </a>
+        <div className="hero__visual">
+          <div className="hero__art" aria-hidden="true">
+            <Image
+              src="/images/identity/red-ribbon.webp"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 760px) 100vw, 80vw"
+            />
+          </div>
+          <div className="hero__copy">
+            <h1 id="hero-title">{homeContent.hero.title}</h1>
+            <div className="hero__actions">
+              <a className="button-link" href={`#${sectionIds.work}`}>
+                {homeContent.hero.primaryAction} <span aria-hidden="true">↓</span>
+              </a>
+              <a className="text-link" href={`mailto:${profile.email}`}>
+                {profile.email} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
+        <p className="hero__coordinates">{homeContent.hero.kicker}</p>
+      </section>
+
+      <section className="intro-section" aria-label={`About ${profile.shortName}`}>
         <ProfilePortrait
           asset={profile.portrait}
           name={profile.name}
           location={profile.location}
           placeholder={homeContent.hero.portraitPlaceholder}
         />
-        <p className="hero__coordinates">{homeContent.hero.kicker}</p>
-      </section>
-
-      <section className="current-section" aria-label={homeContent.hero.currentLabel}>
-        <div className="current-section__inner">
-          <p>{homeContent.hero.currentLabel}</p>
-          <p>{homeContent.hero.current}</p>
+        <div className="intro-section__copy">
+          <p className="hero__intro">
+            I’m {profile.shortName}, {homeContent.hero.introduction}
+          </p>
+          <div className="current-section" aria-label={homeContent.hero.currentLabel}>
+            <div className="current-section__inner">
+              <p>{homeContent.hero.currentLabel}</p>
+              <p>{homeContent.hero.current}</p>
+            </div>
+          </div>
         </div>
       </section>
 

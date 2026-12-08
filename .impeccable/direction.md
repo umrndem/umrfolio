@@ -1,11 +1,29 @@
 # Portfolio direction
 
-THESIS: Show Umar’s actual software and data work with a personal studio presentation and straightforward routes into the evidence.
+THESIS: Show Umar’s approved software and data work through an art-led personal
+studio, large human introduction, and compact routes into detailed evidence.
 
-OWN-WORLD: Charcoal #151715, off-white #f2f1ee, solid maroon #b52b38, rose-maroon #e66a73. Space Grotesk display and Manrope body. Approved real portrait backed by a single tilted maroon plane. No progressively faded red project surfaces. Preserve the U/N identity and every factual content module.
+OWN-WORLD: Main red #c71616, neutral light #f6f6f2, neutral dark #0c0c0c, polished
+chrome in generated decorative media. Space Grotesk display, Manrope prose,
+JetBrains Mono metadata. Header, hero, footer, fields, and dock have complete
+light/dark families. Preserve U/N and the approved portrait; remove positional
+faded-red project surfaces. Main red occupies substantial panels and artwork.
 
-STORY: Introduction and current work → selected projects → technical range → experience → open source → approach → background → contact. Published project ordering remains unchanged.
+STORY: Art-led hero → portrait/personal introduction and current work → seven
+native details project rows → split red technical-range panel → experience →
+open source → bordered approach grid with full-red hover panels → background →
+large email/contact close. Content, published order, routes, and facts stay intact.
 
-FIRST VIEWPORT: Large three-line approved headline, personal portrait and one maroon backing plane, direct selected-work/email actions. Bottom navigation makes exploration persistent; its centre is the U/N home mark.
+FIRST VIEWPORT: Transparent red/chrome ribbon dominates the stage. Smaller
+approved h1 and work/email actions sit at lower left. Generated artwork is
+purely decorative; tracked source and exact prompt are in .impeccable/assets/.
+No reference media was copied. The personal portrait follows the opening.
 
-FORM: Experience mode, code-led implementation. Concept seed c9789523 assigned index 4; the user’s explicit reference, blended existing identity, and full creative delegation bind the visual direction. Signature is the persistent bottom dock with central identity and section-aware active state, carried across all routes and mobile. Static top masthead, flat editorial project planes, restrained portrait entrance, scroll-gated technical-range fills. Reduced motion renders final states; content stays visible without reveal JavaScript.
+FORM: Experience mode. Quiet canvas, conspicuous colored media/blocks, wide
+spacing, clear rules, native project disclosure, and persistent bottom dock.
+Original U/N five-layer animation and smaller padded dock mark retain geometry,
+440ms travel/reveal, 300ms fades, and expanding-bar/mobile reflow behavior. The
+native theme select exposes System/Light/Dark; saved manual mode wins and browser
+chrome follows the resolved theme. Content is visible by default; reduced motion
+shows final states. This corrects the first pass's permanent-charcoal/tiny-accent
+reading of the reference rather than carrying it forward.

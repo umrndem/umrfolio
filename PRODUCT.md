@@ -20,7 +20,14 @@ Repository-verified: Next.js App Router, typed local content, seven public proje
 
 ## Brand Commitments
 
-User-verified on 8 December 2026: reimagine the portfolio with full creative control, blending the existing identity and main red with the black surfaces, deliberate color use, and bottom global navigation of the Alchemists reference. Remove the disliked progressively faded red project backgrounds. Existing U/N mark and approved portrait remain identity assets. Existing light/dark theme functionality remains supported.
+User-verified on 8 December 2026: blend the existing U/N identity and main red
+with the Alchemists reference's art-led structure, deliberate substantial color,
+and persistent bottom navigation. Preserve original U/N geometry/animation in
+the header and smaller padded expanding dock. Remove progressively faded red
+project backgrounds. Provide complete Light and Dark themes plus explicit
+System selection; saved manual choice must win over OS preference. Existing
+approved portrait and factual content remain unchanged. Decorative generated
+brand artwork is distinct from the identity mark and project evidence.
 
 ## Evidence on Hand
 

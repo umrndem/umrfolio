@@ -1,236 +1,156 @@
 # Light and dark theme maintenance
 
-The portfolio uses two semantic CSS palettes and one small client control. There
-is no theme package and no duplicated dark-mode component tree.
+The portfolio uses two complete semantic CSS palettes and a labeled native
+select. There is no theme package or duplicated component tree.
 
 ## Files involved
 
 | File | Responsibility |
 |---|---|
-| `src/app/globals.css` | Light tokens on `:root`, dark overrides on `:root[data-theme="dark"]`, component behavior |
-| `src/systems/theme.ts` | Theme type, storage key, pre-paint bootstrap script |
-| `src/components/ThemeToggle.tsx` | System/light/dark cycle, persistence, accessible mode label |
-| `src/app/layout.tsx` | Inline bootstrap placement, native color-scheme metadata, browser theme colors |
+| `src/app/globals.css` | Light `:root` tokens, dark overrides, and themed components |
+| `src/systems/theme.ts` | Types, mode validation, storage key, pre-paint bootstrap, browser-color synchronization |
+| `src/components/ThemeToggle.tsx` | Native System/Light/Dark select, restore/persistence, OS listener |
+| `src/app/layout.tsx` | Bootstrap in head, initial color-scheme/browser metadata |
 | `src/app/icon.svg` | Static identity colors outside document CSS |
-| `src/app/opengraph-image.tsx` | Generated-image colors outside document CSS |
+| `src/app/opengraph-image.tsx` | Social-image colors outside document CSS |
 
 ## Initialization flow
 
 ```mermaid
 flowchart TD
-  A[Document head starts] --> B[Read localStorage key]
-  B --> C{Stored explicit light or dark?}
-  C -- yes --> D[Use stored choice]
-  C -- no --> E[Read prefers-color-scheme]
-  D --> F[Set data-theme and colorScheme]
-  E --> F
-  F --> G[CSS and React render]
-  G --> H[ThemeToggle syncs accessible mode label]
+  A[Document head] --> B[Read umrfolio-theme]
+  B --> C{Supported stored mode?}
+  C -- no --> D[Use system]
+  C -- yes --> E[Use saved mode]
+  D --> F[Resolve OS preference]
+  E --> G{System mode?}
+  G -- yes --> F
+  G -- no --> H[Use explicit light or dark]
+  F --> I[Set theme, mode, and native colorScheme]
+  H --> I
+  I --> J[Sync browser theme-color from hero token]
+  J --> K[Hydrated select restores saved mode directly]
 ```
 
-`themeBootstrapScript` is injected in `<head>` before body content. It sets:
+`themeBootstrapScript` runs in `<head>` before the body. It writes
+`data-theme="light|dark"`, `data-theme-mode="system|light|dark"`, and
+`style.colorScheme` on `<html>`. CSS falls back to light if storage or
+`matchMedia` is unavailable. Initial markup is consistent between server/client;
+browser-only state is restored after hydration.
 
-```html
-<html data-theme="light">
-```
+Both bootstrap and `syncBrowserThemeColor()` read the resolved
+`--color-hero-bg`, update all `meta[name="theme-color"]` entries, and remove
+media restrictions. Bootstrap retries at DOMContentLoaded if needed, after CSS
+has become available. Browser chrome follows a manual choice as well as an OS
+choice; static media-only metadata cannot override it. A cleanup-backed head
+`MutationObserver` in `ThemeToggle` catches Next.js soft-navigation replacement
+of theme-color tags. It filters theme-color nodes and `content`/`media` changes;
+synchronization writes only differing attributes, avoiding an observer loop.
 
-or:
+## Explicit selection and persistence
 
-```html
-<html data-theme="dark">
-```
+The control is a native `<select>` labeled **Color theme**, exposing **System**,
+**Light**, and **Dark** as separate options. It does not cycle through modes on a
+button click. A decorative disc shows split/hollow/filled states respectively.
+The browser supplies native keyboard selection behavior.
 
-before the interface paints. This prevents a light-first flash for saved/system
-dark users.
+The storage key remains `umrfolio-theme`. A supported saved light/dark mode wins
+over the OS on load, reload, and later OS changes. System mode resolves the OS at
+load and listens for future `prefers-color-scheme` change events. Invalid or
+missing values default to System.
 
-If storage or `matchMedia` fails, CSS falls back to the light `:root` palette.
-
-## System preference
-
-On first visit, with no saved value, the script reads:
-
-```js
-window.matchMedia("(prefers-color-scheme: dark)").matches
-```
-
-In system mode, the site follows the preference at initialization and listens
-for later operating-system changes. Explicit light or dark mode takes priority
-and does not subscribe to system changes.
-
-## Persistence
-
-The storage key is:
-
-```ts
-export const themeStorageKey = "umrfolio-theme";
-```
-
-`ThemeToggle` cycles `system` → `light` → `dark`, writes the key to
-`localStorage`, and updates `data-theme`, `data-theme-mode`, native
-`style.colorScheme`, and its accessible mode label. The bootstrap defaults to
-`system` when no supported stored mode exists.
-
-Changing the storage key forgets existing users’ choices. Treat that as a small
-migration decision and record it in `docs/decisions.md`.
+The restore effect reads storage directly, updates the select, and applies the
+resolved palette. The OS-listener effect has no immediate apply: applying the
+initial React `system` state before restoration would overwrite a saved manual
+choice. Keep that ordering. Storage failure leaves the in-memory choice usable.
+Changing the storage key requires a documented migration decision.
 
 ## CSS behavior
 
-Light is the default:
+Light defaults to a neutral `#f6f6f2` canvas; dark uses neutral `#0c0c0c`.
+Components consume role tokens rather than defining their own palettes.
 
-```css
-:root {
-  color-scheme: light;
-  --color-bg-primary: #f2f1ee;
-  /* semantic light tokens */
-}
-```
+- Header and hero use complete `--color-hero-*` families in both modes.
+- Footer uses `--color-footer-*`; fields have dedicated background, hover,
+  border, placeholder, text, and error values.
+- Dock uses complete `--color-dock-*` families, including inverse active states.
+- Reading surfaces and expanded project details follow neutral theme roles.
+- Main-red filled actions and range/approach panels remain `#c71616` with light
+  ink in both themes. Text emphasis uses readable theme-specific red.
+- Native controls and scrollbars inherit the resolved color-scheme.
+- Profile/project images receive no theme filter. Transparent decorative hero
+  art is composited directly over the actual themed canvas.
 
-Dark overrides the same roles:
+No header, hero, footer, or dock is permanently charcoal in light mode.
 
-```css
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg-primary: #151715;
-  /* semantic dark tokens */
-}
-```
+## Adding or changing tokens
 
-Components should not need theme selectors. They consume the same semantic token
-in both modes. Use a theme-specific selector only for behavior that cannot be
-expressed through a role token, such as which visible label the toggle shows.
+1. Define a semantic role in `:root` and its dark override when needed.
+2. Use it in component CSS and inspect every adjacent text/border/focus pair.
+3. Update `docs/brand-identity.md`, `docs/design-system.md`, root `DESIGN.md`, and
+   `.impeccable/design.json` together when reusable design values change.
+4. Review initial `themeColor` values in `layout.tsx` after ground changes;
+   runtime synchronization must still resolve from `--color-hero-bg`.
+5. Review favicon/social-image renderers after brand changes.
+6. Run `npm run check` and the visual checks below.
 
-## Add a semantic token
-
-1. Name the role, not the color:
-
-   ```css
-   --color-evidence-surface: #...;
-   ```
-
-2. Add a light value to `:root`.
-3. Add a dark value to `:root[data-theme="dark"]`.
-4. Use the variable in the component CSS.
-5. Verify every text/border/focus pair on that surface.
-6. Update `docs/design-system.md`; add the exact palette value to
-   `docs/brand-identity.md` if it is part of the brand system.
-7. Run both theme tests and `npm run check`.
-
-Do not name a token `--red-2` or copy raw hex values into a component.
-
-## Change an existing token
-
-Keep the semantic role stable. For example, a brand fill must still support white
-text, focus visibility, and hover distinction after changing its value.
-
-Check all consumers:
-
-```bash
-rg -n -- "--color-brand-fill" src/app/globals.css
-```
-
-If page-background colors change, synchronize the `themeColor` values in
-`src/app/layout.tsx`. If brand colors change, review `src/app/icon.svg` and
-`src/app/opengraph-image.tsx`, which cannot consume document CSS variables.
-
-## Component theme behavior
-
-- The static masthead, hero, footer, and floating bottom dock remain charcoal in
-  both modes, using dedicated stage/dock/footer tokens.
-- Reading canvases and project panels switch between off-white/neutral light
-  and charcoal/neutral dark; no project uses a red opacity scale.
-- Maroon filled actions retain white ink. Brand text uses a lighter accent in
-  dark mode rather than the filled-action token.
-- The theme disc and accessible label identify system/light/dark mode.
-- Profile/project images do not receive automatic color filters.
-- Native form/browser surfaces inherit `color-scheme`. Footer inputs use their
-  own text, placeholder, border, focus, and status tokens on charcoal.
-
-## Charts and future diagrams
-
-The current site has no chart library. `RangeLine` is a labelled diagram, and
-labels/geometry duplicate its color meaning.
-
-If a chart is added:
-
-- define semantic series tokens in both modes;
-- do not distinguish adjacent series only by maroon shades;
-- add labels/patterns/geometry;
-- test tooltips, axes, grid lines, and focus in both themes;
-- do not add a global chart theme dependency for one visual.
+Do not scatter literal palette values through components. A brand fill must
+continue to support its light ink and visible focus after a color change.
 
 ## Contrast requirements
 
-The core palette is in `docs/brand-identity.md`; calculate contrast against
-the actual adjacent surfaces when changing tokens. Maintain at least the project’s WCAG AA target:
+Maintain 4.5:1 for ordinary text and 3:1 for large text and meaningful graphical
+boundaries. Current field borders exceed 3:1 against both the field fill and
+adjacent footer: light border `#7b7b75` against white/`#eaeae6`; dark border
+`#767676` against `#1c1c1c`/`#131313`. Recalculate after edits.
 
-- 4.5:1 for ordinary text;
-- 3:1 for large text and meaningful graphical boundaries;
-- clearly visible keyboard focus against every adjacent surface.
-
-Also verify hover/focus states, text on brand fills, muted metadata, footer text,
-and the fixed charcoal stages. Passing one page-background ratio does not prove
-the same token works on every surface.
+Also check muted labels, placeholders, native select, active dock controls,
+open/closed project controls, red panels, and focus. Passing one page-ground
+ratio does not certify a component on a different surface.
 
 ## Manual theme test
 
 ### System preference
 
-1. Clear the saved choice:
-
-   ```js
-   localStorage.removeItem("umrfolio-theme");
-   ```
-
-2. Set the browser/OS emulation to light; reload.
-3. Set it to dark; reload.
-4. Confirm the correct mode appears before content paint.
+1. Remove `localStorage["umrfolio-theme"]` and reload under light OS emulation.
+2. Confirm System is selected, light renders before paint, native color-scheme
+   is light, and theme-color equals the resolved hero background.
+3. Change OS preference to dark while open; confirm all major surfaces and
+   browser chrome follow. Reload and check again.
 
 ### Manual choice
 
-1. Cycle system → light → dark.
-2. Confirm the accessible mode label and `data-theme-mode` change.
-3. Reload and confirm persistence.
-4. Change system preference and reload; the saved manual choice should win.
+1. Choose Light explicitly under dark OS preference, then Dark under light OS.
+2. Confirm select value, root mode/theme, color-scheme, and theme-color agree.
+3. Reload; saved explicit choice must win. Follow a Next.js link to a case study
+   and back, confirming every theme-color tag still matches the manual palette.
+   Change the OS while open and confirm it does not override the manual choice.
+4. Return to System and confirm future OS changes work again.
+5. Operate the select by keyboard and inspect its focus indicator.
 
 ### Visual scope
 
-Check:
-
-- homepage hero, range, all neutral project panels, about, footer;
-- at least one private/sanitized and one public case study;
-- static masthead and floating dock while scrolling, including active links;
-- focus rings and skip link;
-- profile placeholder/image;
-- optional project media and captions;
-- mobile and desktop.
+Check desktop/mobile homepage art, intro, all seven open/closed project rows,
+range panel, approach grid, background, footer fields, and idle/expanded dock.
+Also inspect a private/sanitized and public case study, open source, and
+acknowledgements. Check keyboard focus, skip link, anchors, media/captions,
+manual-choice persistence, and bottom clearance.
 
 ### Reduced motion
 
-Emulate `prefers-reduced-motion: reduce` and confirm:
+Emulate `prefers-reduced-motion: reduce`. Scrolling becomes immediate; range fills show final states; durations collapse; sections remain
+visible. Native disclosures still open/close and both U/N marks remain usable.
 
-- smooth scroll becomes automatic;
-- range animation and transitions collapse;
-- portrait entrance is suppressed; sections remain visible; range fills show
-  their final state immediately;
-- button hover does not translate;
-- portrait, project cover, and arrow hover transforms are suppressed;
-- no content disappears.
-
-Finish with:
-
-```bash
-npm run check
-```
+Finish with `npm run check`.
 
 ## Common theme failures
 
-- **Flash before dark mode:** bootstrap moved below body content, was made async,
-  or throws before setting the dataset.
-- **Toggle looks right but native controls do not:** `style.colorScheme` was not
-  updated.
-- **Theme resets after reload:** storage key changed or storage writes fail.
-- **One component stays light:** it uses a raw color or missing dark token.
-- **Hydration warning:** server/client markup depends on browser-only theme state;
-  keep visual theme in CSS and synchronize accessibility state after mount.
-- **Metadata browser bar is wrong:** `themeColor` values in `layout.tsx` are out
-  of sync with page grounds.
+- **Flash before dark:** bootstrap moved below the body or failed before datasets.
+- **Select resets to System:** restore effect stopped reading storage directly.
+- **Saved manual theme is overwritten:** OS listener immediately applied its
+  initial state or subscribed outside System mode.
+- **Native controls disagree:** `style.colorScheme` was not updated.
+- **One surface stays dark/light:** missing semantic override or literal color.
+- **Hydration mismatch:** initial markup depends on browser-only state.
+- **Browser bar disagrees:** runtime theme-color sync is missing, ran before CSS
+  without retry, or retained media attributes.

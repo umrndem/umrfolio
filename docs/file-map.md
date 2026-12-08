@@ -70,9 +70,9 @@ framework files are intentionally not documented line by line.
 | `src/components/Reveal.tsx` | Shared section wrappers; visible by default in the current CSS | Wrapper host element changes | Project-card choreography or ETS-style scrub scenes |
 | `src/components/SiteFooter.tsx` | Shared contact form shell, socials, optional résumé, acknowledgement utility link | Footer structure changes | Duplicate profile/social/acknowledgement content |
 | `src/components/ContactForm.tsx` | Client contact form posting to `/api/contact` | Form fields, status copy, or submission UX | Mail provider secrets or inbox logic |
-| `src/components/ThemeToggle.tsx` | Client-side theme switching and state accessibility | Theme interaction changes | Palette values |
+| `src/components/ThemeToggle.tsx` | Labeled native System/Light/Dark select, persistence and OS/manual priority | Theme interaction changes | Palette values |
 | `src/components/ProfilePortrait.tsx` | Approved portrait or fallback placeholder | Rendering/crop behavior changes | Profile asset path or public copy |
-| `src/components/ProjectCard.tsx` | Homepage project summaries and cover media | Card presentation changes | Project facts |
+| `src/components/ProjectCard.tsx` | Native details/summary project rows; expanded facts, media, range, stack and links | Card presentation changes | Project facts |
 | `src/components/ContentImage.tsx` | Optimized project image and caption rendering | Shared image rendering changes | Asset-specific facts |
 | `src/components/RangeLine.tsx` | Technical-range diagram with scroll-gated fill and span caption | Range interaction/presentation changes | A second range-point source |
 | `src/components/SectionHeading.tsx` | Homepage section heading layout | Shared heading markup changes | Section-specific copy |
@@ -82,7 +82,7 @@ framework files are intentionally not documented line by line.
 
 | Path | Responsibility | Edit when | Relationships |
 |---|---|---|---|
-| `src/systems/theme.ts` | Theme type, storage key, pre-paint bootstrap | Persistence or initial-theme logic changes | Used by layout and `ThemeToggle` |
+| `src/systems/theme.ts` | Theme types, mode validation, storage key, pre-paint bootstrap, browser theme-color synchronization | Persistence or initial-theme logic changes | Used by layout and `ThemeToggle` |
 | `src/lib/structured-data.ts` | Builds public Person JSON-LD | Structured-data fields change | Inputs come from profile/social/site settings |
 | `scripts/validate-content.ts` | CLI entry for content and asset checks | Validation inputs or file checks change | Runs through `npm run validate:content` and `npm test` |
 
@@ -90,6 +90,7 @@ framework files are intentionally not documented line by line.
 
 | Path | Purpose | Edit when | Restrictions |
 |---|---|---|---|
+| `public/images/identity/` | Decorative transparent red/chrome hero WebP and exact-prompt sidecar | Updating decorative artwork | Not a logo or project evidence; see `docs/brand-artwork.md` |
 | `public/images/profile/` | Approved portrait files | Replacing/adding profile imagery | No private or unapproved photos |
 | `public/images/projects/` | Sanitized covers and case-study galleries | Adding approved project media | Never store internal/private screenshots |
 | `public/images/social/` | Optional static social previews | Replacing generated previews with files | Must be public-safe |
@@ -107,6 +108,14 @@ framework files are intentionally not documented line by line.
 | `docs/project-content-guide.md` | Project schema, examples, routes, confidentiality |
 | `docs/assets-guide.md` | Asset formats, dimensions, naming, optimization, alt text |
 | `docs/design-system.md` | Current visual rules and component variants |
+| `docs/brand-identity.md` | Main-red identity and complete light/dark palette bindings |
+| `docs/brand-artwork.md` | Decorative generated-art purpose, source/export paths, prompt and provenance |
+| `DESIGN.md` | Portable design record with machine-readable YAML tokens |
+| `PRODUCT.md` | Product context and user-confirmed durable brand commitments |
+| `.impeccable/design.json` | Design sidecar: metadata, motion, breakpoints, and component previews |
+| `.impeccable/direction.md` | Current homepage surface direction |
+| `.impeccable/assets/red-ribbon.png` | Tracked transparent source of decorative hero artwork |
+| `.impeccable/assets/red-ribbon.json` | Exact generation prompt, method/date, export and verification provenance |
 | `docs/theme-maintenance.md` | Light/dark theme implementation and contrast checks |
 | `docs/seo-and-metadata.md` | Titles, canonical URLs, social images, JSON-LD, sitemap |
 | `docs/development-workflow.md` | Branch-to-commit workflow and commands |

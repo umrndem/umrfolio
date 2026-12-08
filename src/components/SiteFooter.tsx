@@ -7,6 +7,12 @@ import { profile, socialLinks } from "@/content/profile";
 export function SiteFooter() {
   return (
     <footer className="site-footer" id={sectionIds.contact}>
+      <a className="site-footer__email" href={`mailto:${profile.email}`}>
+        {profile.email}
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.25" />
+        </svg>
+      </a>
       <div className="site-footer__lead">
         <h2>
           {homeContent.footer.headline[0]}

@@ -32,6 +32,8 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
   let started = performance.now();
   let scroll = 0;
   let scrollTarget = 0;
+  let foldStart = 0;
+  let foldDistance = 1;
   let visible = false;
   let touch: { id: number; x: number; y: number; dragging: boolean } | null = null;
   let pulse = 0;
@@ -118,12 +120,20 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     if (visible && !frame && !motion.matches) frame = requestAnimationFrame(update);
   }
 
+  function followScroll() {
+    const next = clamp((window.scrollY - foldStart) / foldDistance);
+    if (next === scrollTarget) return;
+    scrollTarget = next;
+    schedule();
+  }
+
   function measure() {
     if (motion.matches) return;
     const rect = svg.getBoundingClientRect();
     const wasVisible = visible;
-    visible = rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+    visible = rect.width > 0 && rect.bottom >= 0 && rect.top <= window.innerHeight;
     if (!visible) {
+      window.removeEventListener("scroll", followScroll);
       cancelAnimationFrame(frame);
       frame = 0;
       pointer.force = target.force = 0;
@@ -134,13 +144,16 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     const nextUnit = (unit * rect.height * width) / (height * rect.width);
     const resized = horizontalUnit !== nextUnit;
     horizontalUnit = nextUnit;
-    const start = Math.min(window.innerHeight * 0.18, rect.top + window.scrollY);
-    const next = clamp((start - rect.top) / (start + rect.height * 0.33));
-    if (!wasVisible) scroll = next;
-    if (!wasVisible || resized || next !== scrollTarget) {
-      scrollTarget = next;
-      schedule();
+    const documentTop = rect.top + window.scrollY;
+    const start = Math.min(window.innerHeight * 0.18, documentTop);
+    foldStart = documentTop - start;
+    foldDistance = start + rect.height * 0.33;
+    followScroll();
+    if (!wasVisible) {
+      scroll = scrollTarget;
+      window.addEventListener("scroll", followScroll, { passive: true });
     }
+    if (!wasVisible || resized) schedule();
   }
 
   function shape(event: PointerEvent) {
@@ -202,6 +215,7 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
   }
 
   function resetMotion() {
+    window.removeEventListener("scroll", followScroll);
     release();
     cancelAnimationFrame(frame);
     frame = 0;
@@ -220,6 +234,10 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     if (zoomed && touch) release();
   }
 
+  // Only the on-screen layout listens for scrolling. The fold uses cached
+  // document coordinates so scrolling never has to measure either SVG.
+  const intersection = new IntersectionObserver(measure);
+  intersection.observe(svg);
   measure();
   syncZoom();
   const controller = new AbortController();
@@ -236,10 +254,11 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     { signal },
   );
   svg.addEventListener("pointercancel", release, { signal });
-  window.addEventListener("scroll", measure, { passive: true, signal });
   window.addEventListener("resize", measure, { signal });
   motion.addEventListener("change", resetMotion, { signal });
   return () => {
+    intersection.disconnect();
+    window.removeEventListener("scroll", followScroll);
     cancelAnimationFrame(frame);
     window.clearTimeout(pulse);
     controller.abort();

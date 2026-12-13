@@ -45,14 +45,8 @@ function NavigationGlyph({ id }: { id: string }) {
 }
 
 // A local track follows the animated width of its tile, even mid-hover.
-function Progress({ index = 0 }: { index?: number }) {
-  return (
-    <span
-      className="site-dock__progress"
-      style={{ transform: `scaleX(clamp(0, var(--reading-progress, 0) - ${index}, 1))` }}
-      aria-hidden="true"
-    />
-  );
+function Progress() {
+  return <span className="site-dock__progress" aria-hidden="true" />;
 }
 
 export function PrimaryNav() {
@@ -61,7 +55,7 @@ export function PrimaryNav() {
   const dock = useRef<HTMLElement>(null);
   const activeSection = useActiveSection(primaryNavigation, 0.4, dock);
 
-  const links = primaryNavigation.map(({ href, label }, index) => (
+  const links = primaryNavigation.map(({ href, label }) => (
     <Link
       className="site-dock__link"
       data-section={href.split("#")[1]}
@@ -71,7 +65,7 @@ export function PrimaryNav() {
       aria-current={activeSection === href ? "location" : undefined}
       onClick={(event) => handleNavAnchorClick(event, href)}
     >
-      {isHome && <Progress index={index + 1} />}
+      {isHome && <Progress />}
       <NavigationGlyph id={href.split("#")[1]} />
       <RollingText text={label} />
     </Link>

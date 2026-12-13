@@ -629,6 +629,21 @@ svg {
   pointer-events: none;
 }
 
+/* The browser scrubs each tile's own range, including while its width changes. */
+.site-dock__progress[data-scroll-linked] {
+  animation: reading-progress linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .site-dock__link[data-section="approach"] {
   --color-dock-hover: var(--color-print-lilac);
   --dock-hover-ink: var(--color-print-black);

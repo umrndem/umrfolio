@@ -157,15 +157,20 @@ separate file.
 ### Site shell
 
 - `SiteHeader` holds `LogoMark`, local time and the theme menu.
-- `PrimaryNav` and `useActiveSection` measure progress against each home tile.
-  Other routes retain continuous progress. `CaseStudyNav` tracks its own links.
+- `PrimaryNav` and `useActiveSection` cache the home section boundaries on
+  layout changes. Native scroll timelines fill each tile across its interval.
+  Where unsupported, a transform updates the current bar directly. Keep
+  per-frame progress off the dock's inherited styles. Other routes retain
+  continuous progress. `CaseStudyNav` tracks its own links.
 - `ScrollToTop` handles new paths and preserves browser history for fragment links.
 - `SiteFooter` renders the contact form, email, socials and acknowledgements link.
 
 ### Content display
 
-- `KineticName` draws the accessible name from `profile.name`. Pointer and
-  scroll updates are local to its SVGs. `ProfilePortrait` follows the opening.
+- `KineticName` draws the accessible name from `profile.name`. Only the
+  visible SVG listens for scroll. Its cached fold distance and elapsed-time
+  easing keep motion independent of the refresh rate. `ProfilePortrait`
+  follows the opening.
 - `ProjectIndex` synchronizes the active illustration. `ProjectCard` renders
   disclosures and touch links from the same project. `ProjectArtwork` selects
   a local drawing by slug. `ContributionTile` stores the entry point for color.

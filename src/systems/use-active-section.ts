@@ -18,62 +18,99 @@ export function useActiveSection(
   const trackSections = !dock || pathname === "/";
 
   useEffect(() => {
-    let frame = 0;
+    const bars = Array.from(
+      dock?.current?.querySelectorAll<HTMLElement>(".site-dock__progress") ?? [],
+    );
+    const nativeProgress =
+      bars.length > 0 &&
+      CSS.supports("animation-timeline: scroll(root)") &&
+      CSS.supports("animation-range: 0px 1px");
+
+    if (nativeProgress) {
+      for (const bar of bars) bar.toggleAttribute("data-scroll-linked", true);
+      // Continuous progress needs no JS scroll handler or layout measurements.
+      if (!trackSections) return;
+    }
+
     const sections = trackSections
       ? links.map(({ href }) => ({ href, element: document.getElementById(href.split("#")[1]) }))
       : [];
+    let frame = 0;
+    let needsLayout = true;
+    let active = -1;
+    let distance = 0;
+    let stops: number[] = [];
+
+    function measure() {
+      needsLayout = false;
+      const viewport = window.innerHeight;
+      distance = Math.max(0, document.documentElement.scrollHeight - viewport);
+      // Reserve a little travel for the last tiles on very tall screens.
+      const reserve = dock ? Math.min(viewport * 0.18, distance / (sections.length + 1)) : 0;
+      stops = [0];
+      for (const [index, { element }] of sections.entries()) {
+        // Use the layout position, unaffected by the case study's entrance translation.
+        const anchor = (element?.offsetTop ?? distance) - viewport * offset;
+        const latest = distance - reserve * (sections.length - index);
+        stops.push(Math.max(0, Math.min(anchor, latest)));
+      }
+      stops.push(distance);
+
+      if (nativeProgress) {
+        bars.forEach((bar, i) => {
+          bar.style.setProperty("animation-range", `${stops[i]}px ${stops[i + 1]}px`);
+        });
+      }
+    }
 
     function updateSection() {
       frame = 0;
-      const viewport = window.innerHeight;
-      const distance = Math.max(0, document.documentElement.scrollHeight - viewport);
+      if (needsLayout) measure();
       const y = Math.min(distance, Math.max(0, window.scrollY));
-
-      // On very tall screens, reserve a little travel for the last tiles.
-      // Late footer changes must not shift the opening or Work boundary.
-      const reserve = dock ? Math.min(viewport * 0.18, distance / (sections.length + 1)) : 0;
       const atEnd = distance > 0 && y >= distance - 0.5;
-      let current = "";
       let step = 0;
-      let start = 0;
-      let end = distance;
-      for (const [index, { element, href }] of sections.entries()) {
-        if (!element || !distance) continue;
-        const anchor = element.getBoundingClientRect().top + window.scrollY - viewport * offset;
-        const latest = distance - reserve * (sections.length - index);
-        const boundary = Math.max(0, Math.min(anchor, latest));
-        if (boundary > y && !atEnd) {
-          end = boundary;
-          break;
+      while (distance && step < sections.length && (atEnd || y >= stops[step + 1])) step++;
+
+      if (step !== active) {
+        active = step;
+        setActiveSection(sections[step - 1]?.href ?? "");
+        if (!nativeProgress) {
+          bars.forEach((bar, index) => {
+            if (index !== step) bar.style.transform = index < step ? "scaleX(1)" : "scaleX(0)";
+          });
         }
-        current = href;
-        start = boundary;
-        step++;
       }
 
-      if (dock?.current) {
-        const fraction = atEnd ? 1 : end > start ? (y - start) / (end - start) : 0;
-        dock.current.style.setProperty("--reading-progress", String(step + fraction));
+      // Older browsers only need a transform on the one partially filled bar.
+      if (!nativeProgress && bars[step]) {
+        const span = stops[step + 1] - stops[step];
+        const fraction = atEnd ? 1 : span > 0 ? (y - stops[step]) / span : 0;
+        bars[step].style.transform = `scaleX(${fraction})`;
       }
-      setActiveSection(current);
     }
 
     function scheduleUpdate() {
       if (!frame) frame = window.requestAnimationFrame(updateSection);
     }
 
+    function invalidateLayout() {
+      needsLayout = true;
+      scheduleUpdate();
+    }
+
     // Native details, font swaps and form feedback can all move the boundaries.
-    const observer = new ResizeObserver(scheduleUpdate);
+    const observer = new ResizeObserver(invalidateLayout);
     observer.observe(document.body);
+    for (const { element } of sections) if (element) observer.observe(element);
     updateSection();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", invalidateLayout);
 
     return () => {
       observer.disconnect();
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", invalidateLayout);
     };
   }, [links, offset, pathname, dock, trackSections]);
 

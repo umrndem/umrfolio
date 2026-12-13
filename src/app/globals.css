@@ -4157,33 +4157,48 @@ svg {
 .oss-feature__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: calc(var(--spread) / 2);
   padding: 0;
-  border-block: 1px solid var(--color-border);
+  border: 1px solid var(--color-border);
   list-style: none;
 }
 
 .oss-feature__list > li + li {
-  position: relative;
+  border-left: 1px solid var(--color-border);
 }
 
-.oss-feature__list > li + li::before {
-  position: absolute;
-  inset-block: 0;
-  left: calc(var(--spread) / -4);
-  width: 1px;
-  background: var(--color-border);
-  content: "";
+@property --fill-radius {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
 }
 
 .oss-feature__list article {
   position: relative;
+  isolation: isolate;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: start;
-  padding: clamp(1.75rem, 3vw, 3rem) clamp(1.25rem, 2.5vw, 2.5rem);
-  transition: background-color 280ms;
+  /* Share spare width inside the hit area so color reaches both dividers. */
+  padding: clamp(1.75rem, 3vw, 3rem)
+    calc(clamp(1.25rem, 2.5vw, 2.5rem) + var(--spread) / 6);
+}
+
+/* A CSS circle measures its radius against the normalized diagonal.
+   sqrt(2) covers the opposite corner even when entered at a corner. */
+.oss-feature__list article::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: var(--merge-fill);
+  clip-path: circle(var(--fill-radius, 0%) at var(--entry-x, 10%) var(--entry-y, 12%));
+  transition: --fill-radius 380ms cubic-bezier(0.45, 0, 0.55, 1);
+  pointer-events: none;
+}
+
+.oss-feature__list article > * {
+  transition: color 120ms 130ms;
 }
 
 .oss-feature__repository {
@@ -4249,7 +4264,28 @@ svg {
   --merge-accent: var(--color-rose-link);
 }
 
-.oss-feature__list article:is(:hover, :focus-within),
+.oss-feature__list article:is(:hover:not([data-touch]), :has(:focus-visible), :active) {
+  --color-text-secondary: var(--color-print-black);
+  --color-link: var(--color-print-black);
+  --color-link-hover: var(--color-print-black);
+  --color-focus: var(--color-print-black);
+  --merge-accent: var(--color-print-black);
+  color: var(--color-print-black);
+}
+
+.oss-feature__list article:is(:hover:not([data-touch]), :has(:focus-visible), :active)::before {
+  --fill-radius: 142%;
+  transition: --fill-radius 560ms cubic-bezier(0.25, 0.65, 0.2, 1);
+}
+
+.oss-feature__list article:is(:hover:not([data-touch]), :has(:focus-visible), :active) > * {
+  transition-delay: 50ms;
+}
+
+.oss-feature__list article:is(:hover:not([data-touch]), :has(:focus-visible), :active) svg {
+  transform: rotate(-30deg) scale(1.25);
+}
+
 .oss__entry article:is(:hover, :focus-within) {
   --color-text-secondary: var(--color-print-black);
   --color-link: var(--color-print-black);
@@ -4258,10 +4294,6 @@ svg {
   --merge-accent: var(--color-print-black);
   background: var(--merge-fill);
   color: var(--color-print-black);
-}
-
-.oss-feature__list article:is(:hover, :focus-within) svg {
-  transform: rotate(-30deg) scale(1.25);
 }
 
 .oss__hero {

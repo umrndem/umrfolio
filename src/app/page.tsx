@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ApproachDiagram } from "@/components/ApproachDiagram";
+import { ContributionTile } from "@/components/ContributionTile";
 import { KineticName } from "@/components/KineticName";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
@@ -142,7 +143,7 @@ export default function Home() {
         <ol className="oss-feature__list" role="list">
           {featuredContributions.map(([repository, pull, title, summary]) => (
             <li key={`${repository}#${pull}`}>
-              <article>
+              <ContributionTile>
                 <p className="oss-feature__repository">
                   <svg
                     width="26"
@@ -171,7 +172,7 @@ export default function Home() {
                 >
                   Merged PR #{pull} <span aria-hidden="true">↗</span>
                 </a>
-              </article>
+              </ContributionTile>
             </li>
           ))}
         </ol>

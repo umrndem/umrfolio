@@ -12,7 +12,7 @@ export function ProjectIndex({ children, previews }: ProjectIndexProps) {
   const list = useRef<HTMLDivElement>(null);
 
   const preview = useCallback((target: EventTarget) => {
-    if (!(target instanceof Element)) return;
+    if (!(target instanceof Element) || target.closest(".project-direct")) return;
     const card = target.closest<HTMLElement>("[data-project-index]");
     if (!card) return;
     const next = Number(card.dataset.projectIndex);
@@ -24,21 +24,63 @@ export function ProjectIndex({ children, previews }: ProjectIndexProps) {
   useEffect(() => {
     const rows = list.current;
     if (!rows) return;
-    // Track the reading position when the list is scrolled without a pointer.
-    // A deliberate hover or keyboard selection takes precedence.
+    // On phones the illustration travels with its link. On larger layouts
+    // the sticky preview also follows scroll unless the reader chose a row.
+    const inline = window.matchMedia("(hover: none) and (max-width: 1100px)");
     const wide = window.matchMedia("(min-width: 961px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const visible = new Set<Element>();
+    let settle = 0;
+    let reading: Element | undefined;
+
+    const selectRow = () => {
+      const next = Array.from(visible).at(-1);
+      window.clearTimeout(settle);
+      if (reading !== next || !inline.matches || !motion.matches) {
+        reading?.removeAttribute("data-reading");
+        reading = undefined;
+      }
+      if (!next) return;
+
+      if (inline.matches) {
+        // A quick flick should pass over the list without flashing each print.
+        if (motion.matches && !reading) {
+          settle = window.setTimeout(() => {
+            reading = next;
+            reading.setAttribute("data-reading", "");
+          }, 70);
+        }
+      } else if (
+        wide.matches &&
+        !rows.matches(":hover") &&
+        !rows.parentElement?.matches(":focus-within")
+      ) {
+        preview(next);
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!wide.matches || rows.matches(":hover") || rows.parentElement?.matches(":focus-within"))
-          return;
+        // Adjacent rows can both intersect the reading line. Choose the
+        // one that just arrived and fall back to its neighbor on reversal.
         for (const entry of entries) {
-          if (entry.isIntersecting) preview(entry.target);
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
         }
+        selectRow();
       },
-      { rootMargin: "-35% 0px -64% 0px" },
+      { rootMargin: "-39% 0px -60% 0px" },
     );
     for (const row of rows.children) observer.observe(row);
-    return () => observer.disconnect();
+    inline.addEventListener("change", selectRow);
+    motion.addEventListener("change", selectRow);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(settle);
+      motion.removeEventListener("change", selectRow);
+      inline.removeEventListener("change", selectRow);
+      reading?.removeAttribute("data-reading");
+    };
   }, [preview]);
 
   return (

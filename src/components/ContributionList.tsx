@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { contributions } from "@/content/open-source";
 
 export function ContributionList() {
+  const filter = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const matches = contributions.filter(([repository, pull, title, summary]) =>
@@ -28,9 +29,23 @@ export function ContributionList() {
           </svg>
           <span className="sr-only">Filter contributions</span>
           <input
+            ref={filter}
             type="search"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" &&
+                !event.nativeEvent.isComposing &&
+                window.matchMedia("(pointer: coarse)").matches
+              ) {
+                event.currentTarget.blur();
+              }
+            }}
             placeholder="Search repositories, titles or PRs"
             aria-controls="contributions"
           />
@@ -64,7 +79,14 @@ export function ContributionList() {
       {matches.length === 0 && (
         <div className="oss__empty">
           <p>No contributions match your search.</p>
-          <button className="button-link" type="button" onClick={() => setSearch("")}>
+          <button
+            className="button-link"
+            type="button"
+            onClick={() => {
+              setSearch("");
+              filter.current?.focus();
+            }}
+          >
             Clear search
           </button>
         </div>

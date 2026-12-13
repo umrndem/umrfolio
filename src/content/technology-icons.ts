@@ -28,16 +28,16 @@ export const technologyIcons: Record<string, TechnologyIcon> = {
   MediaPipe: { iconLight: "/icons/technologies/mediapipe.svg" },
   NumPy: { iconLight: "/icons/technologies/numpy.svg" },
   Pandas: { iconLight: "/icons/technologies/pandas.svg" },
-  Streamlit: { iconLight: "/icons/technologies/streamlit.svg" },
+  Streamlit: { iconLight: "/icons/technologies/streamlit.svg", logoSafeSurface: true },
   Plotly: { iconLight: "/icons/technologies/plotly.svg" },
   "C++17": { iconLight: "/icons/technologies/cplusplus.svg" },
-  CMake: { iconLight: "/icons/technologies/cmake.svg" },
+  CMake: { iconLight: "/icons/technologies/cmake.svg", logoSafeSurface: true },
   Express: {
     iconLight: "/icons/technologies/express.svg",
     iconDark: "/icons/technologies/express-dark.svg",
   },
-  JavaScript: { iconLight: "/icons/technologies/javascript.svg" },
-  MySQL: { iconLight: "/icons/technologies/mysql.svg" },
+  JavaScript: { iconLight: "/icons/technologies/javascript.svg", logoSafeSurface: true },
+  MySQL: { iconLight: "/icons/technologies/mysql.svg", logoSafeSurface: true },
   Vercel: {
     iconLight: "/icons/technologies/vercel.svg",
     iconDark: "/icons/technologies/vercel-dark.svg",
@@ -56,8 +56,9 @@ export const technologyIcons: Record<string, TechnologyIcon> = {
   },
   "Streamlit Community Cloud": {
     iconLight: "/icons/technologies/streamlit-community-cloud.svg",
+    logoSafeSurface: true,
   },
-  Supabase: { iconLight: "/icons/technologies/supabase.svg" },
+  Supabase: { iconLight: "/icons/technologies/supabase.svg", logoSafeSurface: true },
   Railway: {
     iconLight: "/icons/technologies/railway.svg",
     iconDark: "/icons/technologies/railway-dark.svg",

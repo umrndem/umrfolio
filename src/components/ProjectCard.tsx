@@ -10,7 +10,40 @@ type ProjectCardProps = {
   index: number;
 };
 
+function ProjectHeading({ project }: { project: Project }) {
+  return (
+    <h3>
+      {project.title}
+      <span className="project-card__eyebrow">{project.eyebrow}</span>
+    </h3>
+  );
+}
+
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  return (
+    <div className="project-entry" data-project={project.slug} data-project-index={index}>
+      <Link className="project-direct" href={`/work/${project.slug}`}>
+        <ProjectArtwork slug={project.slug} reuse />
+        <ProjectHeading project={project} />
+        <svg
+          className="project-direct__arrow"
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="M4 20 20 4M5 4h15v15" />
+        </svg>
+      </Link>
+      <ProjectDisclosure project={project} index={index} />
+    </div>
+  );
+}
+
+function ProjectDisclosure({ project, index }: ProjectCardProps) {
   const curated = project.homepageTechnologies;
   const isCurated = (label: string) => !curated || curated.includes(label);
 
@@ -19,16 +52,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const integrationItems = (project.integrations ?? []).filter(isCurated);
 
   return (
-    <details className="project-card" data-project={project.slug} data-project-index={index}>
+    <details className="project-card">
       <summary className="project-card__row">
         <ProjectArtwork slug={project.slug} />
         <span className="project-card__number" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <h3>
-          {project.title}
-          <span className="project-card__eyebrow">{project.eyebrow}</span>
-        </h3>
+        <ProjectHeading project={project} />
         <span className="project-card__toggle" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M5 12h14M12 5v14" stroke="currentColor" strokeWidth="1.5" />

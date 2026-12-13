@@ -33,6 +33,8 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
   let scroll = 0;
   let scrollTarget = 0;
   let visible = false;
+  let touch: { id: number; x: number; y: number; dragging: boolean } | null = null;
+  let pulse = 0;
 
   function draw(x: number, y: number, force: number) {
     const fold = ramp(scroll, 0, 1);
@@ -141,26 +143,66 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     }
   }
 
-  function move(event: PointerEvent) {
-    if (motion.matches) return;
+  function shape(event: PointerEvent) {
+    if (!visible || motion.matches) return;
+    const finger = event.pointerType === "touch";
     started = -Infinity;
     const rect = svg.getBoundingClientRect();
     target.x = ((event.clientX - rect.left) / rect.width) * width;
-    target.y = ((event.clientY - rect.top) / rect.height) * height;
+    target.y = ((event.clientY - rect.top - (finger ? 10 : 0)) / rect.height) * height;
     if (pointer.force < 0.01) {
       pointer.x = target.x;
       pointer.y = target.y;
     }
-    target.force = 1.15;
+    target.force = finger ? 0.82 : 1.15;
     schedule();
   }
 
   function release() {
+    window.clearTimeout(pulse);
+    touch = null;
     target.force = 0;
     schedule();
   }
 
+  function start(event: PointerEvent) {
+    if (motion.matches) return;
+    if (event.pointerType !== "touch") return shape(event);
+    if (svg.hasAttribute("data-zoomed")) return;
+    started = -Infinity;
+    target.x = pointer.x;
+    target.y = pointer.y;
+    release();
+    if (event.isPrimary) {
+      touch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    }
+  }
+
+  function move(event: PointerEvent) {
+    if (event.pointerType !== "touch") return shape(event);
+    if (!touch || event.pointerId !== touch.id) return;
+    // Wait for clear sideways intent. A vertical scroll or a pinch belongs
+    // entirely to the browser and never starts a lettering effect.
+    if (!touch.dragging) {
+      const dx = Math.abs(event.clientX - touch.x);
+      const dy = Math.abs(event.clientY - touch.y);
+      if (Math.max(dx, dy) < 8) return;
+      if (dx <= dy * 1.2) return release();
+      touch.dragging = true;
+    }
+    shape(event);
+  }
+
+  function end(event: PointerEvent) {
+    if (!touch || event.pointerId !== touch.id) return;
+    if (touch.dragging) return release();
+    touch = null;
+    shape(event);
+    pulse = window.setTimeout(release, 145);
+  }
+
   function resetMotion() {
+    release();
     cancelAnimationFrame(frame);
     frame = 0;
     started = -Infinity;
@@ -171,18 +213,35 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     else measure();
   }
 
+  // Once zoomed, a sideways swipe should pan the viewport, too.
+  function syncZoom() {
+    const zoomed = (window.visualViewport?.scale ?? 1) > 1;
+    svg.toggleAttribute("data-zoomed", zoomed);
+    if (zoomed && touch) release();
+  }
+
   measure();
+  syncZoom();
   const controller = new AbortController();
   const { signal } = controller;
+  window.visualViewport?.addEventListener("resize", syncZoom, { signal });
   svg.addEventListener("pointermove", move, { signal });
-  svg.addEventListener("pointerdown", move, { signal });
-  svg.addEventListener("pointerleave", release, { signal });
+  svg.addEventListener("pointerdown", start, { signal });
+  svg.addEventListener("pointerup", end, { signal });
+  svg.addEventListener(
+    "pointerleave",
+    (event) => {
+      if (event.pointerType !== "touch") release();
+    },
+    { signal },
+  );
   svg.addEventListener("pointercancel", release, { signal });
   window.addEventListener("scroll", measure, { passive: true, signal });
   window.addEventListener("resize", measure, { signal });
   motion.addEventListener("change", resetMotion, { signal });
   return () => {
     cancelAnimationFrame(frame);
+    window.clearTimeout(pulse);
     controller.abort();
   };
 }

@@ -154,6 +154,17 @@ Do not create realistic fake employee or medical records.
   private source merely because credentials are absent.
 - General architectural summaries must stay within approved evidence.
 
+Keep project records and their review notes on the server. Pass rendered
+children or the minimum approved fields to interactive components. Importing
+the entire project module into client code can expose hidden text even when it
+never appears on screen. A type-only import is safe.
+
+After a production build, `npm run validate:public-build` searches browser
+assets and prerendered responses for full `limitation` strings. It also checks
+the generated project pages against the filtered list. This catches accidental
+serialization of notes. Review partial quotes, media and other sensitive
+material separately.
+
 ## Screenshot and media sanitization
 
 Before placing a file in `public/`:

@@ -38,8 +38,9 @@ npm run validate:content  # content, URL, visibility, and asset checks
 npm run validate:docs     # maintenance links, paths, and command checks
 npm test                  # content and documentation integrity suite
 npm run build             # production build and static route generation
+npm run validate:public-build  # check browser output and project routes after a build
 npm run start             # serve the production build
-npm run check             # lint + types + tests + production build
+npm run check             # lint + types + tests + production build + public output checks
 ```
 
 ## Where to edit

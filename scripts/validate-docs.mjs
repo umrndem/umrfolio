@@ -92,6 +92,7 @@ const requiredPaths = [
   "src/systems/theme.ts",
   "scripts/validate-content.ts",
   "scripts/validate-docs.mjs",
+  "scripts/validate-public-build.ts",
   "public/images/profile",
   "public/images/projects",
   "public/images/social",
@@ -131,6 +132,7 @@ const requiredScripts = [
   "typecheck",
   "validate:content",
   "validate:docs",
+  "validate:public-build",
   "test",
   "check",
 ];

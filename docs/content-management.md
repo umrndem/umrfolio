@@ -93,6 +93,13 @@ The footer contact form posts to `/api/contact`. Configure the provider
 only on the server. A stub response retains the draft. Keep the direct
 `mailto:` fallback. Field rules live in `src/lib/contact.ts`.
 
+`src/lib/email.ts` sends one message to the configured inbox with the
+visitor copied and the visitor’s address as Reply-To. Both recipients see
+the same HTML and plain text. The template reads `profile.name`, the footer
+form labels and the public origin from `getSiteUrl()`. Use a mock transport
+and sample text for previews. Check both themes, narrow widths, blocked
+images and the inline layout with the style block removed.
+
 Search after changing contact data:
 
 ```bash

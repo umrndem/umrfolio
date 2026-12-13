@@ -93,6 +93,7 @@ framework files are intentionally not documented line by line.
 | `src/lib/structured-data.ts` | Builds public Person JSON-LD | Structured-data fields change | Inputs come from profile/social/site settings |
 | `scripts/validate-content.ts` | CLI entry for content and asset checks | Validation inputs or file checks change | Runs through `npm run validate:content` and `npm test` |
 | `src/lib/contact.ts` | Field limits and validation | Changing validation | Form and API |
+| `src/lib/email.ts` | Shared HTML and plain-text contact email, Resend request | Updating the email layout or delivery | Server-side only, uses profile, site settings and form labels |
 | `scripts/validate-public-build.ts` | Checks built pages and client files | Publication rules | `npm run validate:public-build` |
 
 ## Public assets
@@ -100,6 +101,7 @@ framework files are intentionally not documented line by line.
 | Path | Purpose | Edit when | Restrictions |
 |---|---|---|---|
 | `public/images/profile/` | Approved portrait files | Replacing/adding profile imagery | No private or unapproved photos |
+| `public/images/email/` | U/N mark and envelope PNGs for the contact email | Updating the email artwork | Keep these publicly reachable for existing messages |
 | `public/images/projects/` | Sanitized covers and case-study galleries | Adding approved project media | Never store internal/private screenshots |
 | `public/images/social/` | Optional static social previews | Replacing generated previews with files | Must be public-safe |
 | `public/documents/` | Approved downloadable PDFs | Adding/replacing résumé | Remove old versions; no private records |

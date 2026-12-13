@@ -55,6 +55,9 @@ retains the full stack, with separate headings for services and integrations.
 `ApproachDiagram` uses simple geometry for the three working steps.
 The original envelope SVG in `SiteFooter` tracks field completion and
 delivery. Keep its animation decorative and preserve the form’s text feedback.
+The contact email uses static PNG exports of this envelope and the U/N mark
+under `public/images/email/`. Keep the older `public/email-header.png`
+available for messages sent before the redesign.
 `SocialProfileLink` contains the locally embedded GitHub, LinkedIn and Instagram
 paths from [Bootstrap Icons](https://icons.getbootstrap.com/) v1.13.1 with their
 MIT notice. New social labels fall back to text until an icon is available.

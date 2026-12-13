@@ -78,7 +78,10 @@ icons, a moving highlight and a check on the saved choice.
   focus. Touch layouts through 1100px link the entire row to the case study.
   Keep all seven titles, drawings and links visible without a first tap to
   reveal an action. Back should restore the reader’s position.
-
+- With motion enabled, `::details-content` animates a single grid row for
+  440ms in both directions. Keep the contents measurable through closing
+  and exclude the list from scroll anchoring so the summary stays in place.
+  Reduced motion uses the native disclosure without a transition.
 - The technical range table links each project to its case study. Each cell
   uses exact topic membership. Individual diagrams connect adjacent covered
   points only. Keep core stack, managed services and integrations separate.

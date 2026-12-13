@@ -2105,18 +2105,28 @@ svg {
     stroke-dashoffset: calc(140px - 140px * var(--entered, 0) - 140px * var(--engaged, 0));
   }
 
-  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @supports selector(details::details-content) {
+    /* Keep the content measurable until the row has folded shut. WebKit
+       can discard its intrinsic height as soon as the open attribute goes. */
     .project-card::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 0fr);
       overflow: clip;
+      content-visibility: visible;
+      visibility: hidden;
       transition:
-        block-size 440ms var(--ease-out),
-        content-visibility 440ms allow-discrete;
+        grid-template-rows 440ms var(--ease-out),
+        visibility 440ms linear;
     }
 
     .project-card[open]::details-content {
-      block-size: auto;
+      grid-template-rows: minmax(0, 1fr);
+      visibility: visible;
+    }
+
+    .project-card__detail {
+      align-self: start;
     }
   }
 }
@@ -2213,6 +2223,8 @@ svg {
 }
 
 .project-list {
+  /* Keep a focused summary in place as its neighbors move in WebKit. */
+  overflow-anchor: none;
   border-bottom: 1px solid var(--color-border);
 }
 

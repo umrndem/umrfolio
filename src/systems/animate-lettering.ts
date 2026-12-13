@@ -22,7 +22,7 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     Array.from(line.querySelectorAll("path")),
   );
   const unit = rows.at(-1)!.height / 170;
-  const left = (width - 178 * unit) / 2;
+  let horizontalUnit = unit;
   const top = height - 170 * unit;
 
   const target = { x: 0, y: 0, force: 0 };
@@ -36,6 +36,7 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
 
   function draw(x: number, y: number, force: number) {
     const fold = ramp(scroll, 0, 1);
+    const left = (width - 178 * horizontalUnit) / 2;
     for (const [i, row] of rows.entries()) {
       // Distribute a fixed line measure around the pointer. Redrawing outlines
       // at their new widths keeps the stems and counters optically consistent.
@@ -65,13 +66,13 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
           // the left before bringing the upper line down to the baseline.
           const slide = compact && letter === "N" ? ramp(scroll, 0, 0.74) : fold;
           const drop = compact && letter !== "N" ? ramp(scroll, 0.51, 1) : fold;
-          px = mix(pen, left + tx * unit, slide);
+          px = mix(pen, left + tx * horizontalUnit, slide);
           py = mix(row.y, top + ty * unit, drop);
-          w = mix(span, tw * unit, slide);
+          w = mix(span, tw * horizontalUnit, slide);
           h = mix(row.height, th * unit, fold);
         } else {
           const slide = compact && i === 2 ? ramp(scroll, 0, 0.74) : fold;
-          px = mix(pen, left + (glyph.accent ? 72 : 178) * unit, slide);
+          px = mix(pen, left + (glyph.accent ? 72 : 178) * horizontalUnit, slide);
           w = span * (1 - slide);
           fade = ramp(slide, 0.18, 0.59);
         }
@@ -126,10 +127,15 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
       pointer.force = target.force = 0;
       return;
     }
+    // The name can grow taller or shallower to fit its viewport. Compensate
+    // on the horizontal axis so the final U/N keeps the original proportions.
+    const nextUnit = (unit * rect.height * width) / (height * rect.width);
+    const resized = horizontalUnit !== nextUnit;
+    horizontalUnit = nextUnit;
     const start = Math.min(window.innerHeight * 0.18, rect.top + window.scrollY);
     const next = clamp((start - rect.top) / (start + rect.height * 0.33));
     if (!wasVisible) scroll = next;
-    if (!wasVisible || next !== scrollTarget) {
+    if (!wasVisible || resized || next !== scrollTarget) {
       scrollTarget = next;
       schedule();
     }

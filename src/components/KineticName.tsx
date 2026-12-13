@@ -17,6 +17,7 @@ function Lettering({ name, compact }: { name: string; compact: boolean }) {
       ref={svg}
       className={compact ? "wordmark wordmark--compact" : "wordmark wordmark--wide"}
       viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
       fill="currentColor"
       fillRule="evenodd"
       aria-hidden="true"

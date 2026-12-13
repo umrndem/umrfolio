@@ -74,11 +74,18 @@
   --color-diagram-structure: #6434cb;
   --color-diagram-build: #486808;
   --dock-height: clamp(4.25rem, 8.5svh, 5rem);
-  --masthead-height: clamp(5rem, 11svh, 7rem);
+  --header-size: clamp(5rem, 11svh, 7rem);
+  --masthead-height: calc(var(--header-size) + env(safe-area-inset-top));
   --font-sans-fallback: Arial, Helvetica, sans-serif;
   --font-mono-fallback: "Courier New", monospace;
-  --page-edge: clamp(1.25rem, 4.5vw, 5rem);
-  --page-width: 94rem;
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --page-edge: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+  /* At the original desktop measure, split spare space between the two
+     margins and the column gap. Backgrounds and section rules still bleed. */
+  --surplus: max(0px, 100vi - 94rem);
+  --spread: min(var(--surplus) / 3, 18rem);
+  --reading-edge: calc(var(--page-edge) + (var(--surplus) - var(--spread)) / 2);
+  --opening-edge: max(var(--page-edge), min(11vi, (100vi - 105rem) / 2));
   --section-space: clamp(5rem, 9vw, 9rem);
   --section-space-tight: clamp(3.5rem, 6vw, 6rem);
   --footer-space: clamp(4rem, 8vw, 8rem);
@@ -139,8 +146,8 @@
 
 @media (max-width: 760px) {
   :root {
-    --page-edge: 1.25rem;
-    --masthead-height: 5rem;
+    --gutter: 1.25rem;
+    --header-size: 5rem;
     --dock-height: 4rem;
     --section-space: 4.5rem;
     --section-space-tight: 3.5rem;
@@ -152,6 +159,9 @@
 }
 
 html {
+  /* Keep the normal type scale through desktop widths. Only very large
+     canvases need a minimum relative size to keep controls readable. */
+  font-size: max(100%, min(100vw / 144, 1.25svh));
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-offset);
   scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
@@ -372,10 +382,11 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: clamp(1.5rem, 3.5vw, 4rem);
-  width: min(100%, 115rem);
+  width: 100%;
   height: var(--masthead-height);
+  padding-top: env(safe-area-inset-top);
   margin-inline: auto;
-  padding-inline: var(--page-edge);
+  padding-inline: var(--opening-edge);
   background: var(--color-hero-bg);
   color: var(--color-hero-ink);
 }
@@ -387,6 +398,11 @@ svg {
   margin-left: auto;
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.site-header__identity svg {
+  width: 1.1875rem;
+  height: auto;
 }
 
 .site-header__identity time {
@@ -426,6 +442,21 @@ svg {
   transition:
     transform 420ms var(--ease-out),
     color 220ms;
+}
+
+.theme-toggle__chevron {
+  width: 0.875rem;
+  height: auto;
+}
+
+.theme-toggle__menu .theme-toggle__glyph {
+  width: 1.375rem;
+  height: auto;
+}
+
+.theme-toggle__check {
+  width: 1.125rem;
+  height: auto;
 }
 
 .theme-toggle__trigger .theme-toggle__glyph {
@@ -559,6 +590,7 @@ svg {
   display: flex;
   height: calc(var(--dock-height) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   border-top: 1px solid var(--color-dock-line);
   background: var(--color-dock-bg);
   color: var(--color-dock-ink);
@@ -893,25 +925,22 @@ svg {
   --hero-top: clamp(1.5rem, 4.8svh, 3rem);
   --hero-bottom: calc(var(--dock-height) + 3rem + env(safe-area-inset-bottom));
   --meta-gap: clamp(1.75rem, 5svh, 3.75rem);
-  --meta-height: 3.5rem;
-  --letter-height: calc(
-    100svh - var(--masthead-height) - var(--hero-top) - var(--hero-bottom) - var(--meta-gap) -
-      var(--meta-height)
-  );
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  width: min(100%, 115rem);
-  min-height: calc(100svh - var(--masthead-height));
-  margin-inline: auto;
-  padding: var(--hero-top) var(--page-edge) var(--hero-bottom);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100svh - var(--masthead-height));
+  min-height: 11rem;
+  padding: var(--hero-top) var(--opening-edge) var(--hero-bottom);
   color: var(--color-hero-ink);
 }
 
-.nameplate,
-.hero__meta {
-  width: clamp(55%, var(--letter-height) * var(--hero-ratio), 100%);
-  margin-inline: auto;
+.nameplate:has(.wordmark) {
+  /* Reserve the measured copy and action first. The lettering can then use
+     the entire line and shrink vertically to fit the remaining space. */
+  position: relative;
+  flex: 0 1 calc(100cqi / var(--hero-ratio));
+  min-height: 3rem;
 }
 
 .nameplate {
@@ -921,8 +950,10 @@ svg {
 }
 
 .wordmark {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .wordmark--compact {
@@ -953,6 +984,7 @@ svg {
 
 .hero__meta {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
@@ -988,6 +1020,8 @@ svg {
 }
 
 .hero__work svg {
+  width: 1.5rem;
+  height: auto;
   transition: transform 300ms var(--ease-out);
 }
 
@@ -999,7 +1033,6 @@ svg {
   .hero {
     --hero-top: 1rem;
     --hero-bottom: calc(var(--dock-height) + 2rem + env(safe-area-inset-bottom));
-    --meta-height: 3rem;
     --meta-gap: 1.5rem;
   }
 
@@ -1020,7 +1053,6 @@ svg {
 @media (max-width: 499px) {
   .hero {
     --hero-top: 2.5rem;
-    --meta-height: 9.5rem;
     --meta-gap: 2rem;
   }
 
@@ -1045,7 +1077,6 @@ svg {
   .hero {
     --hero-top: 1rem;
     --hero-bottom: calc(var(--dock-height) + 1.25rem + env(safe-area-inset-bottom));
-    --meta-height: 7rem;
     --meta-gap: 1.25rem;
   }
 
@@ -1060,7 +1091,7 @@ svg {
 
 @media (max-height: 550px) and (min-width: 500px) {
   :root {
-    --masthead-height: 3.5rem;
+    --header-size: 3.5rem;
     --dock-height: 3.25rem;
   }
 
@@ -1068,7 +1099,6 @@ svg {
     --hero-top: 0.5rem;
     --hero-bottom: calc(var(--dock-height) + 0.875rem + env(safe-area-inset-bottom));
     --meta-gap: 0.875rem;
-    --meta-height: 2.75rem;
   }
 
   .hero__meta p {
@@ -1077,6 +1107,61 @@ svg {
 
   .hero__work span {
     width: 2.4rem;
+  }
+}
+
+/* High zoom can produce a phone-width viewport shorter than a phone. */
+@media (max-width: 499px) and (max-height: 515px) {
+  :root {
+    --header-size: 3.5rem;
+    --dock-height: 3.25rem;
+  }
+
+  .hero {
+    --hero-top: 0.5rem;
+    --hero-bottom: calc(var(--dock-height) + 0.75rem + env(safe-area-inset-bottom));
+    --meta-gap: 0.75rem;
+  }
+
+  .hero__meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero__meta p {
+    font-size: 1rem;
+  }
+
+  .hero__work {
+    max-width: 45%;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .hero__work span {
+    flex: none;
+    width: 2.25rem;
+  }
+}
+
+@media (max-height: 320px) {
+  :root {
+    --header-size: 2.875rem;
+    --dock-height: 2.875rem;
+  }
+
+  .site-dock__link {
+    gap: 0.25rem;
+  }
+
+  .theme-toggle__menu {
+    top: 100%;
+  }
+
+  .theme-toggle__menu li {
+    min-height: 2.75rem;
   }
 }
 
@@ -1132,10 +1217,10 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.5fr);
   align-items: center;
-  gap: 9%;
-  width: min(100%, var(--page-width));
+  gap: calc(9% + var(--spread) * 0.91);
+  width: 100%;
   margin-inline: auto;
-  padding: var(--section-space) var(--page-edge);
+  padding: var(--section-space) var(--reading-edge);
   border-top: 1px solid var(--color-border);
 }
 
@@ -1220,9 +1305,9 @@ svg {
 .experience-section,
 .approach-section,
 .about-section {
-  width: min(100%, var(--page-width));
+  width: 100%;
   margin: 0 auto;
-  padding: var(--section-space) var(--page-edge);
+  padding: var(--section-space) var(--reading-edge);
 }
 
 .work-section,
@@ -1236,10 +1321,10 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: 5%;
-  width: min(100%, var(--page-width));
+  gap: calc(5% + var(--spread) * 0.95);
+  width: 100%;
   margin-inline: auto;
-  padding-inline: var(--page-edge);
+  padding-inline: var(--reading-edge);
   padding-block: var(--section-space-tight);
 }
 
@@ -1248,8 +1333,8 @@ svg {
   align-content: center;
   gap: 2rem;
   min-height: 100%;
-  margin-left: calc(-1 * var(--page-edge));
-  padding: var(--section-space-tight) var(--page-edge);
+  margin-left: calc(-1 * var(--reading-edge));
+  padding: var(--section-space-tight) var(--page-edge) var(--section-space-tight) var(--reading-edge);
   background: var(--color-band-bg);
   color: var(--color-band-ink);
 }
@@ -1381,7 +1466,7 @@ svg {
 
   .range-section__intro {
     grid-template-columns: 1fr 0.8fr;
-    margin-inline: calc(-1 * var(--page-edge));
+    margin-inline: calc(-1 * var(--reading-edge));
     align-items: end;
   }
 
@@ -1749,7 +1834,7 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: start;
-  gap: 7%;
+  gap: calc(7% + var(--spread) * 0.93);
 }
 
 .project-index__stage {
@@ -2146,6 +2231,8 @@ svg {
 }
 
 .project-card__toggle svg {
+  width: 1.5rem;
+  height: auto;
   transition: transform 400ms var(--ease-out);
 }
 
@@ -2308,7 +2395,7 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   align-items: start;
-  gap: 6%;
+  gap: calc(6% + var(--spread) * 0.94);
 }
 
 .experience-section > .reveal {
@@ -2460,7 +2547,7 @@ svg {
 .approach-section {
   display: grid;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: 5%;
+  gap: calc(5% + var(--spread) * 0.95);
 }
 
 .approach-section .section-heading h2 {
@@ -2664,7 +2751,7 @@ svg {
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 12%;
+  gap: calc(12% + var(--spread) * 0.88);
   align-items: start;
 }
 
@@ -2780,9 +2867,9 @@ svg {
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 8%;
+  column-gap: calc(8% + var(--spread) * 0.92);
   padding: var(--footer-space)
-    max(var(--page-edge), calc((100% - var(--page-width)) / 2 + var(--page-edge)))
+    var(--reading-edge)
     calc(var(--dock-height) + 2.5rem + env(safe-area-inset-bottom));
   background: var(--color-footer-bg);
   color: var(--color-footer-primary);
@@ -2823,7 +2910,7 @@ svg {
   border-block: 1px solid var(--color-footer-border);
   /* The address and arrow share the footer measure, even past its width cap. */
   font:
-    550 8.8cqi/1.18 var(--font-display),
+    550 min(8.8cqi, 7.4rem)/1.18 var(--font-display),
     sans-serif;
   letter-spacing: -0.055em;
   text-decoration: none;
@@ -2905,6 +2992,8 @@ svg {
 }
 
 .social-link svg {
+  width: 1.5rem;
+  height: auto;
   transition: transform 380ms var(--ease-out) 65ms;
 }
 
@@ -3214,9 +3303,9 @@ svg {
 }
 
 .acknowledgements {
-  width: min(100%, var(--page-width));
+  width: 100%;
   margin: 0 auto;
-  padding-inline: var(--page-edge);
+  padding-inline: var(--reading-edge);
 }
 
 .acknowledgements__hero {
@@ -3391,16 +3480,16 @@ svg {
 }
 
 .case-study {
-  width: min(100%, var(--page-width));
+  width: 100%;
   margin-inline: auto;
-  padding-inline: var(--page-edge);
+  padding-inline: var(--reading-edge);
 }
 
 .case-study__hero {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: clamp(2rem, 3.8vw, 4rem) 6%;
+  gap: clamp(2rem, 3.8vw, 4rem) calc(6% + var(--spread) * 0.94);
   padding-block: clamp(1rem, 3vw, 3.5rem) 0;
 }
 
@@ -3760,7 +3849,7 @@ svg {
   align-content: center;
   justify-items: start;
   min-height: calc(100svh - 4.75rem);
-  padding: var(--page-edge);
+  padding: var(--page-edge) var(--reading-edge);
 }
 
 .status-page h1 {
@@ -3962,9 +4051,9 @@ svg {
 
 .oss-feature,
 .oss {
-  width: min(100%, var(--page-width));
+  width: 100%;
   margin-inline: auto;
-  padding-inline: var(--page-edge);
+  padding-inline: var(--reading-edge);
   padding-bottom: var(--section-space);
 }
 
@@ -3987,13 +4076,23 @@ svg {
 .oss-feature__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(var(--spread) / 2);
   padding: 0;
   border-block: 1px solid var(--color-border);
   list-style: none;
 }
 
 .oss-feature__list > li + li {
-  border-left: 1px solid var(--color-border);
+  position: relative;
+}
+
+.oss-feature__list > li + li::before {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--spread) / -4);
+  width: 1px;
+  background: var(--color-border);
+  content: "";
 }
 
 .oss-feature__list article {
@@ -4019,6 +4118,8 @@ svg {
 }
 
 .oss-feature__repository svg {
+  width: 1.625rem;
+  height: auto;
   color: var(--merge-accent);
   flex-shrink: 0;
   transition: transform 400ms var(--ease-out);
@@ -4257,8 +4358,11 @@ svg {
     padding-bottom: 1.5rem;
   }
 
+  .oss-feature__list > li + li::before {
+    display: none;
+  }
+
   .oss-feature__list > li + li {
-    border-left: none;
     border-top: 1px solid var(--color-border);
   }
 

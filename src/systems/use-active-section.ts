@@ -29,21 +29,21 @@ export function useActiveSection(
       const distance = Math.max(0, document.documentElement.scrollHeight - viewport);
       const y = Math.min(distance, Math.max(0, window.scrollY));
 
-      // A short footer on a tall monitor still needs room to fill its tile.
-      const last = sections.at(-1)?.element;
-      const line = dock && last
-        ? Math.max(viewport * offset, viewport - last.offsetHeight * 0.75)
-        : viewport * offset;
-
+      // On very tall screens, reserve a little travel for the last tiles.
+      // Late footer changes must not shift the opening or Work boundary.
+      const reserve = dock ? Math.min(viewport * 0.18, distance / (sections.length + 1)) : 0;
+      const atEnd = distance > 0 && y >= distance - 0.5;
       let current = "";
       let step = 0;
       let start = 0;
       let end = distance;
-      for (const { element, href } of sections) {
-        if (!element) continue;
-        const boundary = Math.max(0, element.getBoundingClientRect().top + window.scrollY - line);
-        if (boundary > y && y < distance - 0.5) {
-          end = Math.min(boundary, distance);
+      for (const [index, { element, href }] of sections.entries()) {
+        if (!element || !distance) continue;
+        const anchor = element.getBoundingClientRect().top + window.scrollY - viewport * offset;
+        const latest = distance - reserve * (sections.length - index);
+        const boundary = Math.max(0, Math.min(anchor, latest));
+        if (boundary > y && !atEnd) {
+          end = boundary;
           break;
         }
         current = href;
@@ -52,7 +52,7 @@ export function useActiveSection(
       }
 
       if (dock?.current) {
-        const fraction = distance === 0 ? 0 : y >= distance - 0.5 ? 1 : (y - start) / (end - start);
+        const fraction = atEnd ? 1 : end > start ? (y - start) / (end - start) : 0;
         dock.current.style.setProperty("--reading-progress", String(step + fraction));
       }
       setActiveSection(current);

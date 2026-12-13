@@ -13,8 +13,19 @@ export function ScrollToTop() {
     function onHistoryChange() {
       restoring.current = location.pathname !== pathname;
     }
+    // Native fragment links create entries without the App Router's state.
+    // Replace that entry in place through Next's history adapter so Back
+    // restores the page as well as its URL. Keep native focus and :target.
+    function keepFragmentRoute() {
+      if (history.state === null) history.replaceState(null, "", location.href);
+    }
+
+    window.addEventListener("hashchange", keepFragmentRoute);
     window.addEventListener("popstate", onHistoryChange, true);
-    return () => window.removeEventListener("popstate", onHistoryChange, true);
+    return () => {
+      window.removeEventListener("hashchange", keepFragmentRoute);
+      window.removeEventListener("popstate", onHistoryChange, true);
+    };
   }, [pathname]);
 
   useEffect(() => {

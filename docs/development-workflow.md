@@ -92,7 +92,24 @@ text, and referenced asset files.
 npm run dev
 ```
 
-Check the affected route and linked routes. For a project:
+The development indicator is disabled in `next.config.ts` because its default
+position covers the first navigation link on small screens. Review errors in
+the terminal and the browser console.
+
+For a phone on the same trusted Wi-Fi, set `PORTFOLIO_PREVIEW_HOST» to the
+Mac’s Wi-Fi address when starting the server. This opts that one host into
+live updates. On macOS with Wi-Fi on `en0», the following starts the preview
+on that interface. Stop any existing preview using the same port first.
+
+```bash
+wifi_address="$(ipconfig getifaddr en0)" &&
+  PORTFOLIO_PREVIEW_HOST="$wifi_address" npm run dev -- --hostname "$wifi_address" --port 3090
+```
+
+Open the printed network URL on the phone. Stop the server after local review.
+Keep machine addresses out of tracked configuration.
+
+For a project, check the affected route and linked routes.
 
 - homepage card;
 - `/work/<slug>`;
@@ -171,7 +188,12 @@ The combined command is:
 npm run check
 ```
 
-It runs lint, typecheck, tests, and build in order.
+It runs lint, type checking, tests, the build and `npm run validate:public-build`
+in order. The last step checks generated browser chunks and static responses for
+complete project review notes. It also compares built case-study pages to the
+publication-safe list. The script reads the local Next build only. Run it again
+after building if you change a server or client component boundary. A text check
+cannot detect paraphrases or replace review of the publication rules.
 
 For dependency changes:
 

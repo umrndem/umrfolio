@@ -1,27 +1,33 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-/**
- * Soft navigations share the root layout and can leave the viewport scrolled.
- * Reset to the top on each path change, or honor an in-page hash target when
- * present (for example `/#work` from the acknowledgements return link).
- */
 export function ScrollToTop() {
   const pathname = usePathname();
+  const restoring = useRef(false);
 
   useEffect(() => {
-    if (window.location.hash) {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView();
-        return;
-      }
+    // Let Back/Forward restore the exact reading position, even when the
+    // previous URL had a section hash above the project that was opened.
+    function onHistoryChange() {
+      restoring.current = location.pathname !== pathname;
+    }
+    window.addEventListener("popstate", onHistoryChange, true);
+    return () => window.removeEventListener("popstate", onHistoryChange, true);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (restoring.current) {
+      restoring.current = false;
+      return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    // A new page should appear at its destination immediately. Only links
+    // within the current document use the page's smooth scrolling.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;

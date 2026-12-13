@@ -358,21 +358,36 @@ svg {
     opacity 300ms var(--ease-out);
 }
 
-.site-header
-  .site-header__mark:is(:hover, :focus-visible)
-  :is(.site-header__mark-layer--n, .site-header__mark-layer--dem) {
-  transform: translateX(var(--logo-travel));
+.site-header .site-header__mark {
+  --reveal: 0;
+  height: 2.75rem;
 }
 
-.site-header
-  .site-header__mark:is(:hover, :focus-visible)
-  :is(.site-header__mark-layer--mr, .site-header__mark-layer--dem) {
-  clip-path: inset(0);
-  opacity: 1;
+.site-header .site-header__mark-art {
+  top: calc((100% - var(--logo-height)) / 2);
 }
 
-.site-header .site-header__mark:is(:hover, :focus-visible) .site-header__mark-layer--slash {
-  opacity: 0;
+.site-header .site-header__mark:is(:focus-visible, [data-preview]) {
+  --reveal: 1;
+}
+
+@media (hover: hover) {
+  .site-header .site-header__mark:hover {
+    --reveal: 1;
+  }
+}
+
+.site-header :is(.site-header__mark-layer--n, .site-header__mark-layer--dem) {
+  transform: translateX(calc(var(--logo-travel) * var(--reveal)));
+}
+
+.site-header :is(.site-header__mark-layer--mr, .site-header__mark-layer--dem) {
+  clip-path: inset(0 calc(100% * (1 - var(--reveal))) 0 0);
+  opacity: var(--reveal);
+}
+
+.site-header .site-header__mark-layer--slash {
+  opacity: calc(1 - var(--reveal));
 }
 
 .site-header {
@@ -464,9 +479,16 @@ svg {
   height: 1.15rem;
 }
 
-.theme-toggle__trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .theme-toggle__glyph {
+.theme-toggle__trigger:is(:focus-visible, [aria-expanded="true"]) .theme-toggle__glyph {
   color: var(--color-brand-primary);
   transform: rotate(-35deg);
+}
+
+@media (hover: hover) {
+  .theme-toggle__trigger:hover .theme-toggle__glyph {
+    color: var(--color-brand-primary);
+    transform: rotate(-35deg);
+  }
 }
 
 .theme-toggle__trigger[aria-expanded="true"] .theme-toggle__chevron {
@@ -599,19 +621,12 @@ svg {
 .site-dock__progress {
   position: absolute;
   z-index: 1;
-  inset: -1px 0 auto;
-  height: 2px;
+  inset: 0 0 auto;
+  height: max(3px, 0.1875rem);
   background: var(--color-type-accent);
   transform-origin: left;
   transform: scaleX(0);
   pointer-events: none;
-}
-
-.site-dock__group,
-.site-dock__link {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
 }
 
 .site-dock__link[data-section="approach"] {
@@ -631,6 +646,9 @@ svg {
 
 .site-dock__link {
   position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   isolation: isolate;
   align-items: center;
   justify-content: center;
@@ -738,7 +756,7 @@ svg {
   outline-offset: -5px;
 }
 
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .site-dock__link:is(:hover, :focus-visible) {
     flex-grow: 1.45;
   }
@@ -789,6 +807,8 @@ svg {
 }
 
 .site-dock__home {
+  position: relative;
+  flex: none;
   --mark-open: 0;
   --open-width: max(28vw, min(37vw, 9.75rem));
   --zoom: calc(1 + 0.2 * var(--mark-open));
@@ -796,8 +816,14 @@ svg {
   transition: --mark-open var(--tile-motion);
 }
 
-.site-dock__home:has(.site-dock__mark:is(:hover, :focus-visible)) {
+.site-dock__home:has(.site-dock__mark:is(:focus-visible, [data-preview])) {
   --mark-open: 1;
+}
+
+@media (hover: hover) {
+  .site-dock__home:has(.site-dock__mark:hover) {
+    --mark-open: 1;
+  }
 }
 
 .site-dock__home .site-dock__mark {
@@ -812,7 +838,7 @@ svg {
 .site-dock__mark::after {
   position: absolute;
   inset: 0;
-  border-inline: 1px solid var(--color-dock-line);
+  border-right: 1px solid var(--color-dock-line);
   content: "";
   pointer-events: none;
 }
@@ -826,10 +852,23 @@ svg {
   outline-offset: -5px;
 }
 
+.site-dock__mark[aria-current]:focus-visible::after {
+  outline-color: var(--color-dock-ink);
+}
+
 .site-dock__mark .site-header__mark-art {
   isolation: isolate;
   background: var(--color-dock-bg);
   transform: scale(var(--zoom));
+  transition: background-color 240ms;
+}
+
+.site-dock__mark[aria-current] .site-header__mark-art {
+  background: var(--color-dock-active);
+}
+
+.site-dock__mark[aria-current] .site-header__mark-art::before {
+  background: var(--color-dock-bg);
 }
 
 /* brandLogoPaths.slash runs from (52,170) to (96,0). Its center is at
@@ -888,6 +927,48 @@ svg {
   .site-dock__glyph {
     width: 1rem;
     height: 1rem;
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .site-dock__link .site-dock__glyph {
+    transition: transform 260ms var(--ease-out), color 180ms;
+  }
+
+  .site-dock__link[aria-current] .site-dock__glyph--work {
+    transform: rotate(90deg);
+  }
+
+  .site-dock__link[aria-current] .site-dock__glyph--approach {
+    transform: skewX(14deg);
+  }
+
+  .site-dock__link[aria-current] .site-dock__glyph--about {
+    transform: rotate(90deg);
+  }
+
+  .site-dock__link[aria-current] .site-dock__glyph--contact {
+    transform: rotate(-45deg);
+  }
+
+  .hero__work span {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .site-dock__link:active .rolling-text,
+  .hero__work:active span {
+    transform: scale(0.93);
+    transition-duration: 80ms;
+  }
+
+  :root[data-theme-transition]::view-transition-new(root) {
+    animation-duration: 360ms;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  body:has(:is(input, textarea):focus) .site-dock:not(:focus-within) {
+    visibility: hidden;
   }
 }
 

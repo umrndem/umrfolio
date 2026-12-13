@@ -44,14 +44,24 @@ function NavigationGlyph({ id }: { id: string }) {
   );
 }
 
+// A local track follows the animated width of its tile, even mid-hover.
+function Progress({ index = 0 }: { index?: number }) {
+  return (
+    <span
+      className="site-dock__progress"
+      style={{ transform: `scaleX(clamp(0, var(--reading-progress, 0) - ${index}, 1))` }}
+      aria-hidden="true"
+    />
+  );
+}
+
 export function PrimaryNav() {
   const pathname = usePathname();
-  const progress = useRef<HTMLSpanElement>(null);
-  const current = useActiveSection(primaryNavigation, 0.4, progress);
-  const isWork = pathname.startsWith("/work/") || pathname === "/open-source";
-  const activeSection = current || (isWork ? `/#${sectionIds.work}` : "");
+  const isHome = pathname === "/";
+  const dock = useRef<HTMLElement>(null);
+  const activeSection = useActiveSection(primaryNavigation, 0.4, dock);
 
-  const links = primaryNavigation.map(({ href, label }) => (
+  const links = primaryNavigation.map(({ href, label }, index) => (
     <Link
       className="site-dock__link"
       data-section={href.split("#")[1]}
@@ -61,20 +71,21 @@ export function PrimaryNav() {
       aria-current={activeSection === href ? "location" : undefined}
       onClick={(event) => handleNavAnchorClick(event, href)}
     >
+      {isHome && <Progress index={index + 1} />}
       <NavigationGlyph id={href.split("#")[1]} />
       <RollingText text={label} />
     </Link>
   ));
 
   return (
-    <nav className="site-dock" aria-label="Primary navigation">
-      <span className="site-dock__progress" ref={progress} aria-hidden="true" />
-      <div className="site-dock__group">{links.slice(0, 2)}</div>
+    <nav className="site-dock" aria-label="Primary navigation" ref={dock}>
+      {!isHome && <Progress />}
       <div className="site-dock__home">
+        {isHome && <Progress />}
         <LogoMark
           label="Home"
           className="site-dock__mark"
-          current={pathname === "/" && !activeSection}
+          current={isHome && !activeSection}
           onClick={(event) => {
             if (
               pathname !== "/" ||
@@ -93,7 +104,7 @@ export function PrimaryNav() {
           }}
         />
       </div>
-      <div className="site-dock__group">{links.slice(2)}</div>
+      {links}
     </nav>
   );
 }

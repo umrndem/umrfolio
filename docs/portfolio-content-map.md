@@ -6,7 +6,7 @@ modules. For editing steps, use `docs/content-management.md`.
 | Visible area | Current source | Evidence/publication boundary | Remaining input |
 |---|---|---|---|
 | Introduction | `src/content/home.ts` + `src/content/profile.ts` | Name, location, degree direction, C++ foundation, and transparent AI-assisted practice are approved/evidence-backed | Final voice review |
-| Current experience | `src/content/home.ts` | Full-time Data Science student; completed ETS internship; current software development apprenticeship and volunteer Research Assistant role at Data Insight Lab, publicly dated September 2026 — present; responsibilities remain qualitative and bounded | Confirm responsibilities as the research role develops |
+| Current experience | `src/content/home.ts` | User-verified full-time Data Science student and Software Development Apprentice at Eastern Testing Services, following a completed IT internship | Keep responsibilities qualitative and bounded |
 | Technical range | `src/content/projects.ts` | Conceptual systems programming → people axis, not a proficiency score | Visitor comprehension review |
 | Selected work | `src/content/projects.ts` | Order: ETS Website, Sentinel, Snakinesis, RideFlow, DataPulse, Financial Tick Data Pipeline | Final lead choice; approved media |
 | Project-card surfaces | Semantic tokens in `src/app/globals.css` | Neutral surfaces in both themes; independent of project order | Recheck contrast when tokens change |

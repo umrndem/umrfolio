@@ -7,7 +7,7 @@ export const homeContent = {
     primaryAction: "See selected work",
     currentLabel: "Currently",
     current:
-      "A full-time Data Science student, Software Development Apprentice at Eastern Testing Services, and volunteer Research Assistant at Data Insight Lab.",
+      "I’m a full-time Data Science student and a Software Development Apprentice at Eastern Testing Services.",
     portraitPlaceholder: {
       title: "Umar",
       note: "Software & data systems",
@@ -28,7 +28,7 @@ export const homeContent = {
     heading: {
       index: "02",
       title: "Experience",
-      note: "My work and research experience.",
+      note: "From an eight-week internship to a software development apprenticeship.",
     },
     entries: [
       {
@@ -43,17 +43,6 @@ export const homeContent = {
           "Maintain existing workflows, content structures, permissions, and interfaces.",
           "Work with stakeholders as requirements and operational needs evolve.",
           "Review, test, document, and refine AI-assisted implementation.",
-        ],
-      },
-      {
-        period: "Sep 2026 — Present",
-        duration: "Ongoing · Volunteer",
-        organization: "Data Insight Lab · FAST-NUCES Islamabad",
-        role: "Research Assistant",
-        summary:
-          "Working with the lab as a volunteer to develop a stronger grounding in AI & DS theory and research.",
-        responsibilities: [
-          "Learn and contribute within an academic AI & DS research environment.",
         ],
       },
       {

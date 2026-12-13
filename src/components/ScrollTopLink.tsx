@@ -23,7 +23,7 @@ export function ScrollTopLink({ href, children, className }: ScrollTopLinkProps)
       href={href}
       onClick={() => {
         if (pathname === href) {
-          window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+          window.scrollTo({ top: 0, left: 0 });
         }
       }}
     >

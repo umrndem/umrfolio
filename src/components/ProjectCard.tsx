@@ -1,21 +1,16 @@
 import Link from "next/link";
-import {
-  visibilityLabels,
-  type Project,
-} from "@/content/projects";
+import { visibilityLabels, type Project } from "@/content/projects";
 import { ContentImage } from "./ContentImage";
+import { ProjectArtwork } from "./ProjectArtwork";
 import { RangeLine } from "./RangeLine";
 import { TechnologyBadge } from "./TechnologyBadge";
 
 type ProjectCardProps = {
   project: Project;
-  featured?: boolean;
+  index: number;
 };
 
-export function ProjectCard({
-  project,
-  featured = false,
-}: ProjectCardProps) {
+export function ProjectCard({ project, index }: ProjectCardProps) {
   const curated = project.homepageTechnologies;
   const isCurated = (label: string) => !curated || curated.includes(label);
 
@@ -24,12 +19,16 @@ export function ProjectCard({
   const integrationItems = (project.integrations ?? []).filter(isCurated);
 
   return (
-    <details
-      className={`project-card${featured ? " project-card--featured" : ""}`}
-    >
+    <details className="project-card" data-project={project.slug} data-project-index={index}>
       <summary className="project-card__row">
-        <span className="project-card__eyebrow">{project.eyebrow}</span>
-        <h3>{project.title}</h3>
+        <ProjectArtwork slug={project.slug} />
+        <span className="project-card__number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3>
+          {project.title}
+          <span className="project-card__eyebrow">{project.eyebrow}</span>
+        </h3>
         <span className="project-card__toggle" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M5 12h14M12 5v14" stroke="currentColor" strokeWidth="1.5" />
@@ -68,7 +67,7 @@ export function ProjectCard({
           />
         ) : null}
 
-        <RangeLine active={project.range} compact />
+        <RangeLine active={project.range} />
 
         <div className="project-card__footer">
           <div className="project-card__stack">
@@ -114,7 +113,7 @@ export function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${project.title} live (opens in a new tab)`}
+                aria-label={`Visit live website for ${project.title} (opens in a new tab)`}
               >
                 <span>Visit live website</span>
                 <span aria-hidden="true">↗</span>

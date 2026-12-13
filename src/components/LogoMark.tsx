@@ -23,35 +23,22 @@ export function LogoMark({ label, className, current, onClick }: LogoMarkProps) 
       aria-current={current ? "page" : undefined}
       onClick={onClick ?? (() => window.scrollTo({ top: 0 }))}
     >
-      <span
-        className="site-header__mark-layer site-header__mark-layer--u"
-        aria-hidden="true"
-      >
-        <BrandLogoGlyph glyph="u" />
-      </span>
-      <span
-        className="site-header__mark-layer site-header__mark-layer--mr"
-        aria-hidden="true"
-      >
-        <BrandLogoReveal segment="mr" />
-      </span>
-      <span
-        className="site-header__mark-layer site-header__mark-layer--slash"
-        aria-hidden="true"
-      >
-        <BrandLogoGlyph glyph="slash" />
-      </span>
-      <span
-        className="site-header__mark-layer site-header__mark-layer--n"
-        aria-hidden="true"
-      >
-        <BrandLogoGlyph glyph="n" />
-      </span>
-      <span
-        className="site-header__mark-layer site-header__mark-layer--dem"
-        aria-hidden="true"
-      >
-        <BrandLogoReveal segment="dem" />
+      <span className="site-header__mark-art" aria-hidden="true">
+        <span className="site-header__mark-layer site-header__mark-layer--u">
+          <BrandLogoGlyph glyph="u" />
+        </span>
+        <span className="site-header__mark-layer site-header__mark-layer--mr">
+          <BrandLogoReveal segment="mr" />
+        </span>
+        <span className="site-header__mark-layer site-header__mark-layer--slash">
+          <BrandLogoGlyph glyph="slash" />
+        </span>
+        <span className="site-header__mark-layer site-header__mark-layer--n">
+          <BrandLogoGlyph glyph="n" />
+        </span>
+        <span className="site-header__mark-layer site-header__mark-layer--dem">
+          <BrandLogoReveal segment="dem" />
+        </span>
       </span>
     </Link>
   );

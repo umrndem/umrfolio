@@ -6,8 +6,9 @@ not a place to infer new relationships from private notes.
 
 ## Page hierarchy
 
-1. **Editorial hero** — full-viewport landing with breadcrumb, eyebrow,
-   headline, and introduction.
+1. **Editorial hero** — the breadcrumb doubles as the eyebrow. Center it with
+   the three headline lines and introduction between the masthead and bottom
+   navigation. Keep the approved line breaks intact.
 2. **Faith foundation** — deep maroon panel with light text; praise to Allah
    precedes every person entry and is not modelled as a person row.
 3. **Continuous acknowledgement list** — one uniform row layout for every

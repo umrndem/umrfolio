@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { ContentImage } from "@/components/ContentImage";
+import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { RangeLine } from "@/components/RangeLine";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TechnologyBadge } from "@/components/TechnologyBadge";
-import {
-  projects,
-  visibilityLabels,
-} from "@/content/projects";
+import { projects, visibilityLabels } from "@/content/projects";
 
 type WorkPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,9 +20,7 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: WorkPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: WorkPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
@@ -59,19 +56,23 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <article className="case-study">
+      <article className="case-study" data-project={project.slug}>
         <header className="case-study__hero">
-          <div className="case-study__breadcrumb">
-            <Link href="/#work">Selected work</Link>
-            <span aria-hidden="true">/</span>
-            <span>{project.title}</span>
-          </div>
-
+          <nav className="case-study__breadcrumb" aria-label="Projects">
+            <Link href="/#work">
+              <span aria-hidden="true">←</span> Selected work
+            </Link>
+            <span>
+              {String(projectIndex + 1).padStart(2, "0")} /{" "}
+              {String(projects.length).padStart(2, "0")}
+            </span>
+          </nav>
           <div className="case-study__title">
-            <h1>{project.title}</h1>
             <p className="kicker">{project.eyebrow}</p>
+            <h1>{project.title}</h1>
             <p>{project.summary}</p>
           </div>
+          <ProjectArtwork slug={project.slug} />
 
           <dl className="case-study__meta">
             <div>
@@ -91,26 +92,17 @@ export default async function WorkPage({ params }: WorkPageProps) {
               <dd>{visibilityLabels[project.visibility]}</dd>
             </div>
           </dl>
-
-          <RangeLine active={project.range} />
         </header>
 
         <aside className="case-study__boundary" aria-labelledby="boundary-title">
           <p className="kicker" id="boundary-title">
             Overview
           </p>
-          <div>
-            <p>
-              {project.proof}
-            </p>
-          </div>
+          <p>{project.proof}</p>
         </aside>
 
         {project.gallery?.length ? (
-          <section
-            className="case-study__gallery"
-            aria-label={`${project.title} project media`}
-          >
+          <section className="case-study__gallery" aria-label={`${project.title} project media`}>
             {project.gallery.map((asset) => (
               <ContentImage
                 asset={asset}
@@ -123,30 +115,31 @@ export default async function WorkPage({ params }: WorkPageProps) {
         ) : null}
 
         <div className="case-study__content">
-          <nav aria-label="Case study sections">
-            <p className="kicker">On this page</p>
-            <ol>
-              {project.sections.map((section, index) => (
-                <li key={section.title}>
-                  <a href={`#section-${index + 1}`}>{section.title}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <CaseStudyNav
+            links={[
+              ...project.sections.map((section, index) => ({
+                label: section.title,
+                href: `#section-${index + 1}`,
+              })),
+              { label: "Technical notes", href: "#technical-notes" },
+            ]}
+          />
 
           <div className="case-study__sections">
             {project.sections.map((section, index) => (
               <section id={`section-${index + 1}`} key={section.title}>
-                <p className="case-study__section-index">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
+                <p className="case-study__section-index">{String(index + 1).padStart(2, "0")}</p>
                 <h2>{section.title}</h2>
                 <p>{section.body}</p>
               </section>
             ))}
 
             <section className="case-study__tools" id="technical-notes">
+              <p className="case-study__section-index">
+                {String(project.sections.length + 1).padStart(2, "0")}
+              </p>
               <h2>Technical notes</h2>
+              <RangeLine active={project.range} />
 
               <div className="case-study__stack-groups">
                 <div className="case-study__stack-group">
@@ -162,9 +155,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
                 {project.deployment && project.deployment.length > 0 ? (
                   <div className="case-study__stack-group case-study__stack-group--secondary">
-                    <h3 className="case-study__stack-label">
-                      Deployment &amp; services
-                    </h3>
+                    <h3 className="case-study__stack-label">Deployment &amp; services</h3>
                     <ul aria-label={`${project.title} deployment and services`}>
                       {project.deployment.map((item) => (
                         <li key={item}>
@@ -177,12 +168,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
                 {project.integrations && project.integrations.length > 0 ? (
                   <div className="case-study__stack-group case-study__stack-group--secondary">
-                    <h3 className="case-study__stack-label">
-                      Security &amp; integrations
-                    </h3>
-                    <ul
-                      aria-label={`${project.title} security and integrations`}
-                    >
+                    <h3 className="case-study__stack-label">Security &amp; integrations</h3>
+                    <ul aria-label={`${project.title} security and integrations`}>
                       {project.integrations.map((item) => (
                         <li key={item}>
                           <TechnologyBadge name={item} vertical secondary />
@@ -194,9 +181,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
               </div>
 
               {project.infrastructureNote ? (
-                <p className="case-study__infrastructure">
-                  {project.infrastructureNote}
-                </p>
+                <p className="case-study__infrastructure">{project.infrastructureNote}</p>
               ) : null}
 
               {project.liveUrl ? (
@@ -227,7 +212,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
         <footer className="case-study__next">
           <p className="kicker">Next project</p>
-          <Link href={`/work/${nextProject.slug}`}>
+          <Link data-project={nextProject.slug} href={`/work/${nextProject.slug}`}>
+            <ProjectArtwork slug={nextProject.slug} />
             <span>{nextProject.title}</span>
             <span aria-hidden="true">↗</span>
           </Link>

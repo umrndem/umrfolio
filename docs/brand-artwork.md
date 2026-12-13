@@ -1,48 +1,50 @@
-# Decorative brand artwork
+# Portfolio artwork
 
-## Purpose and publication boundary
+## Identity and name
 
-The red/chrome ribbon is AI-generated decorative artwork for the homepage hero.
-It is not the U/N identity mark, project evidence, a real interface, or a depiction
-of a professional system. Generation used text art direction only; no reference
-website media or source assets were copied.
+`src/components/brand-logo-paths.ts» owns the U/N geometry and the outlined MR
+and DEM segments. Both header and bottom navigation render `LogoMark». The
+bottom tile opens along the slash in that drawing. The left edge rises 170
+units while moving 44 units right. Keep `atan2(-44, 170)» in sync with the path.
 
-The homepage uses empty alt text inside an `aria-hidden` decorative container.
-Approved headline, actions, portrait, and project facts retain separate meaning.
-This asset does not approve other generated or private-work media for publication.
+`KineticName» renders `profile.name» as the accessible heading. The decorative
+outlines come from `src/lib/lettering.ts». Its wide composition is 1200 × 369,
+and its portrait composition is 600 × 503. Unknown letters or name structures
+fall back to regular text. `src/systems/animate-lettering.ts» varies the outlines
+within each row and brings U, slash and N into the original proportions. Keep
+the three paths continuous through the fold. A crossfade between two marks can
+show double edges on slow scrolling. Test forward, backward and reduced motion.
 
-## Files and provenance
+## Project artwork
 
-| Path | Role |
-|---|---|
-| `public/images/identity/red-ribbon.webp` | Public transparent hero derivative, 1536 × 1024 |
-| `public/images/identity/red-ribbon.webp.json` | Public exact-prompt sidecar for the WebP |
-| `.impeccable/assets/red-ribbon.png` | Tracked transparent full-resolution source PNG |
-| `.impeccable/assets/red-ribbon.json` | Exact prompt, generation method/date, source path, purpose, export settings, and verification record |
+The following original SVG illustrations describe each project using elements
+from its public description. All use the same 600 × 540 viewBox. They are
+decorative and excluded from the accessibility tree. They contain no private
+screens, live records, sample metrics or claims of performance.
 
-Generated on 8 December 2026 with the built-in `image_gen` tool using
-`transparent_background: true`. The source is RGBA; the WebP preserves alpha at
-quality 94, method 6. The source PNG carries the exact prompt in a `tEXt` metadata
-field; WebP uses the JSON sidecar. The provenance record also preserves the full
-prompt without relying on tool history.
+| Slug | Illustration | Drawing module |
+|---|---|---|
+| `ets-website» | Publishing a page to the web | `Publishing.tsx» |
+| `sentinel» | A locked folder for controlled access | `Publishing.tsx» |
+| `dua-ac» | An open book with bilingual lettering | `Publishing.tsx» |
+| `snakinesis» | Head tracking and a pixel snake | `Simulations.tsx» |
+| `rideflow» | A cab following a route across a street map | `Simulations.tsx» |
+| `datapulse» | An analytical chart with a dashed forecast | `Analytics.tsx» |
+| `financial-tick-pipeline» | A CSV file and grouped ticks | `Analytics.tsx» |
 
-The prompt requests one continuous sculptural ribbon, main-red inner surfaces
-(`#c71616`), polished chrome exterior, and a smoked-glass fold. It excludes text,
-letters, U/N, emblems, people, interfaces, grids, watermarks, invented project
-imagery, and backgrounds. Read the JSON for the exact prompt when regenerating;
-this paragraph is only a summary.
+Register new drawings by slug in `src/components/ProjectArtwork.tsx». Modules
+under `src/components/artwork/» use the CSS roles exposed by `inks.ts». Set
+those roles on `[data-project]» in `src/app/globals.css». The homepage defines
+each drawing in its row and reuses it via `<use>» in the large preview.
+Case studies render their own drawings. Inspect both sizes, the next-project
+link, and both themes. Keep gallery assets subject to the separate
+[asset approval process](assets-guide.md).
 
-## Maintenance
+## Other graphics
 
-1. Preserve source PNG and exact prompt when producing a new derivative. Update
-   provenance and prompt sidecar together.
-2. Inspect alpha edges on light/dark hero canvases. Do not bake in checkerboard,
-   backdrop, floor, background shadow, or glow.
-3. Keep the sculpture decorative and distinct from the U/N vectors.
-4. Review exported files for text, private information, and unwanted metadata.
-   Every file in `public/` is reachable after deployment.
-5. Inspect desktop/mobile framing and headline/action readability. Follow
-   `docs/design-system.md`; run `npm run check` after implementation changes.
-
-Source and derivative are intentionally tracked. Temporary composites and QA
-captures are local review artifacts, not runtime inputs.
+`ApproachDiagram» uses simple geometry for the three working steps.
+`SocialProfileLink» contains the locally embedded GitHub, LinkedIn and Instagram
+paths from [Bootstrap Icons](https://icons.getbootstrap.com/) v1.13.1 with their
+MIT notice. New social labels fall back to text until an icon is available.
+The approved portrait remains in `profile.ts». Local review captures have no
+runtime role and stay out of `public/».

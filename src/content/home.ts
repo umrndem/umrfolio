@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 export const homeContent = {
   hero: {
     kicker: "Islamabad · Data Science · Software systems",
@@ -9,7 +11,7 @@ export const homeContent = {
     current:
       "I’m a full-time Data Science student and a Software Development Apprentice at Eastern Testing Services.",
     portraitPlaceholder: {
-      title: "Umar",
+      title: profile.name,
       note: "Software & data systems",
     },
   },

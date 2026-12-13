@@ -28,48 +28,18 @@ export default function AcknowledgementsPage() {
     <main id="main-content" tabIndex={-1}>
       <article className="acknowledgements">
         <header className="acknowledgements__hero">
-          <nav
-            className="acknowledgements__breadcrumb"
-            aria-label="Breadcrumb"
-          >
+          <nav className="acknowledgements__breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Portfolio</Link>
             <span aria-hidden="true">/</span>
-            <span>Acknowledgements</span>
+            <span aria-current="page">{acknowledgementsPage.eyebrow}</span>
           </nav>
-          <p className="kicker acknowledgements__eyebrow">
-            {acknowledgementsPage.eyebrow}
-          </p>
           <div className="acknowledgements__hero-main">
             <h1>
-              {acknowledgementsPage.titleLines.map((line, index) => {
-                const isFirst = index === 0;
-
-                return (
-                  <span
-                    className={
-                      isFirst
-                        ? "acknowledgements__title-line acknowledgements__title-line--first"
-                        : "acknowledgements__title-line"
-                    }
-                    key={line}
-                  >
-                    {isFirst ? (
-                      <>
-                        <span className="acknowledgements__optical-t">
-                          {line.slice(0, 1)}
-                        </span>
-                        {line.slice(1)}
-                      </>
-                    ) : (
-                      line
-                    )}
-                  </span>
-                );
-              })}
+              {acknowledgementsPage.titleLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
             </h1>
-            <p className="acknowledgements__introduction">
-              {acknowledgementsPage.introduction}
-            </p>
+            <p className="acknowledgements__introduction">{acknowledgementsPage.introduction}</p>
           </div>
         </header>
 
@@ -81,20 +51,11 @@ export default function AcknowledgementsPage() {
           </div>
         </Reveal>
 
-        <section
-          aria-label="People acknowledged"
-          className="acknowledgements__entries"
-        >
+        <section aria-label="People acknowledged" className="acknowledgements__entries">
           {acknowledgementsPage.entries.map((entry) => (
-            <Reveal
-              as="article"
-              className="acknowledgements__entry"
-              key={entry.id}
-            >
+            <Reveal as="article" className="acknowledgements__entry" key={entry.id}>
               <span aria-hidden="true" className="acknowledgements__marker" />
-              <p className="acknowledgements__relationship">
-                {entry.relationshipLabel}
-              </p>
+              <p className="acknowledgements__relationship">{entry.relationshipLabel}</p>
               <h3 className="acknowledgements__name">{entry.publicDisplayName}</h3>
               <p className="acknowledgements__copy">{entry.acknowledgement}</p>
             </Reveal>
@@ -104,8 +65,7 @@ export default function AcknowledgementsPage() {
         <footer className="acknowledgements__closing">
           <p>{acknowledgementsPage.closing}</p>
           <Link className="text-link" href={acknowledgementsPage.returnHref}>
-            {acknowledgementsPage.returnLabel}{" "}
-            <span aria-hidden="true">←</span>
+            {acknowledgementsPage.returnLabel} <span aria-hidden="true">←</span>
           </Link>
         </footer>
       </article>

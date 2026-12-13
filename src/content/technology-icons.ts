@@ -6,8 +6,8 @@ export type TechnologyIcon = {
 };
 
 /**
- * Exact display-name → local SVG map for technology badges.
- * Sources are documented in docs/assets-guide.md (technology logos).
+ * Exact display-name → local artwork for technology badges.
+ * See docs/assets-guide.md and public/icons/technologies/notices.txt for sources.
  */
 export const technologyIcons: Record<string, TechnologyIcon> = {
   "Next.js": {
@@ -27,10 +27,23 @@ export const technologyIcons: Record<string, TechnologyIcon> = {
   OpenCV: { iconLight: "/icons/technologies/opencv.svg" },
   MediaPipe: { iconLight: "/icons/technologies/mediapipe.svg" },
   NumPy: { iconLight: "/icons/technologies/numpy.svg" },
-  Pandas: { iconLight: "/icons/technologies/pandas.svg" },
+  Pillow: { iconLight: "/icons/technologies/pillow.png" },
+  Pandas: { iconLight: "/icons/technologies/pandas.svg", logoSafeSurface: true },
   Streamlit: { iconLight: "/icons/technologies/streamlit.svg", logoSafeSurface: true },
   Plotly: { iconLight: "/icons/technologies/plotly.svg" },
-  "C++17": { iconLight: "/icons/technologies/cplusplus.svg" },
+  Prophet: {
+    iconLight: "/icons/technologies/prophet.svg",
+    iconDark: "/icons/technologies/prophet-dark.svg",
+  },
+  "C++17": { iconLight: "/icons/technologies/cplusplus.svg", logoSafeSurface: true },
+  "POSIX IPC": {
+    iconLight: "/icons/technologies/posix-ipc.svg",
+    iconDark: "/icons/technologies/posix-ipc-dark.svg",
+  },
+  pthreads: {
+    iconLight: "/icons/technologies/pthreads.svg",
+    iconDark: "/icons/technologies/pthreads-dark.svg",
+  },
   CMake: { iconLight: "/icons/technologies/cmake.svg", logoSafeSurface: true },
   Express: {
     iconLight: "/icons/technologies/express.svg",

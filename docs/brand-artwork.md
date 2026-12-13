@@ -41,6 +41,15 @@ Case studies render their own drawings. Inspect both sizes, the next-project
 link, and both themes. Keep gallery assets subject to the separate
 [asset approval process](assets-guide.md).
 
+## Technology badges
+
+The [local asset credits](../public/icons/technologies/notices.txt) cover the
+Prophet and Pillow marks and the Tabler icons used for POSIX IPC and pthreads.
+The latter depict communication and parallel paths. Keep the technology names
+visible beside or below them. The homepage filters each stack using
+`homepageTechnologies` and aligns the groups in one row. The case study
+retains the full stack, with separate headings for services and integrations.
+
 ## Other graphics
 
 `ApproachDiagram` uses simple geometry for the three working steps.

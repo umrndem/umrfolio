@@ -239,7 +239,7 @@ export const allProjects: readonly Project[] = [
     range: ["data", "databases", "product", "people"],
     technologies: ["Python", "Pandas", "Streamlit", "Plotly", "Prophet"],
     deployment: ["Streamlit Community Cloud", "Supabase"],
-    homepageTechnologies: ["Python", "Pandas", "Streamlit", "Plotly", "Prophet"],
+    homepageTechnologies: ["Python", "Pandas", "Streamlit", "Plotly"],
     infrastructureNote:
       "I deployed this through Streamlit Community Cloud with Supabase-backed services.",
     proof:

@@ -2505,6 +2505,7 @@ svg {
 }
 
 .project-card__footer {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -2512,26 +2513,50 @@ svg {
 }
 
 .project-card__stack {
-  display: grid;
-  gap: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
-.project-card__footer ul,
-.case-study__tools ul {
+/* Separate lists retain their accessible category labels on one visual line. */
+.project-card__stack ul {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
   align-items: center;
-  gap: 0.6rem 1rem;
+  gap: inherit;
   list-style: none;
 }
 
 .project-card__footer li {
+  display: flex;
   padding: 0.3rem 0;
   color: var(--color-text-secondary);
 }
 
 .project-card__stack-row--secondary {
   opacity: 0.9;
+}
+
+@container (max-width: 32rem) {
+  .project-card__stack {
+    gap: 0.5rem;
+  }
+
+  .project-card__stack .technology-badge {
+    gap: 0.25rem;
+  }
+}
+
+@container (max-width: 27.75rem) {
+  .project-card__stack .technology-badge {
+    flex-direction: column;
+  }
+
+  .project-card__stack .technology-badge__mark {
+    height: 1.5rem;
+  }
 }
 
 .project-card__actions {
@@ -2560,6 +2585,8 @@ svg {
 
 .case-study__stack-group li {
   display: inline-flex;
+  flex: none;
+  justify-content: center;
   padding: 0.65rem 0.9rem;
   border: 1px solid var(--color-border);
   border-radius: 0.2rem;
@@ -3269,10 +3296,6 @@ svg {
   word-break: break-word;
 }
 
-.technology-badge--secondary .technology-badge__label {
-  font-size: 0.75rem;
-}
-
 .technology-badge__mark {
   display: inline-flex;
   align-items: center;
@@ -3304,9 +3327,8 @@ svg {
   height: 2.25rem;
 }
 
-.technology-badge--secondary:not(.technology-badge--vertical) .technology-badge__icon {
-  width: 0.95rem;
-  height: 0.95rem;
+.technology-badge--vertical .technology-badge__mark {
+  height: 2.55rem;
 }
 
 .technology-badge__label {
@@ -4140,12 +4162,28 @@ svg {
 }
 
 .case-study__stack-groups {
+  container-type: inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
 .case-study__stack-group ul {
+  display: flex;
+  gap: 1rem;
   margin-top: 1rem;
+  overflow-x: auto;
+  list-style: none;
+}
+
+@container (max-width: 33rem) {
+  .case-study__stack-group ul {
+    gap: 0.5rem;
+  }
+
+  .case-study__stack-group li {
+    padding-inline: 0.625rem;
+  }
 }
 
 .case-study__tools .button-link {
@@ -4320,24 +4358,32 @@ svg {
   }
 
   .case-study__stack-group ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(8.25rem, 100%), 1fr));
     gap: 0.5rem;
-    align-items: stretch;
     margin-top: 0.75rem;
   }
 
   .case-study__stack-group li {
+    flex: 1 0 auto;
     align-items: center;
     min-height: 3rem;
-    padding: 0.55rem;
+    padding: 0.65rem 0.25rem;
     border-radius: 0;
   }
 
-  .case-study__tools .technology-badge {
+  .case-study__stack-group--secondary li {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.55rem;
+  }
+
+  .case-study__stack-group--secondary .technology-badge {
     flex-direction: row;
     gap: 0.5rem;
     white-space: normal;
+  }
+
+  .case-study__tools .technology-badge__mark {
+    height: 1.675rem;
   }
 
   .case-study__tools .technology-badge__icon {
@@ -4533,6 +4579,34 @@ svg {
   .acknowledgements__closing .text-link {
     grid-column: 1;
     justify-self: start;
+  }
+}
+
+/* Keep long technology names readable when there is room for the labels
+   and marks, but no longer enough room for five individual boxes. */
+@container (max-width: 24rem) {
+  .case-study__stack-group:not(.case-study__stack-group--secondary) ul {
+    border-block: 1px solid var(--color-border);
+  }
+
+  .case-study__stack-group:not(.case-study__stack-group--secondary) li {
+    border: 0;
+    padding-inline: 0;
+  }
+}
+
+@container (max-width: 22rem) {
+  .technology-badge__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+}
+
+@container (max-width: 19rem) {
+  .technology-badge__label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: none;
   }
 }
 

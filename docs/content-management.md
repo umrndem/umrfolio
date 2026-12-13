@@ -43,15 +43,14 @@ Edit `homeContent.hero` in `src/content/home.ts`:
 ```ts
 hero: {
   kicker: "Islamabad · Data Science · Software systems",
-  title: "I turn unclear problems into systems I can explain.",
+  title: "I build software and data systems.",
   introduction: "a Data Science student ...",
   // ...
 },
 ```
 
-The component automatically prefixes the introduction with the `shortName` from
-`profile.ts`. Do not add “I’m Umar” inside `introduction`, or the name will be
-duplicated.
+The accessible opening and introduction use `profile.name`. Use the full
+name. Check both lettering layouts and the text fallback after a change.
 
 The current-role sentence is `hero.current`. Verify employer wording, dates, and
 responsibilities before changing it.
@@ -69,7 +68,7 @@ export const profile = {
   degree: "BS Data Science · FAST NUCES, Islamabad",
   graduation: "Expected June 2028",
   cgpa: "3.42 / 4.00",
-  portrait: undefined,
+  // Keep the existing approved portrait object here.
   resumePath: undefined,
 } satisfies Profile;
 ```
@@ -90,9 +89,9 @@ corrected or approved the underlying fact.
 - Do not add the approved phone number to the primary site without a deliberate
   user decision; the current source of truth recommends résumé-only placement.
 
-The footer contact form posts to `/api/contact`. Until a mail provider is wired
-with server-only env vars (see `.env.example`), submissions are validated and
-acknowledged in stub mode. Keep the direct `mailto:` fallback.
+The footer contact form posts to `/api/contact`. Configure the provider
+only on the server. A stub response retains the draft. Keep the direct
+`mailto:` fallback. Field rules live in `src/lib/contact.ts`.
 
 Search after changing contact data:
 

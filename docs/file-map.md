@@ -61,7 +61,7 @@ framework files are intentionally not documented line by line.
 | Path | Responsibility | Edit when | Keep out |
 |---|---|---|---|
 | `src/components/SiteHeader.tsx` | Static mark, public identity/location, theme toggle | Header structure changes | Duplicate navigation/contact data |
-| `src/components/PrimaryNav.tsx` | Global floating bottom dock; current-section state and repeat anchor scrolling | Primary-navigation behavior changes | Navigation labels/targets (`src/content/navigation.ts`) |
+| `src/components/PrimaryNav.tsx` | Global fixed bottom dock; current-section state and repeat anchor scrolling | Primary-navigation behavior changes | Navigation labels/targets (`src/content/navigation.ts`) |
 | `src/components/ScrollToTop.tsx` | Resets viewport to top on soft route changes; honors hash targets | Global soft-navigation scroll behavior | Homepage same-page hash clicks via `PrimaryNav` |
 | `src/components/CleanTrackingParams.tsx` | Strips `utm_*`/click-id query params from the address bar after load | Tracking-parameter handling changes | Functional query parameters |
 | `src/components/ScrollTopLink.tsx` | Link that also scrolls to top when the destination is already the current path | Same-path utility/footer links | Ordinary cross-route Links |
@@ -70,13 +70,20 @@ framework files are intentionally not documented line by line.
 | `src/components/Reveal.tsx` | Shared section wrappers; visible by default in the current CSS | Wrapper host element changes | Project-card choreography or ETS-style scrub scenes |
 | `src/components/SiteFooter.tsx` | Shared contact form shell, socials, optional résumé, acknowledgement utility link | Footer structure changes | Duplicate profile/social/acknowledgement content |
 | `src/components/ContactForm.tsx` | Client contact form posting to `/api/contact` | Form fields, status copy, or submission UX | Mail provider secrets or inbox logic |
-| `src/components/ThemeToggle.tsx` | Labeled native System/Light/Dark select, persistence and OS/manual priority | Theme interaction changes | Palette values |
+| `src/components/ThemeToggle.tsx` | System/Light/Dark combobox, persistence and OS/manual priority | Theme interaction changes | Palette values |
 | `src/components/ProfilePortrait.tsx` | Approved portrait or fallback placeholder | Rendering/crop behavior changes | Profile asset path or public copy |
-| `src/components/ProjectCard.tsx` | Native details/summary project rows; expanded facts, media, range, stack and links | Card presentation changes | Project facts |
+| `src/components/ProjectCard.tsx` | Touch links and native project disclosures; expanded facts, media, range, stack and links | Card presentation changes | Project facts |
 | `src/components/ContentImage.tsx` | Optimized project image and caption rendering | Shared image rendering changes | Asset-specific facts |
 | `src/components/RangeLine.tsx` | Technical-range diagram with scroll-gated fill and span caption | Range interaction/presentation changes | A second range-point source |
 | `src/components/SectionHeading.tsx` | Homepage section heading layout | Shared heading markup changes | Section-specific copy |
 | `src/components/StructuredData.tsx` | Safe JSON-LD serialization | Serialization requirements change | Person/project facts |
+| `src/components/KineticName.tsx` | Name drawing | Opening layout | `src/lib/lettering.ts` and `src/systems/animate-lettering.ts` |
+| `src/components/ProjectIndex.tsx` | Preview and row selection | Touch or pointer interaction | `ProjectCard`, `ProjectArtwork` and `src/components/artwork/` |
+| `src/components/ProjectRange.tsx` | Topic coverage matrix | Range display | Server-rendered project data |
+| `src/components/ContributionTile.tsx` | Color origin | Featured contributions | Home page only |
+| `src/components/ContributionList.tsx` | Local contribution search | Filter and result display | Open-source route |
+| `src/components/CaseStudyNav.tsx` | Contents links | Reading position | `src/systems/use-active-section.ts` |
+| `src/components/SocialProfileLink.tsx` | Social icons and labels | Adding icons | `RollingText` and social data |
 
 ## Systems, helpers, and scripts
 
@@ -85,12 +92,13 @@ framework files are intentionally not documented line by line.
 | `src/systems/theme.ts` | Theme types, mode validation, storage key, pre-paint bootstrap, browser theme-color synchronization | Persistence or initial-theme logic changes | Used by layout and `ThemeToggle` |
 | `src/lib/structured-data.ts` | Builds public Person JSON-LD | Structured-data fields change | Inputs come from profile/social/site settings |
 | `scripts/validate-content.ts` | CLI entry for content and asset checks | Validation inputs or file checks change | Runs through `npm run validate:content` and `npm test` |
+| `src/lib/contact.ts` | Field limits and validation | Changing validation | Form and API |
+| `scripts/validate-public-build.ts` | Checks built pages and client files | Publication rules | `npm run validate:public-build` |
 
 ## Public assets
 
 | Path | Purpose | Edit when | Restrictions |
 |---|---|---|---|
-| `public/images/identity/` | Decorative transparent red/chrome hero WebP and exact-prompt sidecar | Updating decorative artwork | Not a logo or project evidence; see `docs/brand-artwork.md` |
 | `public/images/profile/` | Approved portrait files | Replacing/adding profile imagery | No private or unapproved photos |
 | `public/images/projects/` | Sanitized covers and case-study galleries | Adding approved project media | Never store internal/private screenshots |
 | `public/images/social/` | Optional static social previews | Replacing generated previews with files | Must be public-safe |
@@ -109,13 +117,11 @@ framework files are intentionally not documented line by line.
 | `docs/assets-guide.md` | Asset formats, dimensions, naming, optimization, alt text |
 | `docs/design-system.md` | Current visual rules and component variants |
 | `docs/brand-identity.md` | Main-red identity and complete light/dark palette bindings |
-| `docs/brand-artwork.md` | Decorative generated-art purpose, source/export paths, prompt and provenance |
+| `docs/brand-artwork.md` | Lettering, SVG drawings and icon sources |
 | `DESIGN.md` | Portable design record with machine-readable YAML tokens |
 | `PRODUCT.md` | Product context and user-confirmed durable brand commitments |
 | `.impeccable/design.json` | Design sidecar: metadata, motion, breakpoints, and component previews |
 | `.impeccable/direction.md` | Current homepage surface direction |
-| `.impeccable/assets/red-ribbon.png` | Tracked transparent source of decorative hero artwork |
-| `.impeccable/assets/red-ribbon.json` | Exact generation prompt, method/date, export and verification provenance |
 | `docs/theme-maintenance.md` | Light/dark theme implementation and contrast checks |
 | `docs/seo-and-metadata.md` | Titles, canonical URLs, social images, JSON-LD, sitemap |
 | `docs/development-workflow.md` | Branch-to-commit workflow and commands |

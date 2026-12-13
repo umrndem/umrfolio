@@ -55,23 +55,23 @@ project metadata, navigation, or frequently edited homepage copy.
 ```text
 RootLayout
 ├── SiteHeader                    static identity masthead
-├── PrimaryNav                    global floating bottom dock
+├── PrimaryNav                    global fixed bottom dock
 ├── /                              homepage
-│   ├── decorative-art hero
+│   ├── kinetic full name
 │   ├── portrait / personal introduction / current work
-│   ├── selected projects          native details/summary rows
-│   ├── technical range            split solid-red panel + axis
+│   ├── selected projects          disclosures or one-tap case-study links
+│   ├── technical range            solid-red introduction and topic matrix
 │   ├── experience
 │   ├── open source
 │   ├── approach                   bordered two-column grid
 │   ├── background
-│   └── SiteFooter                 large email + contact form + socials
+│   └── SiteFooter                 contact form, email and social links
 ├── /acknowledgements              approved public thanks
-├── /open-source                   ranked upstream pull requests
 │   ├── editorial introduction and praise
 │   ├── privacy-safe acknowledgement entries
 │   ├── restrained return link
 │   └── SiteFooter
+├── /open-source                   searchable upstream contributions
 ├── /work/[slug]                   one route per published project
 │   ├── case-study hero
 │   ├── project overview
@@ -80,7 +80,8 @@ RootLayout
 │   ├── technical notes
 │   ├── next-project link
 │   └── SiteFooter
-├── /api/contact                   stub contact endpoint (validate; mail later)
+├── /api/contact                   contact validation and delivery
+├── /api/contact/config            public widget configuration
 ├── /opengraph-image               generated social image
 ├── /icon.svg                      App Router favicon
 ├── /sitemap.xml                   generated from published projects
@@ -93,8 +94,9 @@ RootLayout
 `visibility: "confidential"` is absent from the homepage, static parameters,
 sitemap, and public next-project sequence.
 
-The contact form is the only App Router API surface. It validates submissions and
-currently returns stub success; it is not a content API or CMS.
+The contact routes serve the form. Browser and API share field validation
+in `src/lib/contact.ts`. Delivery remains server-side. A stub response keeps
+the draft available and does not display delivery confirmation.
 
 ## Layout hierarchy
 
@@ -106,7 +108,7 @@ currently returns stub success; it is not a content API or CMS.
 - global metadata and canonical homepage URL;
 - the pre-paint theme bootstrap;
 - skip navigation;
-- the static identity masthead and shared floating bottom navigation;
+- the static identity masthead and shared fixed bottom navigation;
 - soft-navigation scroll reset via `ScrollToTop`;
 - address-bar cleanup of `utm_*`/click-id tracking parameters via
   `CleanTrackingParams` (link-in-bio and ad platforms append them to inbound
@@ -154,35 +156,22 @@ separate file.
 
 ### Site shell
 
-- `SiteHeader` renders the static mark, public identity/location, and theme
-  control.
-- `PrimaryNav` renders the floating bottom dock once across all routes, using
-  the content-owned links and a scroll-aware current homepage section. All four
-  labels remain visible on mobile. Anchor clicks retain repeat-scroll behavior.
-- `SiteFooter` renders the contact action, social links, optional résumé, and
-  quiet `/acknowledgements` utility link.
-- `ThemeToggle` and `LogoMark` are the small interactive client components in
-  the site shell.
+- `SiteHeader` holds `LogoMark`, local time and the theme menu.
+- `PrimaryNav` and `useActiveSection` measure progress against each home tile.
+  Other routes retain continuous progress. `CaseStudyNav` tracks its own links.
+- `ScrollToTop` handles new paths and preserves browser history for fragment links.
+- `SiteFooter` renders the contact form, email, socials and acknowledgements link.
 
 ### Content display
 
-- `ProjectCard` renders each project as a native `<details>`/`<summary>` row.
-  The collapsed summary contains eyebrow, title, and state icon; opening exposes
-  the existing evidence summary, metadata, optional media, range, stack groups,
-  and live/case-study links. No extra disclosure state library is required.
-- `RangeLine` maps a project onto the systems-programming-to-people axis, names and marks
-  only the exact areas supported by project evidence, joins adjacent selected
-  areas without crossing unsupported gaps, and uses the same behavior for the
-  full overview axis.
-- `Reveal` retains shared section wrappers; their content is visible by default.
-  Range fills remain scroll-gated; the portrait is static in this revision.
-- `SectionHeading` enforces homepage section hierarchy.
-- `ProfilePortrait` renders an approved profile image or the current placeholder.
-- `ContentImage` renders validated cover/gallery media and optional captions.
-- `StructuredData` safely serializes JSON-LD into the homepage.
-
-Components receive content or import a single appropriate content source. They do
-not define project facts.
+- `KineticName` draws the accessible name from `profile.name`. Pointer and
+  scroll updates are local to its SVGs. `ProfilePortrait` follows the opening.
+- `ProjectIndex` synchronizes the active illustration. `ProjectCard` renders
+  disclosures and touch links from the same project. `ProjectArtwork` selects
+  a local drawing by slug. `ContributionTile` stores the entry point for color.
+- `ProjectRange` and `RangeLine` are server components. Only the exact areas
+  covered by each project are marked. Keep the evidence module on the server.
+- `ContentImage` handles approved images. `StructuredData` serializes JSON-LD.
 
 ## Theme flow
 
@@ -199,7 +188,7 @@ all components
 ```
 
 `src/systems/theme.ts` defines the storage key and the pre-paint script.
-`ThemeToggle` exposes a labeled native System/Light/Dark select. It restores
+`ThemeToggle` exposes a labeled System/Light/Dark combobox. It restores
 storage directly, applies the root mode/theme and native `color-scheme`, persists
 changes, and listens for OS changes only in System mode. A saved manual mode
 wins. Bootstrap and hydrated control synchronize browser theme-color from the
@@ -224,12 +213,8 @@ See `docs/theme-maintenance.md` before changing this flow.
 4. `next/image` renders profile and project images.
 5. The production build optimizes referenced images.
 
-Decorative hero media is a presentation asset rather than profile/project
-evidence: `page.tsx` renders `public/images/identity/red-ribbon.webp` with empty
-alt text in an `aria-hidden` container. Its source PNG and exact-prompt provenance
-live under `.impeccable/assets/`; the public WebP has a prompt sidecar. See
-`docs/brand-artwork.md`. This exception does not add generated project facts or
-change private-media publication rules.
+The lettering and project illustrations are decorative SVGs. See
+[brand artwork](brand-artwork.md) for source paths and reuse rules.
 
 The generated favicon and default Open Graph image use App Router files under
 `src/app/`; they are not public-directory assets.
@@ -264,7 +249,7 @@ rejects:
 - navigation targets outside the declared homepage sections;
 - invalid production origins.
 
-`npm run check` adds linting, static type checking, and a production build.
+`npm run check` adds linting, static type checking, a production build and `validate:public-build` to check browser files for internal review notes and confirm the published routes.
 
 ## Deliberately hardcoded presentation copy
 

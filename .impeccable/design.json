@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T11:43:53.200638Z",
-  "title": "Design System: Umar Portfolio",
+  "generatedAt": "2026-12-13T22:09:00Z",
+  "title": "Muhammad Umar Nadeem Portfolio",
   "extensions": {
     "colorMeta": {
       "red": {
@@ -410,20 +410,6 @@
           "oklch(95% 0.00000 0.00)"
         ]
       },
-      "dock-muted-light": {
-        "role": "neutral",
-        "displayName": "Dock Muted Light",
-        "tonalRamp": [
-          "oklch(15% 0.00641 106.66)",
-          "oklch(26% 0.00641 106.66)",
-          "oklch(38% 0.00641 106.66)",
-          "oklch(49% 0.00641 106.66)",
-          "oklch(61% 0.00641 106.66)",
-          "oklch(72% 0.00641 106.66)",
-          "oklch(84% 0.00641 106.66)",
-          "oklch(95% 0.00641 106.66)"
-        ]
-      },
       "dock-rule-light": {
         "role": "neutral",
         "displayName": "Dock Rule Light",
@@ -442,7 +428,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Smaller approved art-led hero h1."
+        "purpose": "Text fallback for the kinetic full name."
       },
       "introduction": {
         "displayName": "Introduction",
@@ -483,9 +469,9 @@
     },
     "shadows": [
       {
-        "name": "dock",
-        "value": "0 8px 28px var(--color-shadow)",
-        "purpose": "Structural floating dock shadow."
+        "name": "theme-menu",
+        "value": "0 0.6rem 2rem -0.8rem var(--color-shadow)",
+        "purpose": "Separate the open theme menu from the lettering."
       }
     ],
     "motion": [
@@ -495,39 +481,9 @@
         "purpose": "Shared easing."
       },
       {
-        "name": "action-state",
-        "value": "180ms",
-        "purpose": "Button and dock hover."
-      },
-      {
-        "name": "disclosure-panel-state",
-        "value": "220ms",
-        "purpose": "Project open icon and approach panel color transitions."
-      },
-      {
-        "name": "theme-state",
-        "value": "240ms",
-        "purpose": "Body theme color transitions."
-      },
-      {
-        "name": "logo-travel",
-        "value": "440ms",
-        "purpose": "Unchanged five-layer U/N travel/reveal and expanding dock width."
-      },
-      {
-        "name": "logo-fade",
-        "value": "300ms",
-        "purpose": "Unchanged U/N opacity timing."
-      },
-      {
-        "name": "range-fill",
-        "value": "560ms",
-        "purpose": "One scroll-gated fill; reduced motion shows final state."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "0.001ms",
-        "purpose": "Global duration override; immediate scroll and visible content."
+        "name": "dock",
+        "value": "480ms",
+        "purpose": "One timing for tile growth and the U/N reveal."
       }
     ],
     "breakpoints": [
@@ -541,7 +497,7 @@
       },
       {
         "name": "dock-reflow-max",
-        "value": "650px"
+        "value": "760px"
       },
       {
         "name": "compact-max",
@@ -583,20 +539,20 @@
       "css": ".ds-field{display:grid;gap:.55rem;padding:1rem;background:var(--color-footer-bg);color:var(--color-footer-accent);font:.75rem Manrope,sans-serif}.ds-field input{padding:.85rem .9rem;border:1px solid var(--color-field-border);border-radius:0;background:var(--color-field-bg);color:var(--color-footer-primary);font:1rem Manrope,sans-serif;caret-color:var(--color-footer-accent)}.ds-field input::placeholder{color:var(--color-footer-placeholder)}.ds-field input:hover{border-color:var(--color-field-border-hover);background:var(--color-field-bg-hover)}.ds-field input:focus-visible{outline:2px solid var(--color-footer-accent);outline-offset:2px;border-color:var(--color-footer-accent)}"
     },
     {
-      "name": "Theme Select",
+      "name": "Theme menu",
       "kind": "input",
       "refersTo": "theme-select-light",
-      "description": "Native explicit choices. Production ThemeToggle owns storage, OS priority, and browser-color synchronization.",
-      "html": "<label class=\"ds-theme\"><span class=\"ds-theme-disc\" aria-hidden=\"true\"></span><span class=\"ds-sr\">Color theme</span><select class=\"ds-theme-select\"><option>System</option><option>Light</option><option>Dark</option></select></label>",
-      "css": ".ds-theme{display:inline-flex;align-items:center;gap:.55rem;color:var(--color-hero-ink);font:.78rem \"JetBrains Mono\",monospace;letter-spacing:.05em}.ds-theme-disc{width:1.05rem;height:1.05rem;border:1px solid var(--color-hero-accent);border-radius:50%;background:linear-gradient(90deg,var(--color-brand-fill) 50%,transparent 50%)}.ds-theme-select{min-height:2.75rem;padding:.35rem .4rem;border:1px solid transparent;border-radius:.25rem;background:var(--color-hero-bg);color:var(--color-hero-ink);font:inherit;cursor:pointer}.ds-theme-select:hover{border-color:var(--color-hero-rule)}.ds-theme-select:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+      "description": "System, Light and Dark. The trigger shows the saved choice.",
+      "html": "<button class=\"ds-mode\" type=\"button\" aria-label=\"Color theme\">◐ System ⌄</button>",
+      "css": ".ds-mode{border:0;background:transparent;color:inherit;font:600 .875rem Manrope,sans-serif;min-height:2.75rem}"
     },
     {
       "name": "Bottom Navigation",
       "kind": "nav",
       "refersTo": "bottom-dock-light",
-      "description": "Theme-bound dock palette with original compact U/N vector. Production owns unchanged five-layer expansion and mobile reflow.",
-      "html": "<nav class=\"ds-dock\" aria-label=\"Primary\"><a href=\"#\" aria-current=\"location\">Work</a><a href=\"#\">Approach</a><a class=\"ds-dock-home\" href=\"#\" aria-label=\"Home\"><svg viewBox=\"-1 -1 180 172\" aria-hidden=\"true\" class=\"ds-dock-logo\"><path d=\"M0 20 H22 V107 C22 121 28 128 37.5 128 C47 128 53 121 53 107 V20 H75 V105 C75 134 61 150 37.5 150 C14 150 0 134 0 105 Z\" fill=\"#e5120e\"/><path d=\"M52 170 L96 0 L115 0 L71 170 Z\" fill=\"#8f8783\"/><path d=\"M99 150 V20 H121 L156 97 V20 H178 V150 H156 L121 73 V150 Z\" fill=\"currentColor\"/></svg></a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav>",
-      "css": ".ds-dock{display:flex;align-items:center;gap:.3rem;max-width:100%;padding:.45rem;border:1px solid var(--color-dock-line);border-radius:1.15rem;background:var(--color-dock-bg);color:var(--color-dock-ink);box-shadow:0 8px 28px var(--color-shadow)}.ds-dock a{display:grid;place-items:center;min-height:3rem;padding:.65rem 1.25rem;border-radius:.75rem;color:var(--color-dock-muted);font:.875rem Manrope,sans-serif;text-decoration:none}.ds-dock a:hover{background:var(--color-dock-hover);color:var(--color-dock-ink)}.ds-dock a[aria-current]{background:var(--color-dock-active);color:var(--color-dock-active-ink)}.ds-dock a:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}.ds-dock .ds-dock-home{width:3.5rem;padding-inline:.5rem;border-inline:1px solid var(--color-dock-line);border-radius:0;color:var(--color-dock-ink)}.ds-dock-logo{height:1.65rem;width:auto}@media(max-width:500px){.ds-dock{gap:.1rem}.ds-dock a{padding:.6rem .5rem;min-height:2.75rem;font-size:.75rem}}"
+      "description": "Five equal tiles in reading order. Each home interval fills one tile.",
+      "html": "<nav class=\"ds-dock\" aria-label=\"Primary\"><a href=\"#\" aria-label=\"Home\"><svg viewBox=\"-1 -1 180 172\" aria-hidden=\"true\" class=\"ds-dock-logo\"><path d=\"M0 20 H22 V107 C22 121 28 128 37.5 128 C47 128 53 121 53 107 V20 H75 V105 C75 134 61 150 37.5 150 C14 150 0 134 0 105 Z\" fill=\"#e5120e\"/><path d=\"M52 170 L96 0 L115 0 L71 170 Z\" fill=\"#8f8783\"/><path d=\"M99 150 V20 H121 L156 97 V20 H178 V150 H156 L121 73 V150 Z\" fill=\"currentColor\"/></svg></a><a href=\"#\" aria-current=\"location\">Work</a><a href=\"#\">Approach</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-dock{display:flex;background:var(--color-dock-bg);color:var(--color-dock-ink)}.ds-dock a{flex:1;display:grid;place-items:center;min-height:4rem;border-top:1px solid var(--color-dock-line);color:inherit;font:600 .8rem Manrope,sans-serif;text-decoration:none}.ds-dock a+a{border-left:1px solid var(--color-dock-line)}.ds-dock svg{height:2rem}.ds-dock [aria-current]{background:var(--color-dock-active);color:var(--color-dock-active-ink)}"
     },
     {
       "name": "Technology Tag",
@@ -623,34 +579,25 @@
     }
   ],
   "narrative": {
-    "northStar": "The Personal Studio",
-    "overview": "Transparent red/chrome sculpture leads into a large personal introduction and\ncompact project disclosures. Main red carries substantial panels and interaction\nstates; neutral light/dark canvases give the work clear reading space. The\noriginal U/N mark and approved portrait retain the portfolio's identity.\n\nThis records the corrected December 2026 implementation. CSS owns runtime tokens;\nfrontmatter records reusable values and the sidecar carries previews, motion,\nand responsive metadata. Factual claims and publication authority remain in the\ncontent and privacy records. Reference structure informed composition; no\nreference imagery, identity, copy, or commercial claims were imported.",
+    "northStar": "Muhammad Umar Nadeem",
+    "overview": "Lead with the name, show the work and make contact easy.",
     "keyCharacteristics": [
-      "Art-led opening with smaller approved h1 and larger personal copy after it.",
-      "Solid main-red panels and full-red approach hover states.",
-      "Complete light/dark header, hero, footer, form, and dock families.",
-      "Native project disclosures and explicit System/Light/Dark selection.",
-      "Original animated U/N mark in header and smaller expanding bottom dock."
+      "Responsive U/N lettering",
+      "Seven illustrated case studies",
+      "Full-width dock with section progress"
     ],
     "rules": [
       {
-        "name": "The Solid Red Rule",
-        "body": "Use main red for substantial panels, art, and interaction;\nkeep project order independent of color and do not restore faded-red surfaces.",
-        "section": "colors"
+        "name": "Color",
+        "body": "Pair solid red with flat accents tied to the projects."
       }
     ],
     "dos": [
-      "Do use the actual semantic light/dark roles across every major surface.",
-      "Do give main red substantial presence in art, panels, and hover states.",
-      "Do preserve native project disclosure, approved facts, order, and links.",
-      "Do keep original U/N motion, dock geometry, focus, and mobile clearance.",
-      "Do retain exact-prompt provenance and decorative-only artwork meaning."
+      "Keep the full name and the U/N reveal.",
+      "Preserve touch, keyboard and reduced motion support."
     ],
     "donts": [
-      "Don't keep header, hero, footer, or dock permanently dark in Light mode.",
-      "Don't restore faded-red project surfaces or assign color by project order.",
-      "Don't replace the native theme select with an ambiguous cycling control.",
-      "Don't gate content with typing/reveals or fabricate portfolio evidence."
+      "Avoid positional gradients and disclosure-only touch navigation."
     ]
   }
 }

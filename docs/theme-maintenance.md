@@ -1,7 +1,7 @@
 # Light and dark theme maintenance
 
-The portfolio uses two complete semantic CSS palettes and a labeled native
-select. There is no theme package or duplicated component tree.
+The portfolio uses two complete semantic CSS palettes and a labeled theme
+menu. There is no theme package or duplicated component tree.
 
 ## Files involved
 
@@ -9,7 +9,7 @@ select. There is no theme package or duplicated component tree.
 |---|---|
 | `src/app/globals.css` | Light `:root` tokens, dark overrides, and themed components |
 | `src/systems/theme.ts` | Types, mode validation, storage key, pre-paint bootstrap, browser-color synchronization |
-| `src/components/ThemeToggle.tsx` | Native System/Light/Dark select, restore/persistence, OS listener |
+| `src/components/ThemeToggle.tsx` | System/Light/Dark combobox and listbox, restore/persistence, OS listener |
 | `src/app/layout.tsx` | Bootstrap in head, initial color-scheme/browser metadata |
 | `src/app/icon.svg` | Static identity colors outside document CSS |
 | `src/app/opengraph-image.tsx` | Social-image colors outside document CSS |
@@ -29,7 +29,7 @@ flowchart TD
   F --> I[Set theme, mode, and native colorScheme]
   H --> I
   I --> J[Sync browser theme-color from hero token]
-  J --> K[Hydrated select restores saved mode directly]
+  J --> K[Hydrated menu restores saved mode directly]
 ```
 
 `themeBootstrapScript` runs in `<head>` before the body. It writes
@@ -49,17 +49,22 @@ synchronization writes only differing attributes, avoiding an observer loop.
 
 ## Explicit selection and persistence
 
-The control is a native `<select>` labeled **Color theme**, exposing **System**,
-**Light**, and **Dark** as separate options. It does not cycle through modes on a
-button click. A decorative disc shows split/hollow/filled states respectively.
-The browser supplies native keyboard selection behavior.
+The **Color theme** button uses the combobox role and controls a listbox
+with **System**, **Light** and **Dark**. Labels stay still. A check marks
+the current choice while `aria-activedescendant` tracks the highlighted row.
+Arrow keys, Home, End and initial letters move the highlight. Enter, Space
+or a tap commit. Escape, outside presses and blur dismiss the list. Initial
+letters also select directly when the list is closed.
+
+A circular view transition starts at the theme icon only when the resolved
+palette changes. Unsupported browsers and reduced motion apply it directly.
 
 The storage key remains `umrfolio-theme`. A supported saved light/dark mode wins
 over the OS on load, reload, and later OS changes. System mode resolves the OS at
 load and listens for future `prefers-color-scheme` change events. Invalid or
 missing values default to System.
 
-The restore effect reads storage directly, updates the select, and applies the
+The restore effect reads storage directly, updates the menu, and applies the
 resolved palette. The OS-listener effect has no immediate apply: applying the
 initial React `system` state before restoration would overwrite a saved manual
 choice. Keep that ordering. Storage failure leaves the in-memory choice usable.
@@ -71,15 +76,15 @@ Light defaults to a neutral `#f6f6f2` canvas; dark uses neutral `#0c0c0c`.
 Components consume role tokens rather than defining their own palettes.
 
 - Header and hero use complete `--color-hero-*` families in both modes.
-- Footer uses `--color-footer-*`; fields have dedicated background, hover,
-  border, placeholder, text, and error values.
+- Transparent fields use the `--color-footer-bg` canvas. Borders, text,
+  placeholders, focus and error feedback have separate roles.
 - Dock uses complete `--color-dock-*` families, including inverse active states.
 - Reading surfaces and expanded project details follow neutral theme roles.
 - Main-red filled actions and range/approach panels remain `#c71616` with light
   ink in both themes. Text emphasis uses readable theme-specific red.
 - Native controls and scrollbars inherit the resolved color-scheme.
-- Profile/project images receive no theme filter. Transparent decorative hero
-  art is composited directly over the actual themed canvas.
+- The portrait keeps its original colors. SVG lettering uses themed ink.
+  Technology marks with only a black source may use a light backing.
 
 No header, hero, footer, or dock is permanently charcoal in light mode.
 
@@ -104,7 +109,7 @@ boundaries. Current field borders exceed 3:1 against both the field fill and
 adjacent footer: light border `#7b7b75` against white/`#eaeae6`; dark border
 `#767676` against `#1c1c1c`/`#131313`. Recalculate after edits.
 
-Also check muted labels, placeholders, native select, active dock controls,
+Also check muted labels, placeholders, the theme menu, active dock controls,
 open/closed project controls, red panels, and focus. Passing one page-ground
 ratio does not certify a component on a different surface.
 
@@ -121,16 +126,16 @@ ratio does not certify a component on a different surface.
 ### Manual choice
 
 1. Choose Light explicitly under dark OS preference, then Dark under light OS.
-2. Confirm select value, root mode/theme, color-scheme, and theme-color agree.
+2. Confirm menu value, root mode/theme, color-scheme, and theme-color agree.
 3. Reload; saved explicit choice must win. Follow a Next.js link to a case study
    and back, confirming every theme-color tag still matches the manual palette.
    Change the OS while open and confirm it does not override the manual choice.
 4. Return to System and confirm future OS changes work again.
-5. Operate the select by keyboard and inspect its focus indicator.
+5. Operate the menu by keyboard and inspect its focus indicator.
 
 ### Visual scope
 
-Check desktop/mobile homepage art, intro, all seven open/closed project rows,
+Check desktop/mobile homepage art, intro, all seven disclosures and touch links,
 range panel, approach grid, background, footer fields, and idle/expanded dock.
 Also inspect a private/sanitized and public case study, open source, and
 acknowledgements. Check keyboard focus, skip link, anchors, media/captions,
@@ -146,7 +151,7 @@ Finish with `npm run check`.
 ## Common theme failures
 
 - **Flash before dark:** bootstrap moved below the body or failed before datasets.
-- **Select resets to System:** restore effect stopped reading storage directly.
+- **Menu resets to System:** restore effect stopped reading storage directly.
 - **Saved manual theme is overwritten:** OS listener immediately applied its
   initial state or subscribed outside System mode.
 - **Native controls disagree:** `style.colorScheme` was not updated.

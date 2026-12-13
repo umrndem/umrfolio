@@ -20,14 +20,14 @@ Repository-verified: Next.js App Router, typed local content, seven public proje
 
 ## Brand Commitments
 
-User-verified on 8 December 2026: blend the existing U/N identity and main red
-with the Alchemists reference's art-led structure, deliberate substantial color,
-and persistent bottom navigation. Preserve original U/N geometry/animation in
-the header and smaller padded expanding dock. Remove progressively faded red
-project backgrounds. Provide complete Light and Dark themes plus explicit
-System selection; saved manual choice must win over OS preference. Existing
-approved portrait and factual content remain unchanged. Decorative generated
-brand artwork is distinct from the identity mark and project evidence.
+User-verified direction, 14 December 2026. Lead with Muhammad Umar Nadeem’s
+full name and preserve the original U/N animation. Blend solid main red with
+the Alchemists reference’s use of color and persistent bottom navigation.
+Keep five equally sized tiles at rest and let the U/N expand on hover and
+focus, matching the other tile transitions. Keep the larger illustrated
+project and How I build palette. Avoid positional red gradients. Provide
+Light, Dark and System with saved manual priority. Use approved portrait and
+project content, and keep decorative artwork separate from factual evidence.
 
 ## Evidence on Hand
 

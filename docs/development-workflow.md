@@ -96,9 +96,9 @@ The development indicator is disabled in `next.config.ts` because its default
 position covers the first navigation link on small screens. Review errors in
 the terminal and the browser console.
 
-For a phone on the same trusted Wi-Fi, set `PORTFOLIO_PREVIEW_HOST» to the
+For a phone on the same trusted Wi-Fi, set `PORTFOLIO_PREVIEW_HOST` to the
 Mac’s Wi-Fi address when starting the server. This opts that one host into
-live updates. On macOS with Wi-Fi on `en0», the following starts the preview
+live updates. On macOS with Wi-Fi on `en0`, the following starts the preview
 on that interface. Stop any existing preview using the same port first.
 
 ```bash

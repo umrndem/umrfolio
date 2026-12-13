@@ -2,15 +2,12 @@
 
 ## Direction
 
-The corrected December 2026 direction preserves U/N and main red while adopting
-the Alchemists reference's art-led opening, editorial statements, compact work
-list, split bands, and bordered content grid. The reference supplies structure;
-its imagery, copy, identity, commercial claims, and source assets are not imported.
-
-Main red has substantial presence in the generated sculpture, technical-range
-panel, and full approach hover panels. Neutral canvases support evidence and
-reading. This corrects the first pass's permanent charcoal stages and small
-maroon accents. All major surfaces now follow the selected theme.
+Muhammad Umar Nadeem’s lettering leads the page and folds into his U/N mark.
+The Alchemists informed the rhythm of the sections, persistent navigation
+and choice of strong, flat accents. The site uses original drawings and
+approved public copy. Main red anchors the opening, actions and technical
+range. Work rows, diagrams, milestones and feedback reuse the illustration
+palette against paper or charcoal.
 
 ## Core palette
 
@@ -34,15 +31,18 @@ maroon accents. All major surfaces now follow the selected theme.
 | Strong rule | `#858580` | `#767676` |
 | Footer background | `#eaeae6` | `#131313` |
 | Footer rule | `#c2c2bc` | `#464646` |
-| Field background | `#ffffff` | `#1c1c1c` |
+| Transparent fields over footer | `#eaeae6` | `#131313` |
 | Field border | `#7b7b75` | `#767676` |
 | Field hover border | `#535353` | `#a3a39e` |
 | Dock background | `#ffffff` | `#111111` |
 | Dock ink | `#151515` | `#f5f5f0` |
-| Dock muted ink | `#545450` | `#bcbcb6` |
-| Dock rule | `#b8b8b2` | `#464646` |
-| Dock hover | `#eaeae6` | `#252525` |
+| Dock rule | `#cdcdca` | `#363636` |
 | Dock active fill / ink | `#151515` / `#ffffff` | `#f5f5f0` / `#111111` |
+| Display red / progress | `#d91811` | `#ff3527` |
+
+The shared illustration palette includes lilac `#c3adff`, lime `#ccff49`,
+rose `#fc9ccb`, gold `#ffca22`, sky `#9cbfff` and blue `#2044f2`. Use the
+paired link tokens for small text. Dock hovers follow the section colors.
 
 The deeper maroon token (`#701823`) remains available to existing secondary
 surfaces. The main fill remains vivid red. The legacy `--color-surface-maroon`
@@ -50,17 +50,13 @@ role matches the neutral panel; no project-position color assignment remains.
 
 ## Assets and typography
 
-The outlined U/N vectors remain the mark in the header and expanding bottom
-dock. Preserve original geometry and reveal/fade timing. The smaller padded dock
-mark is the same animation. The transparent red/chrome ribbon is generated
-decorative artwork, not a logo, private-work screenshot, or project evidence.
-Source, exact prompt, export, and provenance are in
-[brand-artwork.md](brand-artwork.md). Approved portrait/project assets retain
-their existing meaning.
+The original U/N paths remain in the header and first dock tile. The header
+retains its original timing. The dock expands with the adjoining controls
+on a 480ms curve. Keep the slash and diagonal in agreement. See
+[brand artwork](brand-artwork.md) for the mark, lettering and project art.
 
-Space Grotesk headings, Manrope prose, and JetBrains Mono metadata establish
-hierarchy. Large statements and the email close balance the smaller hero h1.
-Follow component scales rather than applying one display size everywhere.
+Space Grotesk headings, Manrope prose and JetBrains Mono metadata establish
+hierarchy. The footer email sits at a supporting size beside the social links.
 
 ## Use and boundaries
 
@@ -73,8 +69,8 @@ Follow component scales rather than applying one display size everywhere.
 
 ## Accessibility and themes
 
-The native select exposes System, Light, and Dark. A saved manual choice wins
-over OS preference; System follows it. Bootstrap, hydrated control, native
+The Color theme menu exposes System, Light and Dark. A saved manual choice wins
+over OS preference. System follows it. Bootstrap, hydrated control, native
 color-scheme, and browser theme color share the resolved mode.
 
 Target at least 4.5:1 for ordinary text and 3:1 for large text and meaningful

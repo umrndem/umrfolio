@@ -1,124 +1,103 @@
-# Design system — Red, chrome, and neutral surfaces
+# Design system
 
-The corrected December 2026 direction blends the existing U/N identity and main
-red with the structure studied across www.thealchemists.co: an art-led opening,
-large personal statement, compact project rows, split content bands, bordered
-service grid, and strong contact close. The reference interrupts its quiet canvas
-with substantial colored media, panels, and interactions. The first pass
-understated that color weight and incorrectly kept key surfaces charcoal in
-light mode. This implementation corrects both readings while preserving approved
-content, project order, routes, and publication boundaries.
+## Composition
 
-## Token ownership
+The opening sets Muhammad Umar Nadeem’s full name in responsive SVG lettering.
+The work statement and Selected work link sit below it. The portrait and current
+work follow on the next screen. Keep the opening legible before hydration.
+The Alchemists reference informed the page rhythm, use of colored illustrations
+and global bottom navigation. The lettering, project drawings and copy belong
+to this portfolio.
 
-`src/app/globals.css` owns semantic colors, layout, spacing, focus, responsive
-rules, and motion. Light values live on `:root`; dark overrides live on
-`:root[data-theme="dark"]`. Header, hero, footer, fields, and dock all consume
-theme roles. `docs/brand-identity.md` lists the paired palette. Root `DESIGN.md`
-and `.impeccable/design.json` record the same system for design tools.
+Sections and horizontal rules always span the viewport. Up to 94rem the page
+uses `--page-edge`, with a 1.25rem minimum and device safe areas. Above that
+measure, `--reading-edge` and `--spread` share the surplus across the margins
+and column gaps. The open-source cards take the extra space as internal padding
+so the entire tile remains clickable. The grid should preserve its original
+line wraps at 1920px. The main type scale follows browser defaults through
+ordinary desktop widths and increases gently on very large canvases.
 
-The favicon and generated social image render outside document CSS; review them
-separately after brand changes. Browser theme metadata is synchronized to the
-resolved `--color-hero-bg` by the theme system.
+The masthead and opening share `--opening-edge`. Fit the name to the space
+remaining after its supporting line, action, dock and safe areas, using the
+small viewport height to avoid movement as the browser chrome retracts.
+Keep 1.5rem of clearance above section anchors. Center the acknowledgements
+heading, breadcrumb and introduction as a group between the header and dock.
 
-## Surfaces and color
+## Tokens and typography
 
-| Role | Tokens | Treatment |
-|---|---|---|
-| Canvas and panels | `--color-bg-*`, `--color-surface*` | Neutral warm white in light, neutral near-black in dark |
-| Main red | `--color-brand-fill`, `--color-band-bg` | Solid `#c71616` actions, range panel, and approach hover panels in both themes |
-| Brand text | `--color-brand-primary`, `--color-brand-emphasis` | Dark red in light; brighter readable red in dark |
-| Header and hero | `--color-hero-*` | Complete light/dark backgrounds, ink, muted text, rules, and accents |
-| Footer and fields | `--color-footer-*`, `--color-field-*` | Complete light/dark field, border, placeholder, and text families |
-| Floating dock | `--color-dock-*` | White dock/dark active control in light; dark dock/light active control in dark |
-| Structure and access | `--color-border*`, `--color-focus`, `--color-selection*` | Separators, visible focus, and selection |
+`src/app/globals.css` owns layout, color, type, motion and focus. Light defaults
+live on `:root` with overrides on `:root[data-theme="dark"]`. Keep the paired
+[brand colors](brand-identity.md), `DESIGN.md` and `.impeccable/design.json`
+aligned with reusable tokens. Check the separate favicon and social-image
+renderers if the brand changes.
 
-Project rows have no positional opacity scale or per-project color assignment.
-Reordering does not require color work. The legacy `--color-surface-maroon` name
-resolves to a neutral panel. Main red is a solid color, not a progressively faded
-project background or a red filter over media.
+- Space Grotesk sets headings, statements and the email address. Manrope sets
+  prose and navigation. JetBrains Mono sets metadata. `layout.tsx` loads these
+  through `next/font`.
+- The name uses two lines on wide screens and three on tall screens. Its
+  accessible name comes from `profile.name`. Keep the ordinary text fallback.
+  Taps and deliberate horizontal drags affect the outlines. Vertical swipes,
+  pinch zoom and panning after zoom stay native. Static lettering is available
+  with reduced motion.
+- Use solid red for the range introduction and key actions. The canvas and
+  reading panels follow the theme. Project colors follow slugs, so reordering
+  projects leaves the palette intact.
+- The four How I build panels use red, lilac, lime and rose. Their diagrams
+  convey the steps. On touch devices, color remains available without hover.
+  Experience milestones, contributions, diagrams and links reuse this palette.
 
-## Typography
+## Navigation
 
-- Space Grotesk (`--font-display`) supplies headings and large personal copy.
-- Manrope (`--font-sans`) supplies prose and navigation.
-- JetBrains Mono (`--font-mono`) supplies technical metadata.
-- Fonts load through `next/font/google` in `src/app/layout.tsx`; fallback stacks
-  remain centralized in CSS.
-- The art-led hero uses the approved h1 at `clamp(2rem, 3vw, 3rem)` and line height
-  `1.12`. The personal introduction follows at a larger editorial scale. This
-  replaces the oversized three-line typographic hero.
-- Selected Work uses a large centered heading; project titles use
-  `clamp(1.75rem, 3vw, 2.75rem)`. Preserve component-specific scales.
-- Homepage section and project numbers remain omitted. Approved approach step
-  keys still render inside the grid.
+`SiteHeader` holds the original 2.4rem U/N, location, local time and theme menu.
+The header mark retains its 440ms reveal and 300ms fades. `PrimaryNav` renders
+a fixed, full-width row in reading order. U/N covers the opening and portrait.
+Work includes the project index, technical range, experience and open source.
+Approach, About and Contact each own their section. `useActiveSection` maps
+each interval onto its tile, so the 3px red rule and active state cross the
+same boundary. Each track follows its own tile through hover expansion. Other
+routes have a single continuous progress line and no active global tile.
+Case-study section links retain a separate local indicator.
 
-## Page geometry and navigation
+The bottom mark is up to 2rem high. Its tile grows outward from 20% while the
+four neighbors move with it. `--tile-motion` gives the section links and U/N
+one 480ms easing curve. A single animated `--mark-open` value drives width,
+magnification, the diagonal cut, and the position and visibility of the five
+layers. The cut follows the actual slash. See [artwork](brand-artwork.md).
+Check pointer reversals halfway through the animation as well as both endpoints.
+A tap previews the wordmark and returns it to rest. Reduced motion leaves
+the finished states available without zoom.
 
-Homepage flow: art-led hero → portrait/personal introduction and current work →
-Selected Work → split technical range → experience → open source → approach →
-background → email-led contact close. Copy remains in `src/content/`.
+The [theme menu](theme-maintenance.md) uses stationary labels, three distinct
+icons, a moving highlight and a check on the saved choice.
 
-Transparent red/chrome artwork fills most of the hero stage, with smaller
-copy/actions at the lower left. Portrait and large introduction follow in a
-split section. The range has a substantial solid-red left panel and neutral
-copy/axis on the right. Approach places a heading beside a bordered two-column
-grid: three steps and the approved boundary statement. Hover-capable devices
-show full-red panels with light ink. Mobile stacks compositions in reading order.
+## Work and contact
 
-`SiteHeader` stays a static identity/theme masthead. The root layout renders
-`PrimaryNav` once before route content. The fixed bottom dock places Work and
-Approach before U/N, About and Contact after it. All four labels remain visible
-on mobile. The current homepage section has `aria-current="location"`; subroutes
-retain homepage targets. Repeated anchor clicks still scroll.
+- Mouse and keyboard users can open native `details` rows. Hover, focus and
+  opening a row select its illustration. At 961px and above the sticky preview
+  also follows reading position. Only the current large preview can receive
+  focus. Touch layouts through 1100px link the entire row to the case study.
+  Keep all seven titles, drawings and links visible without a first tap to
+  reveal an action. Back should restore the reader’s position.
 
-Both marks preserve the original five-layer U/N expansion, geometry, 440ms
-travel/reveal, and 300ms fades. Header logo height is 2.4rem; the dock uses the
-same mark at 1.65rem with 0.5rem internal horizontal padding. Its home slot grows
-from 3.5rem (3.25rem at 650px and below) to 7.5rem on mark hover/focus, moving
-adjacent controls. At 650px and below, the expanded state uses two link rows;
-the idle state stays one row. This requested width animation is intentional.
+- The technical range table links each project to its case study. Each cell
+  uses exact topic membership. Individual diagrams connect adjacent covered
+  points only. Keep core stack, managed services and integrations separate.
+- Each case study uses its own illustration and a linked preview of the next
+  project. The open-source page filters its approved local list by repository,
+  number, title or summary.
+- `ContributionTile` stores the point where the pointer enters. The color
+  expands from there to all four edges. Keyboard focus starts at the icon.
+- A numbered contact field turns into a checkmark when valid. The envelope
+  draws one line for each completed field. Only a confirmed delivery folds
+  it shut. Keep transparent fields, labels, errors and focus indicators legible.
+- The address and arrow sit together at up to 2.65rem on desktop and 6cqi
+  (up to 2.125rem) on smaller screens. Social icons reveal labels on hover
+  and focus, show them alongside the icons on touch and open in new tabs.
 
-Shared width caps at 94rem; page edges and section spacing come from CSS. At
-760px and below, edges are 1.25rem and standard section spacing is 4.5rem. Top
-anchor padding is 1.5rem with no negative section margins. Bottom scroll padding
-reserves 6rem plus safe area, or 8rem below the dock breakpoint.
+## Verification
 
-## Content presentation
-
-- All seven projects render in the same approved order as native `<details>`
-  rows. `<summary>` exposes eyebrow, title, and plus icon. Opening reveals the
-  existing summary, context, period, status, visibility, optional approved media,
-  range, stack groups, and live/case-study links.
-- Rows begin collapsed. Native Enter/Space operation and open-state semantics
-  come from `<summary>`/`<details>`. The plus rotates when open. Links remain
-  inside the expanded panel rather than inside the summary.
-- Core stack, managed deployment/services, and integrations retain distinct
-  content groups and publication meaning.
-- Case studies, open source, acknowledgements, and status routes share the
-  reading palette and shell. Acknowledgements keep their separate privacy gate.
-- The red/chrome hero artwork is decorative generated media, not project proof,
-  a replacement logo, or a real system. See [brand-artwork.md](brand-artwork.md)
-  for the exact prompt and provenance paths.
-
-## Interaction and accessibility
-
-The labeled native theme select exposes System, Light, and Dark directly. Saved
-manual choices take priority over OS changes; System follows future changes.
-The resolved theme also updates native color-scheme and browser chrome.
-
-Keep visible focus, usable touch targets, skip navigation, and dock clearance.
-Contact-field boundaries exceed 3:1 against their adjacent surfaces in both
-themes. Ordinary text targets 4.5:1; large text/meaningful graphics target 3:1.
-Recalculate actual pairs after color changes.
-
-Sections stay visible by default; no typing sequence gates the h1. Scroll-gated
-technical-range fills retain reduced-motion final states. Reduced motion makes
-scrolling immediate and removes transition duration without removing native
-project disclosure behavior.
-
-## Verification when changing this system
-
-Run `npm run check`. Inspect desktop/mobile in both themes, affected project
-routes, keyboard focus/disclosures, theme persistence/manual priority, reduced
-motion, anchors, idle/expanded dock states, and privacy/unrelated diffs.
+Run `npm run check`. Inspect mobile and desktop in both themes, opposite-OS
+theme persistence, keyboard focus, repeated anchors, all project routes and
+reduced motion. Check 4.5:1 contrast for body text and 3:1 for large text and
+meaningful controls. Recheck the email gap on very wide and narrow screens.
+Review the diff against [publication rules](privacy-and-publication.md).

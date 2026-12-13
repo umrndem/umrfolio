@@ -197,7 +197,7 @@ unchanged. No deployment is part of this local redesign.
 
 ## 015 — Correct reference structure, complete themes, and native work disclosures
 
-**Status:** accepted
+**Status:** refined by 016
 **Date:** 8 December 2026
 
 The first redesign understated the reference's broad color/media treatment and
@@ -227,3 +227,27 @@ and expanding-bar geometry are unchanged. The requested dock width transition
 is deliberate. Contact-field borders use dedicated theme tokens exceeding 3:1
 against adjacent surfaces. Content ownership, privacy, and deployment boundaries
 remain unchanged; this is a local correction, not deployment authorization.
+
+## 016 — Responsive lettering, illustrated projects and section progress
+
+**Status** Accepted locally on 14 December 2026
+
+User direction preserves the full name, U/N animation, strong red, bottom
+navigation and existing content. The opening uses local SVG paths. A single
+drawing resolves to the initials during native scrolling. Project artwork
+comes from server-rendered SVGs keyed to slugs. The technical range and its
+links use server-rendered project data. The public build check verifies the
+route set and detects review notes in browser files.
+
+The opening and all sections span the viewport. On wide screens surplus
+space goes to margins, column gaps and card padding to preserve reading
+widths. Touch layouts provide one-tap project links, native gestures and
+scroll-responsive color. Mouse layouts keep expandable rows and previews.
+Reduced motion keeps final content visible. Navigation follows the order
+of the page and measures each home section against its own tile. Secondary
+routes use continuous progress and reserve selection for local navigation.
+
+The theme control is a keyboard-operated listbox with persistent modes.
+Contact validation uses the same field rules in the browser and API.
+The illustrated letter reflects completion and delivery. An undelivered
+draft remains editable. The API contract and publication controls are unchanged.

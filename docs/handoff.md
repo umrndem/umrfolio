@@ -1,6 +1,6 @@
 # Maintainer handoff
 
-**Last reviewed:** 8 December 2026
+**Last reviewed:** 14 December 2026
 
 ## What this site is
 
@@ -12,41 +12,20 @@ It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
 
-## Corrected visual redesign — 8 December 2026
+## Responsive portfolio — 14 December 2026
 
-- Corrects the first pass's reading of www.thealchemists.co: art-led hero with
-  smaller approved h1, large portrait/introduction, compact native project
-  disclosures, split red range panel, experience, open source, bordered approach
-  grid with full-red hover panels, background, and large email contact close.
-- Main red is `#c71616`; neutral canvases are `#f6f6f2` and `#0c0c0c`. Complete
-  light/dark families include header, hero, footer, contact fields, and dock.
-- Theme selection is a labeled native System/Light/Dark select. Saved manual
-  choice wins over OS preference; System follows changes. Pre-paint initialization,
-  hydrated selection, native color-scheme, and browser theme-color stay in sync.
-- All seven projects retain their order, facts, groups, routes, and links inside
-  keyboard-accessible native `<details>` rows. Copy and privacy filters are intact.
-- New transparent red/chrome hero media is generated decoration, not a logo or
-  project evidence. Source PNG, exact prompt, and provenance are tracked; see
-  `docs/brand-artwork.md`. No reference assets were copied.
-- Original U/N geometry, five-layer animation, 440ms travel/reveal and 300ms fades
-  remain in header and smaller padded dock mark. The expanding bar's geometry
-  and mobile reflow remain unchanged. Width expansion is intentional.
-- `npm run check` passed on the corrected implementation. Production review
-  covered homepage, all seven case studies, open source, and acknowledgements
-  in two themes at desktop/mobile sizes (40 combinations), with no horizontal
-  overflow or wrong-theme surfaces. Keyboard disclosure/focus, repeated and
-  cross-route anchors (24px offset), footer/dock clearance, reduced motion, and
-  idle/expanded dock fit at 1440/768/390/320px were verified. Final visual review
-  found no material fixes. Manual/System selection, persistence, and opposite-OS
-  priority passed; minimum checked text contrast was 4.81:1 and field boundaries
-  were at least 3.53:1 in light / 3.75:1 in dark. Soft-navigation replacement of
-  browser theme metadata is repaired by a guarded head MutationObserver, verified
-  in both manual-theme directions and after reload without an observer loop.
-  `npm run check` passed again after that fix. Documentation synchronization
-  passed `npm run validate:docs` (40 Markdown files) and `git diff --check`.
-- Work remains local on `codex/portfolio-reimagined`; no push or deployment is
-  authorized. Existing résumé/source-of-truth and asset-guide edits remain
-  outside this design-documentation change.
+- The full name folds into the original U/N mark. Desktop and touch use
+  separate gestures, with native scrolling, zoom and reduced motion.
+- U/N, Work, Approach, About and Contact follow the reading order. The
+  active home tile and the red line use the same section boundaries.
+  Other pages have a continuous line and a neutral global dock.
+- The wide grid preserves card widths by distributing space. The open-source
+  fill starts at the pointer or focused icon. The smaller footer email sits
+  next to the social links. Form validation shares the server field rules.
+- The seven project drawings are local SVGs. Pointer layouts keep disclosures.
+  On touch layouts up to 1100px one tap opens each case study.
+- See `docs/design-system.md`, `docs/brand-artwork.md` and decision 016.
+  Use `npm run check` and the post-deployment checks in `docs/deployment.md`.
 
 ## Copy cleanup — 10 November 2026
 
@@ -80,7 +59,7 @@ or remote content service.
   galleries.
 - Content validation for required fields, slugs, visibility rules, URLs, ranges,
   alt text, dimensions, referenced files, and mapped technology icon files.
-- Main-red visual system with complete neutral light/dark palettes, native theme
+- Main-red visual system with complete neutral light/dark palettes, keyboard-accessible theme
   selection, saved manual priority, and pre-paint/browser-chrome synchronization.
 - Restrained motion: IntersectionObserver-gated range fills, visible-by-default
   sections, and short hover feedback; original U/N motion is preserved.
@@ -137,7 +116,7 @@ The filtered `projects` export excludes hidden/confidential entries. Homepage,
 routes, sitemap, and next-project navigation must use that filtered export.
 
 Keep the intended lead project first in `allProjects` for narrative priority.
-All project rows use neutral surfaces and native details/summary disclosure.
+The rows use neutral surfaces and slug-specific illustrations.
 Adding or reordering projects does not require assigning colors or recalculating
 a surface scale. Expanded panels retain the existing facts and links.
 
@@ -160,7 +139,7 @@ Adding a published project object automatically adds `/work/<slug>` through
 `src/components/ThemeToggle.tsx` controls manual selection. `layout.tsx` injects
 the bootstrap in `<head>`, and `globals.css` supplies both palettes.
 
-The native select exposes System, Light, and Dark. System follows the OS at load
+The theme menu exposes System, Light, and Dark. System follows the OS at load
 and while open; an explicit saved choice wins over later OS changes and reloads.
 The resolved hero background also updates browser theme-color metadata.
 
@@ -192,7 +171,6 @@ production automatically.
 
 Content/approval:
 
-- approved real profile photograph;
 - approved final résumé PDF;
 - approved sanitized ETS/Sentinel media;
 - final lead choice between ETS Website and Sentinel;
@@ -203,7 +181,6 @@ Content/approval:
 
 Product/craft:
 
-- review final portrait crop when supplied;
 - evaluate route-level social images only after approved media exists;
 - validate final voice/project emphasis with Umar;
 - reassess whether the technical range reads as an axis rather than a skill
@@ -211,8 +188,8 @@ Product/craft:
 
 ## Known technical debt and deliberate limits
 
-- Automated tests cover content/asset integrity and documentation paths only;
-  there is no unit, integration, visual-regression, or end-to-end suite.
+- Automated checks cover content, assets, documentation and public builds.
+  Browser tests are run separately.
 - `next/font/google` may require network access on an uncached production build.
 - No redirect map exists for changed project slugs.
 - Project sections support a title plus one body paragraph; richer blocks should

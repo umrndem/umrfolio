@@ -2,15 +2,15 @@
 
 ## Identity and name
 
-`src/components/brand-logo-paths.ts» owns the U/N geometry and the outlined MR
-and DEM segments. Both header and bottom navigation render `LogoMark». The
+`src/components/brand-logo-paths.ts` owns the U/N geometry and the outlined MR
+and DEM segments. Both header and bottom navigation render `LogoMark`. The
 bottom tile opens along the slash in that drawing. The left edge rises 170
-units while moving 44 units right. Keep `atan2(-44, 170)» in sync with the path.
+units while moving 44 units right. Keep `atan2(-44, 170)` in sync with the path.
 
-`KineticName» renders `profile.name» as the accessible heading. The decorative
-outlines come from `src/lib/lettering.ts». Its wide composition is 1200 × 369,
+`KineticName` renders `profile.name` as the accessible heading. The decorative
+outlines come from `src/lib/lettering.ts`. Its wide composition is 1200 × 369,
 and its portrait composition is 600 × 503. Unknown letters or name structures
-fall back to regular text. `src/systems/animate-lettering.ts» varies the outlines
+fall back to regular text. `src/systems/animate-lettering.ts` varies the outlines
 within each row and brings U, slash and N into the original proportions. Keep
 the three paths continuous through the fold. A crossfade between two marks can
 show double edges on slow scrolling. Test forward, backward and reduced motion.
@@ -24,27 +24,30 @@ screens, live records, sample metrics or claims of performance.
 
 | Slug | Illustration | Drawing module |
 |---|---|---|
-| `ets-website» | Publishing a page to the web | `Publishing.tsx» |
-| `sentinel» | A locked folder for controlled access | `Publishing.tsx» |
-| `dua-ac» | An open book with bilingual lettering | `Publishing.tsx» |
-| `snakinesis» | Head tracking and a pixel snake | `Simulations.tsx» |
-| `rideflow» | A cab following a route across a street map | `Simulations.tsx» |
-| `datapulse» | An analytical chart with a dashed forecast | `Analytics.tsx» |
-| `financial-tick-pipeline» | A CSV file and grouped ticks | `Analytics.tsx» |
+| `ets-website` | Publishing a page to the web | `Publishing.tsx` |
+| `sentinel` | A locked folder for controlled access | `Publishing.tsx` |
+| `dua-ac` | An open book with bilingual lettering | `Publishing.tsx` |
+| `snakinesis` | Head tracking and a pixel snake | `Simulations.tsx` |
+| `rideflow` | A cab following a route across a street map | `Simulations.tsx` |
+| `datapulse` | An analytical chart with a dashed forecast | `Analytics.tsx` |
+| `financial-tick-pipeline` | A CSV file and grouped ticks | `Analytics.tsx` |
 
-Register new drawings by slug in `src/components/ProjectArtwork.tsx». Modules
-under `src/components/artwork/» use the CSS roles exposed by `inks.ts». Set
-those roles on `[data-project]» in `src/app/globals.css». The homepage defines
-each drawing in its row and reuses it via `<use>» in the large preview.
+Register new drawings by slug in `src/components/ProjectArtwork.tsx`. Modules
+under `src/components/artwork/` use the CSS roles exposed by `inks.ts`. Set
+those roles on `[data-project]` in `src/app/globals.css`. The homepage defines
+each drawing in its row and reuses it via `<use>` in the large preview and
+single-tap project links.
 Case studies render their own drawings. Inspect both sizes, the next-project
 link, and both themes. Keep gallery assets subject to the separate
 [asset approval process](assets-guide.md).
 
 ## Other graphics
 
-`ApproachDiagram» uses simple geometry for the three working steps.
-`SocialProfileLink» contains the locally embedded GitHub, LinkedIn and Instagram
+`ApproachDiagram` uses simple geometry for the three working steps.
+The original envelope SVG in `SiteFooter` tracks field completion and
+delivery. Keep its animation decorative and preserve the form’s text feedback.
+`SocialProfileLink` contains the locally embedded GitHub, LinkedIn and Instagram
 paths from [Bootstrap Icons](https://icons.getbootstrap.com/) v1.13.1 with their
 MIT notice. New social labels fall back to text until an icon is available.
-The approved portrait remains in `profile.ts». Local review captures have no
-runtime role and stay out of `public/».
+The approved portrait remains in `profile.ts`. Local review captures have no
+runtime role and stay out of `public/`.

@@ -157,8 +157,9 @@ separate file.
 ### Site shell
 
 - `SiteHeader` holds `LogoMark`, local time and the theme menu.
-- `PrimaryNav` and `useActiveSection` cache the home section boundaries on
-  layout changes. Native scroll timelines fill each tile across its interval.
+- `PrimaryNav` and `useActiveSection` wait for the streamed sections to have
+  layout boxes, then cache their boundaries until the layout changes.
+  Native scroll timelines fill each tile across its interval.
   Where unsupported, a transform updates the current bar directly. Keep
   per-frame progress off the dock's inherited styles. Other routes retain
   continuous progress. `CaseStudyNav` tracks its own links.

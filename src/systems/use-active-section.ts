@@ -26,15 +26,14 @@ export function useActiveSection(
       CSS.supports("animation-timeline: scroll(root)") &&
       CSS.supports("animation-range: 0px 1px");
 
-    if (nativeProgress) {
-      for (const bar of bars) bar.toggleAttribute("data-scroll-linked", true);
-      // Continuous progress needs no JS scroll handler or layout measurements.
-      if (!trackSections) return;
+    // Continuous progress needs no JS scroll handler or layout measurements.
+    if (nativeProgress && !trackSections) {
+      bars[0].toggleAttribute("data-scroll-linked", true);
+      return;
     }
 
-    const sections = trackSections
-      ? links.map(({ href }) => ({ href, element: document.getElementById(href.split("#")[1]) }))
-      : [];
+    const sections = trackSections ? links : [];
+    let targets: HTMLElement[] = [];
     let frame = 0;
     let needsLayout = true;
     let active = -1;
@@ -42,15 +41,25 @@ export function useActiveSection(
     let stops: number[] = [];
 
     function measure() {
+      // A streamed page can have all its IDs in a hidden tree. Wait for
+      // real boxes before registering ranges or highlighting a section.
+      if (targets.length !== sections.length) {
+        targets = sections
+          .map(({ href }) => document.getElementById(href.split("#")[1]))
+          .filter((element): element is HTMLElement => !!element?.offsetParent);
+        if (targets.length !== sections.length) return false;
+        for (const element of targets) observer.observe(element);
+      }
+
       needsLayout = false;
       const viewport = window.innerHeight;
       distance = Math.max(0, document.documentElement.scrollHeight - viewport);
       // Reserve a little travel for the last tiles on very tall screens.
       const reserve = dock ? Math.min(viewport * 0.18, distance / (sections.length + 1)) : 0;
       stops = [0];
-      for (const [index, { element }] of sections.entries()) {
+      for (const [index, element] of targets.entries()) {
         // Use the layout position, unaffected by the case study's entrance translation.
-        const anchor = (element?.offsetTop ?? distance) - viewport * offset;
+        const anchor = element.offsetTop - viewport * offset;
         const latest = distance - reserve * (sections.length - index);
         stops.push(Math.max(0, Math.min(anchor, latest)));
       }
@@ -59,13 +68,15 @@ export function useActiveSection(
       if (nativeProgress) {
         bars.forEach((bar, i) => {
           bar.style.setProperty("animation-range", `${stops[i]}px ${stops[i + 1]}px`);
+          bar.toggleAttribute("data-scroll-linked", true);
         });
       }
+      return true;
     }
 
     function updateSection() {
       frame = 0;
-      if (needsLayout) measure();
+      if (needsLayout && !measure()) return;
       const y = Math.min(distance, Math.max(0, window.scrollY));
       const atEnd = distance > 0 && y >= distance - 0.5;
       let step = 0;
@@ -101,7 +112,6 @@ export function useActiveSection(
     // Native details, font swaps and form feedback can all move the boundaries.
     const observer = new ResizeObserver(invalidateLayout);
     observer.observe(document.body);
-    for (const { element } of sections) if (element) observer.observe(element);
     updateSection();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", invalidateLayout);

@@ -128,16 +128,12 @@ export default async function WorkPage({ params }: WorkPageProps) {
           <div className="case-study__sections">
             {project.sections.map((section, index) => (
               <section id={`section-${index + 1}`} key={section.title}>
-                <p className="case-study__section-index">{String(index + 1).padStart(2, "0")}</p>
                 <h2>{section.title}</h2>
                 <p>{section.body}</p>
               </section>
             ))}
 
             <section className="case-study__tools" id="technical-notes">
-              <p className="case-study__section-index">
-                {String(project.sections.length + 1).padStart(2, "0")}
-              </p>
               <h2>Technical notes</h2>
               <RangeLine active={project.range} />
 

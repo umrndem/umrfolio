@@ -163,15 +163,8 @@ function buildHtml(data: ContactMessage, site: URL): string {
               </td>
             </tr>
             <tr>
-              <td class="gutter" bgcolor="${colors.dock}" style="border-top:3px solid ${colors.accent};padding:0 20px;">
-                <table ${table}>
-                  <tr>
-                    <td style="font:700 15px/22px ${sans};">
-                      <a href="${origin}/" style="color:${colors.white};display:inline-block;text-decoration:none;padding:17px 0;">${escapeHtml(site.host)} &#8599;</a>
-                    </td>
-                    <td align="right" style="font:400 12px/18px ${mono};color:${colors.white};text-transform:uppercase;letter-spacing:1px;">${escapeHtml(homeContent.footer.kicker)}</td>
-                  </tr>
-                </table>
+              <td class="gutter" bgcolor="${colors.dock}" style="border-top:3px solid ${colors.accent};padding:0 20px;font:700 15px/22px ${sans};">
+                <a href="${origin}/" style="color:${colors.white};display:inline-block;text-decoration:none;padding:17px 0;">${escapeHtml(site.host)} &#8599;</a>
               </td>
             </tr>
           </table>

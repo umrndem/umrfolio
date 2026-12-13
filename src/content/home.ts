@@ -22,13 +22,11 @@ export const homeContent = {
       "My projects range from C++ systems and relational databases to analytics, computer vision, and end-to-end web applications.",
   },
   work: {
-    index: "01",
     title: "Selected work",
     note: "Websites, internal tools, and software projects.",
   },
   experience: {
     heading: {
-      index: "02",
       title: "Experience",
       note: "From an eight-week internship to a software development apprenticeship.",
     },
@@ -65,9 +63,7 @@ export const homeContent = {
   },
   approach: {
     heading: {
-      index: "03",
       title: "How I build",
-      note: undefined,
     },
     steps: [
       {
@@ -95,7 +91,6 @@ export const homeContent = {
   },
   about: {
     heading: {
-      index: "04",
       title: "Background",
       note: "My strongest foundations are in mathematics, C++, systems, and relational data. I\u2019m now building deeper practical experience in machine learning.",
     },
@@ -107,7 +102,6 @@ export const homeContent = {
       "Data Structures, Operating Systems, Probability & Statistics, Calculus, Linear Algebra",
   },
   footer: {
-    kicker: "Contact / 05",
     headline: ["Have a problem you think", "I could help solve?"],
     action: "Write to me",
     availability:

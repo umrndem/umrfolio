@@ -56,7 +56,6 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id={sectionIds.contact} aria-labelledby="contact-title">
       <div className="site-footer__lead">
-        <p className="site-footer__label kicker">{homeContent.footer.kicker}</p>
         <h2 id="contact-title">
           {homeContent.footer.headline[0]} <span>{homeContent.footer.headline[1]}</span>
         </h2>

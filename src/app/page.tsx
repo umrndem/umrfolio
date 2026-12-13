@@ -68,12 +68,7 @@ export default function Home() {
 
       <section className="work-section" id={sectionIds.work} aria-labelledby="work-title">
         <Reveal>
-          <SectionHeading
-            id="work-title"
-            index={homeContent.work.index}
-            title={homeContent.work.title}
-            note={homeContent.work.note}
-          />
+          <SectionHeading id="work-title" {...homeContent.work} />
         </Reveal>
         <ProjectIndex
           previews={projects.map((project, index) => (
@@ -104,12 +99,7 @@ export default function Home() {
 
       <section className="experience-section" aria-labelledby="experience-title">
         <Reveal>
-          <SectionHeading
-            id="experience-title"
-            index={homeContent.experience.heading.index}
-            title={homeContent.experience.heading.title}
-            note={homeContent.experience.heading.note}
-          />
+          <SectionHeading id="experience-title" {...homeContent.experience.heading} />
         </Reveal>
         <div className="experience-section__entries">
           {homeContent.experience.entries.map((entry) => (
@@ -184,12 +174,7 @@ export default function Home() {
         aria-labelledby="approach-title"
       >
         <Reveal>
-          <SectionHeading
-            id="approach-title"
-            index={homeContent.approach.heading.index}
-            title={homeContent.approach.heading.title}
-            note={homeContent.approach.heading.note}
-          />
+          <SectionHeading id="approach-title" {...homeContent.approach.heading} />
         </Reveal>
         <div className="approach-grid">
           {homeContent.approach.steps.map((step) => (
@@ -211,12 +196,7 @@ export default function Home() {
 
       <section className="about-section" id={sectionIds.about} aria-labelledby="about-title">
         <Reveal>
-          <SectionHeading
-            id="about-title"
-            index={homeContent.about.heading.index}
-            title={homeContent.about.heading.title}
-            note={homeContent.about.heading.note}
-          />
+          <SectionHeading id="about-title" {...homeContent.about.heading} />
         </Reveal>
         <div className="about-grid">
           <div className="about-grid__lead">

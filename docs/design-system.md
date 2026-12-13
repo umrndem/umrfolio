@@ -34,6 +34,9 @@ renderers if the brand changes.
 - Space Grotesk sets headings, statements and the email address. Manrope sets
   prose and navigation. JetBrains Mono sets metadata. `layout.tsx` loads these
   through `next/font`.
+- Homepage and case-study headings start with the title. Keep numbers in
+  the project list, compact contents navigation and contact fields, where
+  they indicate order or progress.
 - The name uses two lines on wide screens and three on tall screens. Its
   accessible name comes from `profile.name`. Keep the ordinary text fallback.
   Taps and deliberate horizontal drags affect the outlines. Vertical swipes,

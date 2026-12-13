@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { homeContent } from "@/content/home";
 import { profile } from "@/content/profile";
+import { contactFieldLimits, validateContactFields } from "@/lib/contact";
 
 const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -68,25 +69,35 @@ type FormStatus =
 
 const copy = homeContent.footer.form;
 
+const fields = [
+  { name: "name", label: copy.nameLabel, placeholder: copy.namePlaceholder },
+  { name: "email", label: copy.emailLabel, placeholder: copy.emailPlaceholder },
+  { name: "message", label: copy.messageLabel, placeholder: copy.messagePlaceholder },
+] as const;
+
+const emptyFields = { name: "", email: "", message: "" };
+
 export function ContactForm() {
   const formId = useId();
-  const nameId = `${formId}-name`;
-  const emailId = `${formId}-email`;
-  const messageId = `${formId}-message`;
   const honeypotId = `${formId}-company`;
-  const statusId = `${formId}-status`;
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [values, setValues] = useState(emptyFields);
+  const [showErrors, setShowErrors] = useState(false);
+  const { errors } = validateContactFields(values);
   const [company, setCompany] = useState("");
   const [status, setStatus] = useState<FormStatus>({ state: "idle" });
+  const statusRef = useRef<HTMLDivElement>(null);
 
   const widgetRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [siteKey, setSiteKey] = useState<string | null>(null);
   const [token, setToken] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    if (status.state === "success" || status.state === "error") {
+      statusRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [status.state]);
 
   // Follow the site's resolved theme (data-theme is "light" | "dark", already
   // resolved from light/dark/system) and react to toggles.
@@ -166,10 +177,18 @@ export function ContactForm() {
       return;
     }
 
+    const invalid = fields.find(({ name }) => errors[name]);
+    if (invalid) {
+      setShowErrors(true);
+      const control = event.currentTarget.elements.namedItem(invalid.name);
+      if (control instanceof HTMLElement) control.focus();
+      return;
+    }
+
     if (siteKey && !token) {
       setStatus({
         state: "error",
-        detail: "Please complete the verification below.",
+        detail: "Please complete the verification first.",
       });
       return;
     }
@@ -181,9 +200,7 @@ export function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
-          message,
+          ...values,
           company,
           turnstileToken: token,
         }),
@@ -195,7 +212,8 @@ export function ContactForm() {
         mode?: string;
       };
 
-      if (!response.ok || !payload.ok) {
+      // A local stub accepts the payload, but it cannot deliver an email.
+      if (!response.ok || !payload.ok || payload.mode === "stub") {
         resetWidget();
         setStatus({
           state: "error",
@@ -204,9 +222,8 @@ export function ContactForm() {
         return;
       }
 
-      setName("");
-      setEmail("");
-      setMessage("");
+      setValues(emptyFields);
+      setShowErrors(false);
       setCompany("");
       resetWidget();
       setStatus({
@@ -225,59 +242,79 @@ export function ContactForm() {
   const busy = status.state === "submitting";
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
-      <div className="contact-form__row">
-        <label className="contact-form__field" htmlFor={nameId}>
-          <span>{copy.nameLabel}</span>
-          <input
-            id={nameId}
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            minLength={2}
-            maxLength={120}
-            placeholder={copy.namePlaceholder}
-            value={name}
-            disabled={busy}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
+    <form
+      className="contact-form"
+      data-state={status.state}
+      aria-busy={busy}
+      onSubmit={handleSubmit}
+      noValidate
+    >
+      <div className="contact-form__fields">
+        {fields.map(({ name, label, placeholder }, index) => {
+          const id = `${formId}-${name}`;
+          const error = showErrors && errors[name];
+          const control = {
+            id,
+            name,
+            placeholder,
+            ...contactFieldLimits[name],
+            required: true,
+            readOnly: busy,
+            value: values[name],
+            "aria-invalid": Boolean(error),
+            "aria-describedby": error ? `${id}-error` : name === "message" ? `${id}-count` : undefined,
+            onChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+              setValues({ ...values, [name]: event.target.value });
+              if (status.state !== "idle") setStatus({ state: "idle" });
+            },
+          };
 
-        <label className="contact-form__field" htmlFor={emailId}>
-          <span>{copy.emailLabel}</span>
-          <input
-            id={emailId}
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={254}
-            placeholder={copy.emailPlaceholder}
-            value={email}
-            disabled={busy}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </label>
+          return (
+            <div
+              className="contact-form__field"
+              key={name}
+              data-complete={!errors[name] || undefined}
+            >
+              <label htmlFor={id}>
+                <span className="contact-form__index" aria-hidden="true">
+                  <span>0{index + 1}</span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="m4 10 4 4 8-9" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </span>
+                {label}
+              </label>
+              {name === "message" ? (
+                <>
+                  <span className="contact-form__count" id={`${id}-count`}>
+                    {values.message.length === 0
+                      ? `${contactFieldLimits.message.minLength} characters minimum`
+                      : `${values.message.length} / ${contactFieldLimits.message.maxLength}`}
+                  </span>
+                  <textarea {...control} rows={3} />
+                </>
+              ) : (
+                <input
+                  {...control}
+                  type={name === "email" ? "email" : "text"}
+                  autoComplete={name}
+                  autoCapitalize={name === "name" ? "words" : "none"}
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                />
+              )}
+              {error && (
+                <p className="contact-form__error" id={`${id}-error`}>
+                  {error}
+                </p>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      <label className="contact-form__field" htmlFor={messageId}>
-        <span>{copy.messageLabel}</span>
-        <textarea
-          id={messageId}
-          name="message"
-          required
-          minLength={10}
-          maxLength={4000}
-          rows={5}
-          placeholder={copy.messagePlaceholder}
-          value={message}
-          disabled={busy}
-          onChange={(event) => setMessage(event.target.value)}
-        />
-      </label>
-
-      <label className="contact-form__honeypot" htmlFor={honeypotId}>
+      <label className="contact-form__honeypot" htmlFor={honeypotId} aria-hidden="true">
         <span>{copy.honeypotLabel}</span>
         <input
           id={honeypotId}
@@ -295,21 +332,18 @@ export function ContactForm() {
       ) : null}
 
       <div className="contact-form__actions">
-        <button className="button-link button-link--light" type="submit" disabled={busy}>
+        <button className="contact-form__send" type="submit" disabled={busy}>
           {busy ? copy.submittingLabel : copy.submitLabel}
-          <span aria-hidden="true">{busy ? "…" : "→"}</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" strokeWidth="2" />
+          </svg>
         </button>
         <a className="text-link contact-form__mailto" href={`mailto:${profile.email}`}>
           {copy.directEmailLabel} <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div
-        className="contact-form__status"
-        id={statusId}
-        role="status"
-        aria-live="polite"
-      >
+      <div ref={statusRef} className="contact-form__status" role="status" aria-live="polite">
         {status.state === "success" ? (
           <p>
             <strong>{copy.successTitle}</strong>

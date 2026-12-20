@@ -1,4 +1,4 @@
-import { ContactForm } from "@/components/ContactForm";
+import { ContactForm, CopyEmail } from "@/components/ContactForm";
 import { RollingText } from "@/components/RollingText";
 import { SocialProfileLink } from "@/components/SocialProfileLink";
 import { ScrollTopLink } from "@/components/ScrollTopLink";
@@ -55,26 +55,26 @@ function Envelope() {
 export function SiteFooter() {
   return (
     <footer className="site-footer" id={sectionIds.contact} aria-labelledby="contact-title">
-      <div className="site-footer__lead">
-        <h2 id="contact-title">
-          {homeContent.footer.headline[0]} <span>{homeContent.footer.headline[1]}</span>
-        </h2>
-        <p className="site-footer__availability">{homeContent.footer.availability}</p>
-        <Envelope />
-      </div>
-
-      <div className="site-footer__form">
+      <div className="site-footer__contact">
+        <div className="site-footer__lead">
+          <h2 id="contact-title">{homeContent.footer.headline.join(" ")}</h2>
+          <p className="site-footer__availability">{homeContent.footer.availability}</p>
+          <Envelope />
+        </div>
         <ContactForm />
       </div>
 
       <div className="site-footer__base">
         <div className="site-footer__links">
-          <a className="site-footer__email" href={`mailto:${profile.email}`} aria-label={profile.email}>
-            <RollingText text={profile.email} />
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M3 21 21 3M3 3h18v18" stroke="currentColor" strokeWidth="1.7" />
-            </svg>
-          </a>
+          <div className="site-footer__mail">
+            <a className="site-footer__email" href={`mailto:${profile.email}`} aria-label={profile.email}>
+              <RollingText text={profile.email} />
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 21 21 3M3 3h18v18" stroke="currentColor" strokeWidth="1.7" />
+              </svg>
+            </a>
+            <CopyEmail />
+          </div>
           <nav aria-label="Social links">
             {socialLinks.map((link) => (
               <SocialProfileLink key={link.href} {...link} />

@@ -2,12 +2,15 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { LinkArrow } from "@/components/LinkArrow";
 import { homeContent } from "@/content/home";
 import { profile } from "@/content/profile";
 import { contactFieldLimits, validateContactFields } from "@/lib/contact";
 
 const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type WidgetSize = "compact" | "normal";
 
 type TurnstileApi = {
   render: (
@@ -18,6 +21,7 @@ type TurnstileApi = {
       "error-callback"?: () => void;
       "expired-callback"?: () => void;
       theme?: "auto" | "light" | "dark";
+      size: WidgetSize;
       action?: string;
     },
   ) => string;
@@ -77,6 +81,46 @@ const fields = [
 
 const emptyFields = { name: "", email: "", message: "" };
 
+export function CopyEmail() {
+  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+
+  useEffect(() => {
+    if (state !== "copied") return;
+    const timer = window.setTimeout(() => setState("idle"), 2500);
+    return () => window.clearTimeout(timer);
+  }, [state]);
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setState("copied");
+    } catch {
+      setState("manual");
+    }
+  }
+
+  return (
+    <>
+      <button type="button" className="site-footer__copy" onClick={copyAddress} aria-label="Copy email">
+        {state === "copied" ? "Copied" : "Copy"}
+      </button>
+      <span role="status" className={state === "manual" ? "site-footer__manual" : "sr-only"}>
+        {state === "copied" && "Email address copied."}
+        {state === "manual" && (
+          <label>
+            Copy this address manually
+            <input
+              readOnly
+              value={profile.email}
+              onFocus={(event) => event.currentTarget.select()}
+            />
+          </label>
+        )}
+      </span>
+    </>
+  );
+}
+
 export function ContactForm() {
   const formId = useId();
   const honeypotId = `${formId}-company`;
@@ -90,6 +134,7 @@ export function ContactForm() {
   const widgetRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [siteKey, setSiteKey] = useState<string | null>(null);
+  const [widgetSize, setWidgetSize] = useState<WidgetSize | null>(null);
   const [token, setToken] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -130,9 +175,19 @@ export function ContactForm() {
     };
   }, []);
 
-  // Render the widget once we have a site key and the script has loaded.
+  // The normal challenge has a fixed 300px width, even inside a narrow form.
   useEffect(() => {
-    if (!siteKey) {
+    const widget = widgetRef.current;
+    if (!widget) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setWidgetSize(entry.contentRect.width < 300 ? "compact" : "normal");
+    });
+    observer.observe(widget);
+    return () => observer.disconnect();
+  }, [siteKey]);
+
+  useEffect(() => {
+    if (!siteKey || !widgetSize) {
       return;
     }
     let cancelled = false;
@@ -144,6 +199,7 @@ export function ContactForm() {
         }
         widgetIdRef.current = window.turnstile.render(widgetRef.current, {
           sitekey: siteKey,
+          size: widgetSize,
           theme,
           action: "turnstile-spin-v2",
           callback: (value) => setToken(value),
@@ -161,7 +217,7 @@ export function ContactForm() {
       }
       setToken("");
     };
-  }, [siteKey, theme]);
+  }, [siteKey, theme, widgetSize]);
 
   function resetWidget() {
     setToken("");
@@ -250,7 +306,7 @@ export function ContactForm() {
       noValidate
     >
       <div className="contact-form__fields">
-        {fields.map(({ name, label, placeholder }, index) => {
+        {fields.map(({ name, label, placeholder }) => {
           const id = `${formId}-${name}`;
           const error = showErrors && errors[name];
           const control = {
@@ -275,15 +331,7 @@ export function ContactForm() {
               key={name}
               data-complete={!errors[name] || undefined}
             >
-              <label htmlFor={id}>
-                <span className="contact-form__index" aria-hidden="true">
-                  <span>0{index + 1}</span>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="m4 10 4 4 8-9" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </span>
-                {label}
-              </label>
+              <label htmlFor={id}>{label}</label>
               {name === "message" ? (
                 <>
                   <span className="contact-form__count" id={`${id}-count`}>
@@ -339,7 +387,7 @@ export function ContactForm() {
           </svg>
         </button>
         <a className="text-link contact-form__mailto" href={`mailto:${profile.email}`}>
-          {copy.directEmailLabel} <span aria-hidden="true">↗</span>
+          {copy.directEmailLabel} <LinkArrow />
         </a>
       </div>
 

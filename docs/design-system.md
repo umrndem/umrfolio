@@ -96,7 +96,9 @@ icons, a moving highlight and a check on the saved choice.
 - `ContributionTile` stores the point where the pointer enters. The color
   expands from there to all four edges. Keyboard focus starts at the icon.
 - Contact uses white type on red and a white or dark form. Each valid field
-  adds a line to the envelope. Only confirmed delivery shuts the flap.
+  replaces its number with a checkmark and adds a line to the envelope.
+  An invalid edit restores the number. With reduced motion the swap is
+  immediate. Only confirmed delivery shuts the flap.
   The verification widget switches to compact below 300px of available width.
   Keep field feedback and the email copy fallback keyboard accessible.
 - The address and arrow sit together at up to 2.65rem on desktop and 6cqi

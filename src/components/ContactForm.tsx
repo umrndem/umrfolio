@@ -306,7 +306,7 @@ export function ContactForm() {
       noValidate
     >
       <div className="contact-form__fields">
-        {fields.map(({ name, label, placeholder }) => {
+        {fields.map(({ name, label, placeholder }, index) => {
           const id = `${formId}-${name}`;
           const error = showErrors && errors[name];
           const control = {
@@ -331,7 +331,15 @@ export function ContactForm() {
               key={name}
               data-complete={!errors[name] || undefined}
             >
-              <label htmlFor={id}>{label}</label>
+              <label htmlFor={id}>
+                <span className="contact-form__index" aria-hidden="true">
+                  <span>0{index + 1}</span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="m4 10 4 4 8-9" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </span>
+                {label}
+              </label>
               {name === "message" ? (
                 <>
                   <span className="contact-form__count" id={`${id}-count`}>

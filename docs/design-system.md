@@ -47,8 +47,8 @@ renderers if the brand changes.
 - How I build uses the three slashes from the dock. A sticky ring of
   keyboard-accessible links follows the three steps. Under 901px wide or
   511px tall, the same symbols run down a connected vertical path.
-  Keep the AI disclosure visible in rose. Touch milestones stay round
-  and contribution icons stay upright while scrolling.
+  Touch milestones stay round and contribution icons stay upright while
+  scrolling.
 
 ## Navigation
 

@@ -83,8 +83,6 @@ export const homeContent = {
           "I review the implementation, test it, and revise what does not work.",
       },
     ],
-    boundary:
-      "I use AI for research, coding, debugging, and review. I make the design decisions and test the work before it ships.",
   },
   about: {
     heading: {

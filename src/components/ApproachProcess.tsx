@@ -6,7 +6,7 @@ import { homeContent } from "@/content/home";
 import { sectionIds } from "@/content/navigation";
 import { useActiveSection } from "@/systems/use-active-section";
 
-const { heading, steps, boundary } = homeContent.approach;
+const { heading, steps } = homeContent.approach;
 const links = steps.map(({ key }) => ({ href: `#build-${key}` }));
 
 export function ApproachProcess() {
@@ -48,23 +48,20 @@ export function ApproachProcess() {
         </nav>
       </div>
 
-      <div className="process-copy">
-        <ol role="list">
-          {steps.map((step, i) => (
-            <li
-              key={step.key}
-              id={links[i].href.slice(1)}
-              data-stage={step.key}
-              data-active={index === i || undefined}
-            >
-              <ApproachDiagram step={step.key} />
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="process-copy__statement">{boundary}</p>
-      </div>
+      <ol className="process-copy" role="list">
+        {steps.map((step, i) => (
+          <li
+            key={step.key}
+            id={links[i].href.slice(1)}
+            data-stage={step.key}
+            data-active={index === i || undefined}
+          >
+            <ApproachDiagram step={step.key} />
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

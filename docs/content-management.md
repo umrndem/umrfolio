@@ -272,8 +272,7 @@ Update the source of truth/evidence only when new facts are explicitly supplied.
 Edit `homeContent.approach.steps` for the three titles and descriptions.
 The keys select the matching drawings, anchors and colors. Keep the order
 aligned with the guide in `ApproachProcess` and the artwork in
-`ApproachDiagram`. The unlabelled `boundary` paragraph discloses AI use and
-Umar’s responsibility for decisions and testing.
+`ApproachDiagram`.
 
 ## Update education and GPA
 

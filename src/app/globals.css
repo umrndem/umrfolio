@@ -1012,7 +1012,7 @@ svg {
 }
 
 .hero {
-  --hero-ratio: calc(1200 / 369);
+  --hero-ratio: calc(1200 / 384);
   --hero-top: clamp(1.5rem, 4.8svh, 3rem);
   --hero-bottom: calc(var(--dock-height) + 3rem + env(safe-area-inset-bottom));
   --meta-gap: clamp(1.75rem, 5svh, 3.75rem);
@@ -1027,8 +1027,7 @@ svg {
 }
 
 .nameplate:has(.wordmark) {
-  /* Reserve the measured copy and action first. The lettering can then use
-     the entire line and shrink vertically to fit the remaining space. */
+  /* Fit the lettering proportionally after reserving the copy and action. */
   position: relative;
   flex: 0 1 calc(100cqi / var(--hero-ratio));
   min-height: 3rem;
@@ -1047,13 +1046,20 @@ svg {
   height: 100%;
 }
 
+.wordmark__line {
+  font-size: 1000px;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-rendering: geometricPrecision;
+}
+
 .wordmark--compact {
   display: none;
 }
 
 @media (max-aspect-ratio: 9/10) {
   .hero {
-    --hero-ratio: calc(600 / 503);
+    --hero-ratio: calc(600 / 488);
   }
 
   .wordmark--wide {

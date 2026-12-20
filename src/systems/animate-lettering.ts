@@ -1,4 +1,4 @@
-import { outline, type NameLayout } from "@/lib/lettering";
+import { capHeight, glyphSetting, redistribute, type NameLayout } from "@/lib/lettering";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -19,11 +19,14 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
   const compact = rows.length === 3;
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const lines = Array.from(svg.querySelectorAll(".wordmark__line"), (line) =>
-    Array.from(line.querySelectorAll("path")),
+    Array.from(line.querySelectorAll("text")),
   );
   const unit = rows.at(-1)!.height / 170;
-  let horizontalUnit = unit;
+  const letters = svg.querySelector<SVGGElement>(".wordmark__letters")!;
+  const lockup = svg.querySelector<SVGGElement>(".wordmark__lockup")!;
+  const left = (width - 178 * unit) / 2;
   const top = height - 170 * unit;
+  lockup.setAttribute("transform", `translate(${left} ${top}) scale(${unit})`);
 
   const target = { x: 0, y: 0, force: 0 };
   const pointer = { ...target };
@@ -39,53 +42,57 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
   let pulse = 0;
 
   function draw(x: number, y: number, force: number) {
-    const fold = ramp(scroll, 0, 1);
-    const left = (width - 178 * horizontalUnit) / 2;
+    const fold = ramp(scroll, 0, 0.83);
+    // A single moving edge reveals the actual logo once the initials meet.
+    // Keep each side opaque so the two sets of contours never ghost.
+    const reveal = ramp(scroll, 0.83, 1);
+    const edge = left + reveal * 178 * unit;
+    letters.style.clipPath = reveal ? `inset(0 0 0 ${edge}px) view-box` : "";
+    letters.setAttribute("visibility", reveal === 1 ? "hidden" : "visible");
+    lockup.setAttribute("visibility", reveal ? "visible" : "hidden");
+    lockup.style.clipPath = `inset(0 ${(1 - reveal) * 100}% 0 0) fill-box`;
+
     for (const [i, row] of rows.entries()) {
-      // Distribute a fixed line measure around the pointer. Redrawing outlines
-      // at their new widths keeps the stems and counters optically consistent.
       const dy = (row.y + row.height / 2 - y) / row.height;
-      const spans = row.glyphs.map(({ x: start, width: span }) => {
-        const dx = (start + span / 2 - x) / width;
-        return span * (1 + Math.exp(-dx * dx * 64 - dy * dy * 1.4) * force);
+      const focus = row.glyphs.map(({ x: start, span }) => {
+        const dx = (start + span * row.scale / 2 - x) / width;
+        return clamp(Math.exp(-dx * dx * 90 - dy * dy * 1.7) * force * (1 - fold));
       });
-      const fit = row.space / spans.reduce((a, b) => a + b, 0);
+      const spans = redistribute(row, focus);
       let pen = 0;
       for (const [j, glyph] of row.glyphs.entries()) {
-        const path = lines[i][j];
-        const span = spans[j] * fit;
+        const text = lines[i][j];
         const letter = glyph.letter;
         let px = pen;
         let py = row.y;
-        let w = span;
-        let h = row.height;
+        let scale = row.scale;
+        let span = spans[j];
         let fade = 0;
         if (i === 0) {
-          // Leave the frame a little ahead of the two initials.
-          py -= fold * h * 0.76;
-          fade = ramp(scroll, 0.24, 0.7);
+          fade = ramp(scroll, 0.15, 0.58);
         } else if (glyph.initial && (letter === "U" || letter === "/" || letter === "N")) {
           const [tx, ty, tw, th] = initials[letter];
-          // In three lines N starts underneath U. Clear a landing place on
-          // the left before bringing the upper line down to the baseline.
-          const slide = compact && letter === "N" ? ramp(scroll, 0, 0.74) : fold;
-          const drop = compact && letter !== "N" ? ramp(scroll, 0.51, 1) : fold;
-          px = mix(pen, left + tx * horizontalUnit, slide);
+          // On the narrow layout, clear space for the second row to land.
+          const slide = compact && letter === "N" ? ramp(scroll, 0, 0.6) : fold;
+          const drop = compact && letter !== "N" ? ramp(scroll, 0.37, 0.83) : fold;
+          px = mix(pen, left + tx * unit, slide);
           py = mix(row.y, top + ty * unit, drop);
-          w = mix(span, tw * horizontalUnit, slide);
-          h = mix(row.height, th * unit, fold);
+          scale = mix(scale, (th * unit) / capHeight, fold);
+          span = mix(span, (tw * capHeight) / th, fold);
         } else {
-          const slide = compact && i === 2 ? ramp(scroll, 0, 0.74) : fold;
-          px = mix(pen, left + (glyph.accent ? 72 : 178) * horizontalUnit, slide);
-          w = span * (1 - slide);
-          fade = ramp(slide, 0.18, 0.59);
+          const slide = compact && i === 2 ? ramp(scroll, 0, 0.6) : fold;
+          px = mix(pen, left + (glyph.accent ? 72 : 178) * unit, slide);
+          scale *= 1 - slide;
+          py += row.height * slide * 0.5;
+          fade = ramp(slide, 0.02, 0.38);
         }
-        path.setAttribute("opacity", String(1 - fade));
+        text.setAttribute("opacity", String(1 - fade));
         if (fade < 1) {
-          path.setAttribute("transform", `translate(${px} ${py})`);
-          path.setAttribute("d", outline(letter, w, h, glyph.initial ? fold : 0));
+          const { fontVariationSettings, transform } = glyphSetting(letter, span, px, py, scale);
+          text.style.fontVariationSettings = fontVariationSettings;
+          text.setAttribute("transform", transform);
         }
-        pen += span + row.gap;
+        pen += spans[j] * row.scale + row.gap;
       }
     }
   }
@@ -97,11 +104,14 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     // Only ease the drawing. The document retains native scroll and inertia.
     scroll = mix(scroll, scrollTarget, 1 - Math.exp(-dt / 40));
     if (Math.abs(scroll - scrollTarget) < 0.0002) scroll = scrollTarget;
-    const intro = clamp((now - started) / 1350);
+    const intro = clamp((now - started) / 1650);
     if (intro < 1) {
-      pointer.x = (intro * 1.4 - 0.2) * width;
-      pointer.y = height * intro;
-      pointer.force = Math.sin(Math.PI * intro) * 1.2;
+      // Follow the red given name into the surname, one letter at a time.
+      const position = intro * (compact ? 2 : 1);
+      const row = rows[position < 1 ? 1 : 2];
+      pointer.x = ((position % 1) * 1.25 - 0.125) * width;
+      pointer.y = row.y + row.height / 2;
+      pointer.force = ramp(intro, 0, 0.13) * (1 - ramp(intro, 0.87, 1));
     } else {
       const follow = 1 - Math.exp(-dt / 73);
       for (const key of ["x", "y", "force"] as const) {
@@ -139,11 +149,6 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
       pointer.force = target.force = 0;
       return;
     }
-    // The name can grow taller or shallower to fit its viewport. Compensate
-    // on the horizontal axis so the final U/N keeps the original proportions.
-    const nextUnit = (unit * rect.height * width) / (height * rect.width);
-    const resized = horizontalUnit !== nextUnit;
-    horizontalUnit = nextUnit;
     const documentTop = rect.top + window.scrollY;
     const start = Math.min(window.innerHeight * 0.18, documentTop);
     foldStart = documentTop - start;
@@ -152,8 +157,8 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     if (!wasVisible) {
       scroll = scrollTarget;
       window.addEventListener("scroll", followScroll, { passive: true });
+      schedule();
     }
-    if (!wasVisible || resized) schedule();
   }
 
   function shape(event: PointerEvent) {
@@ -161,8 +166,9 @@ export function animateLettering(svg: SVGSVGElement, layout: NameLayout) {
     const finger = event.pointerType === "touch";
     started = -Infinity;
     const rect = svg.getBoundingClientRect();
-    target.x = ((event.clientX - rect.left) / rect.width) * width;
-    target.y = ((event.clientY - rect.top - (finger ? 10 : 0)) / rect.height) * height;
+    const scale = Math.min(rect.width / width, rect.height / height);
+    target.x = (event.clientX - rect.left - rect.width / 2) / scale + width / 2;
+    target.y = (event.clientY - rect.top - rect.height / 2 - (finger ? 10 : 0)) / scale + height / 2;
     if (pointer.force < 0.01) {
       pointer.x = target.x;
       pointer.y = target.y;

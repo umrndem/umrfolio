@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkArrow } from "@/components/LinkArrow";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { acknowledgementsPage } from "@/content/acknowledgements";
@@ -65,7 +66,7 @@ export default function AcknowledgementsPage() {
         <footer className="acknowledgements__closing">
           <p>{acknowledgementsPage.closing}</p>
           <Link className="text-link" href={acknowledgementsPage.returnHref}>
-            {acknowledgementsPage.returnLabel} <span aria-hidden="true">←</span>
+            {acknowledgementsPage.returnLabel} <LinkArrow back />
           </Link>
         </footer>
       </article>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkArrow } from "@/components/LinkArrow";
 import { visibilityLabels, type Project } from "@/content/projects";
 import { ContentImage } from "./ContentImage";
 import { ProjectArtwork } from "./ProjectArtwork";
@@ -146,12 +147,12 @@ function ProjectDisclosure({ project, index }: ProjectCardProps) {
                 aria-label={`Visit live website for ${project.title} (opens in a new tab)`}
               >
                 <span>Visit live website</span>
-                <span aria-hidden="true">↗</span>
+                <LinkArrow />
               </a>
             ) : null}
 
             <Link className="text-link" href={`/work/${project.slug}`}>
-              Read case study <span aria-hidden="true">↗</span>
+              Read case study <LinkArrow />
             </Link>
           </div>
         </div>

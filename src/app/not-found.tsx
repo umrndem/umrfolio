@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkArrow } from "@/components/LinkArrow";
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
         The link may be outdated or the page may have moved.
       </p>
       <Link className="button-link" href="/#work">
-        Return to selected work <span aria-hidden="true">↗</span>
+        Return to selected work <LinkArrow />
       </Link>
     </main>
   );

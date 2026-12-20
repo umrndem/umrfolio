@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkArrow } from "@/components/LinkArrow";
+
 export default function ErrorPage({
   reset,
 }: {
@@ -12,7 +14,7 @@ export default function ErrorPage({
       <h1>This page could not load.</h1>
       <p>Please try again.</p>
       <button className="button-link" type="button" onClick={reset}>
-        Try again <span aria-hidden="true">↗</span>
+        Try again <LinkArrow />
       </button>
     </main>
   );

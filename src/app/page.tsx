@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ApproachDiagram } from "@/components/ApproachDiagram";
+import { ApproachProcess } from "@/components/ApproachProcess";
 import { ContributionTile } from "@/components/ContributionTile";
 import { KineticName } from "@/components/KineticName";
+import { LinkArrow } from "@/components/LinkArrow";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -53,7 +54,6 @@ export default function Home() {
           placeholder={homeContent.hero.portraitPlaceholder}
         />
         <div className="intro-section__copy">
-          <p className="hero__coordinates">{homeContent.hero.kicker}</p>
           <p className="hero__intro">
             I’m <strong>{profile.name}</strong>, {homeContent.hero.introduction}
           </p>
@@ -83,7 +83,7 @@ export default function Home() {
                   {String(index + 1).padStart(2, "0")} / {project.title}
                 </span>
                 <span>
-                  Read case study <span aria-hidden="true">↗</span>
+                  Read case study <LinkArrow />
                 </span>
               </span>
             </Link>
@@ -127,7 +127,7 @@ export default function Home() {
         <header className="oss-feature__heading">
           <h2 id="oss-feature-title">{openSourceLink.label}</h2>
           <Link className="text-link" href={openSourceLink.href}>
-            View all merged contributions <span aria-hidden="true">↗</span>
+            View all merged contributions <LinkArrow />
           </Link>
         </header>
         <ol className="oss-feature__list" role="list">
@@ -160,7 +160,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   aria-label={`Merged PR #${pull} in ${repository}`}
                 >
-                  Merged PR #{pull} <span aria-hidden="true">↗</span>
+                  Merged PR #{pull} <LinkArrow />
                 </a>
               </ContributionTile>
             </li>
@@ -168,31 +168,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section
-        className="approach-section"
-        id={sectionIds.approach}
-        aria-labelledby="approach-title"
-      >
-        <Reveal>
-          <SectionHeading id="approach-title" {...homeContent.approach.heading} />
-        </Reveal>
-        <div className="approach-grid">
-          {homeContent.approach.steps.map((step) => (
-            <Reveal as="article" key={step.key} className={`approach-grid__step--${step.key}`}>
-              <div className="approach-grid__figure">
-                <p className="approach-grid__number">{step.key}</p>
-                <ApproachDiagram step={step.key} />
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </Reveal>
-          ))}
-          <Reveal as="article" className="approach-grid__statement">
-            <p className="kicker">{homeContent.approach.boundaryLabel}</p>
-            <blockquote>{homeContent.approach.boundary}</blockquote>
-          </Reveal>
-        </div>
-      </section>
+      <ApproachProcess />
 
       <section className="about-section" id={sectionIds.about} aria-labelledby="about-title">
         <Reveal>

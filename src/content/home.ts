@@ -2,7 +2,6 @@ import { profile } from "./profile";
 
 export const homeContent = {
   hero: {
-    kicker: "Islamabad · Data Science · Software systems",
     title: "I build software and data systems.",
     introduction:
       "a Data Science student and an occasional open-source contributor. I have a strong C++ foundation and work across data, databases, and product software.",
@@ -16,10 +15,9 @@ export const homeContent = {
     },
   },
   range: {
-    kicker: "Technical range",
     title: "From C++ systems to web applications.",
     description:
-      "My projects range from C++ systems and relational databases to analytics, computer vision, and end-to-end web applications.",
+      "Large dots show the areas each project covers. Select a column to highlight matching projects.",
   },
   work: {
     title: "Selected work",
@@ -85,7 +83,6 @@ export const homeContent = {
           "I review the implementation, test it, and revise what does not work.",
       },
     ],
-    boundaryLabel: "AI-assisted development",
     boundary:
       "I use AI for research, coding, debugging, and review. I make the design decisions and test the work before it ships.",
   },

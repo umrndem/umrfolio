@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { LinkArrow } from "@/components/LinkArrow";
 import { contributions } from "@/content/open-source";
 
 export function ContributionList() {
@@ -65,7 +66,7 @@ export function ContributionList() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {title} <span aria-hidden="true">↗</span>
+                  {title} <LinkArrow />
                 </a>
               </h2>
               <p className="oss__summary">{summary}</p>

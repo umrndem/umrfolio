@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyNav } from "@/components/CaseStudyNav";
 import { ContentImage } from "@/components/ContentImage";
+import { LinkArrow } from "@/components/LinkArrow";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { RangeLine } from "@/components/RangeLine";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -60,7 +61,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
         <header className="case-study__hero">
           <nav className="case-study__breadcrumb" aria-label="Projects">
             <Link href="/#work">
-              <span aria-hidden="true">←</span> Selected work
+              <LinkArrow back /> Selected work
             </Link>
             <span>
               {String(projectIndex + 1).padStart(2, "0")} /{" "}
@@ -68,7 +69,6 @@ export default async function WorkPage({ params }: WorkPageProps) {
             </span>
           </nav>
           <div className="case-study__title">
-            <p className="kicker">{project.eyebrow}</p>
             <h1>{project.title}</h1>
             <p>{project.summary}</p>
           </div>
@@ -192,14 +192,14 @@ export default async function WorkPage({ params }: WorkPageProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Visit live website <span aria-hidden="true">↗</span>
+                    Visit live website <LinkArrow />
                   </a>
                 </div>
               ) : null}
 
               {project.repositoryUrl ? (
                 <a className="button-link" href={project.repositoryUrl}>
-                  View source <span aria-hidden="true">↗</span>
+                  View source <LinkArrow />
                 </a>
               ) : null}
             </section>
@@ -211,7 +211,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           <Link data-project={nextProject.slug} href={`/work/${nextProject.slug}`}>
             <ProjectArtwork slug={nextProject.slug} />
             <span>{nextProject.title}</span>
-            <span aria-hidden="true">↗</span>
+            <LinkArrow />
           </Link>
         </footer>
       </article>

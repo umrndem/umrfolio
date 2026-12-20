@@ -2,9 +2,8 @@
 
 import { Saira } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
-import { canSetName, glyphSetting, nameLines } from "@/lib/lettering";
+import { canSetName, glyphSetting, initialSetting, nameLines } from "@/lib/lettering";
 import { animateLettering } from "@/systems/animate-lettering";
-import { brandLogoPaths } from "./brand-logo-paths";
 
 const saira = Saira({ axes: ["wdth"], subsets: ["latin"], display: "block" });
 
@@ -24,35 +23,39 @@ function Lettering({ name, compact }: { name: string; compact: boolean }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <g className="wordmark__letters">
-        {rows.map(({ y, scale, glyphs }) => (
-          <g key={y} className="wordmark__line">
-            {glyphs.map(({ letter, x, span, accent, initial }, index) => {
-              const { transform, fontVariationSettings } = glyphSetting(
-                letter, span, x, y, scale,
-              );
+      {rows.map(({ y, scale, glyphs }) => (
+        <g key={y} className="wordmark__line">
+          {glyphs.map(({ letter, x, span, accent, initial }, index) => {
+            const className =
+              letter === "/" ? "wordmark__slash" : accent ? "wordmark__accent" : undefined;
+            if (initial) {
+              const { d, transform } = initialSetting(initial, span, x, y, scale);
               return (
-                <text
+                <path
                   key={index}
-                  className={
-                    letter === "/" ? "wordmark__slash" : accent ? "wordmark__accent" : undefined
-                  }
-                  data-initial={initial ? letter : undefined}
+                  className={className}
+                  data-initial={initial}
+                  d={d}
                   transform={transform}
-                  style={{ fontVariationSettings }}
-                >
-                  {letter}
-                </text>
+                />
               );
-            })}
-          </g>
-        ))}
-      </g>
-      <g className="wordmark__lockup" visibility="hidden">
-        <path className="wordmark__accent" d={brandLogoPaths.u} />
-        <path className="wordmark__slash" d={brandLogoPaths.slash} />
-        <path d={brandLogoPaths.n} />
-      </g>
+            }
+            const { transform, fontVariationSettings } = glyphSetting(
+              letter, span, x, y, scale,
+            );
+            return (
+              <text
+                key={index}
+                className={className}
+                transform={transform}
+                style={{ fontVariationSettings }}
+              >
+                {letter}
+              </text>
+            );
+          })}
+        </g>
+      ))}
     </svg>
   );
 }

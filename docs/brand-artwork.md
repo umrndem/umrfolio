@@ -15,9 +15,16 @@ Each row shares its available width between glyphs. The SVG layouts are
 about 1200 × 384 and 600 × 488. Unrecognized names or a failed font load
 fall back to ordinary text.
 
-`src/systems/animate-lettering.ts` moves the initials together, then reveals
-the original U/N paths along a single edge. Check the fold in both directions
-and verify that reduced motion leaves the full name in place.
+`src/lib/lettering.ts` fits the U, slash and N to Saira at those widths.
+Each outline follows the absolute commands in `brandLogoPaths`. Keep the
+control points in that order when updating the mark. The three paths stay
+visible as their shapes and positions converge on the logo. On narrow
+screens, the N moves across before the U and slash descend.
+
+`src/systems/animate-lettering.ts` damps the scroll response of the drawing.
+Check a quick wheel step, a slow drag and a reversal halfway through the
+fold. The final paths must match the header mark exactly. Reduced motion
+leaves the full name in place.
 
 ## Project artwork
 

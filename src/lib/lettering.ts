@@ -1,4 +1,6 @@
-export const capHeight = 688;
+import { brandLogoPaths } from "@/components/brand-logo-paths";
+
+const capHeight = 688;
 // The slash overhangs the cap and baseline by 55 units on each end.
 const slashScale = capHeight / (capHeight + 110);
 
@@ -21,7 +23,6 @@ type Glyph = keyof typeof ink;
 
 const commonBearing = [32, 46, 61, 71];
 const bearings: Partial<Record<Glyph, number[]>> = {
-  "/": [28, 10, -11, -23],
   A: [7, 4, 1, 0],
   U: [28, 43, 59, 69],
 };
@@ -41,16 +42,94 @@ function interpolate(values: number[], axis: number) {
 
 // Convert a requested ink width back to the font's native wdth setting.
 // Correct the origin for each glyph's left side bearing.
-export function glyphSetting(letter: Glyph, width: number, x: number, y: number, size: number) {
+function widthAxis(letter: Glyph, width: number) {
   const stops = ink[letter];
   const i = width < stops[1] ? 0 : width < stops[2] ? 1 : 2;
-  const axis = 50 + 25 * (i + (width - stops[i]) / (stops[i + 1] - stops[i]));
+  return 50 + 25 * (i + (width - stops[i]) / (stops[i + 1] - stops[i]));
+}
+
+export function glyphSetting(letter: Glyph, width: number, x: number, y: number, size: number) {
+  const axis = widthAxis(letter, width);
   const offset = interpolate(bearings[letter] ?? commonBearing, axis);
-  const scale = letter === "/" ? size * slashScale : size;
-  const baseline = letter === "/" ? capHeight + 55 : capHeight;
   return {
     fontVariationSettings: `"wdth" ${axis.toFixed(2)}`,
-    transform: `translate(${x - offset * scale} ${y + baseline * scale}) scale(${scale})`,
+    transform: `translate(${x - offset * size} ${y + capHeight * size}) scale(${size})`,
+  };
+}
+
+// Use the same three paths from the full name through the final logo.
+// The Saira contours below are measured in the logo's coordinate system
+// at the same four widths as the other letters.
+const initialBounds = {
+  U: [0, 20, 75, 130],
+  "/": [52, 0, 63, 170],
+  N: [99, 20, 79, 130],
+} as const;
+type Initial = keyof typeof initialBounds;
+
+function contour(letter: Initial, span: number, progress: number) {
+  const axis = widthAxis(letter, span);
+  const at = (...masters: number[]) => interpolate(masters, axis);
+  // The source coordinates follow the absolute commands of the brand path.
+  function morph(path: string, source: number[]) {
+    if (progress === 1) return path;
+    let i = 0;
+    return path.replace(/[\d.]+/g, (value) => {
+      const start = source[i++];
+      return (start + (Number(value) - start) * progress).toFixed(3);
+    });
+  }
+
+  if (letter === "/") {
+    const cut = 52 + (63 * at(107.5, 192.7, 290, 348.8) * slashScale) / span;
+    return morph(brandLogoPaths.slash, [52, 170, cut, 0, 115, 0, 167 - cut, 170]);
+  }
+  if (letter === "N") {
+    const x = (distance: number) => 99 + (79 * distance) / span;
+    const stem = at(112, 150, 196.5, 218);
+    return morph(brandLogoPaths.n, [
+      99, 150, 20, x(at(108, 153, 211, 242)),
+      x(span - stem), at(80, 81, 79, 81), 20, 178, 150,
+      x(span - at(104, 141, 191, 215)), x(stem), at(85, 83, 82, 79), 150,
+    ]);
+  }
+
+  // Cubic fits to the inside and outside bends of the U, mirrored at x=37.5.
+  const stem = at(29.7, 28.1, 27.4, 26.5);
+  const inner = at(102.8, 100, 97.3, 94.2);
+  const base = at(130.45, 126.7, 122.48, 119.54);
+  const ix = at(30.34, 29.1, 28.15, 27.45);
+  const iy = at(129.82, 126.64, 122.21, 118.95);
+  const outer = at(91.84, 91.07, 89.7, 88.9);
+  const ox = at(1.31, 3.38, 2.44, 2.44);
+  const oy = at(139.76, 142.57, 140, 139.54);
+  return morph(brandLogoPaths.u, [
+    0, 20, stem, inner,
+    stem, iy, ix, base, 37.5, base,
+    75 - ix, base, 75 - stem, iy, 75 - stem, inner,
+    20, 75, outer,
+    75, oy, 75 - ox, 151.51, 37.5, 151.51,
+    ox, 151.51, 0, oy, 0, outer,
+  ]);
+}
+
+export function initialSetting(
+  letter: Initial, span: number, x: number, y: number, size: number,
+  fold?: { left: number; top: number; unit: number; slide: number; drop: number; shape: number },
+) {
+  const [tx, ty, w, h] = initialBounds[letter];
+  let sx = (span * size) / w;
+  let sy = (capHeight * size) / h;
+  if (fold) {
+    x += (fold.left + tx * fold.unit - x) * fold.slide;
+    y += (fold.top + ty * fold.unit - y) * fold.drop;
+    sx += (fold.unit - sx) * fold.shape;
+    sy += (fold.unit - sy) * fold.shape;
+  }
+  return {
+    right: x + sx * w,
+    d: contour(letter, span, fold?.shape ?? 0),
+    transform: `translate(${x - tx * sx} ${y - ty * sy}) scale(${sx} ${sy})`,
   };
 }
 
@@ -75,8 +154,12 @@ export function nameLines(name: string, compact: boolean) {
       glyphs: letters.map((letter, position) => {
         const span = spans[position];
         const accent = index === 1 && position < middle.length;
-        const initial =
-          index > 0 && (position === 0 || letter === "/" || word[position - 1] === "/");
+        const initial: Initial | null =
+          (index === 1 && position === 0 && letter === "U") ||
+          letter === "/" ||
+          (index > 0 && letter === "N" && (position === 0 || word[position - 1] === "/"))
+            ? letter
+            : null;
         const spare = span - ink[letter][0];
         const room = ink[letter][3] - span;
         const glyph = { letter, x, span, spare, room, accent, initial };

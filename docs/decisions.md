@@ -251,3 +251,17 @@ The theme control is a keyboard-operated listbox with persistent modes.
 Contact validation uses the same field rules in the browser and API.
 The illustrated letter reflects completion and delivery. An undelivered
 draft remains editable. The API contract and publication controls are unchanged.
+
+## 017 — Variable lettering and interactive diagrams
+
+**Status** Implemented locally on 20 December 2026
+
+The name uses the width axis of a locally served variable font. Fitting the
+glyphs to each row preserves the outer edges during interaction. The final
+fold still uses the original U/N paths. Reduced motion keeps the name static.
+
+The project comparison exposes only published topics, slugs and titles to
+the client. Each count comes from exact topic membership. The process ring
+uses ordinary fragment links and the shared reading-position hook. All steps
+remain readable on a single page, including the connected mobile layout.
+The contact form retains shared validation and server-side delivery.

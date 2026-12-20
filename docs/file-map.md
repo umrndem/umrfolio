@@ -69,7 +69,7 @@ framework files are intentionally not documented line by line.
 | `src/components/TypingHeadline.tsx` | Legacy character-reveal component, no longer used by the homepage | Reusing or removing the legacy component | Homepage copy |
 | `src/components/Reveal.tsx` | Shared section wrappers; visible by default in the current CSS | Wrapper host element changes | Project-card choreography or ETS-style scrub scenes |
 | `src/components/SiteFooter.tsx` | Shared contact form shell, socials, optional résumé, acknowledgement utility link | Footer structure changes | Duplicate profile/social/acknowledgement content |
-| `src/components/ContactForm.tsx` | Client contact form posting to `/api/contact` | Form fields, status copy, or submission UX | Mail provider secrets or inbox logic |
+| `src/components/ContactForm.tsx` | Form posting to `/api/contact` and email copy control | Form fields, status copy, or submission UX | Mail provider secrets or inbox logic |
 | `src/components/ThemeToggle.tsx` | System/Light/Dark combobox, persistence and OS/manual priority | Theme interaction changes | Palette values |
 | `src/components/ProfilePortrait.tsx` | Approved portrait or fallback placeholder | Rendering/crop behavior changes | Profile asset path or public copy |
 | `src/components/ProjectCard.tsx` | Touch links and native project disclosures; expanded facts, media, range, stack and links | Card presentation changes | Project facts |
@@ -79,7 +79,11 @@ framework files are intentionally not documented line by line.
 | `src/components/StructuredData.tsx` | Safe JSON-LD serialization | Serialization requirements change | Person/project facts |
 | `src/components/KineticName.tsx` | Name drawing | Opening layout | `src/lib/lettering.ts` and `src/systems/animate-lettering.ts` |
 | `src/components/ProjectIndex.tsx` | Preview and row selection | Touch or pointer interaction | `ProjectCard`, `ProjectArtwork` and `src/components/artwork/` |
-| `src/components/ProjectRange.tsx` | Topic coverage matrix | Range display | Server-rendered project data |
+| `src/components/ProjectRange.tsx` | Selects public coverage fields | Topic data | Keep full project records on the server |
+| `src/components/RangeMatrix.tsx` | Topic selection, counts and links | Matrix interaction | Receives only public rows |
+| `src/components/ApproachProcess.tsx` | Reading position and process links | How I build | `ApproachDiagram.tsx`, `use-active-section.ts` and `home.ts` |
+| `src/components/NavigationGlyph.tsx` | Shared dock and heading symbols | Navigation icons | Keep section IDs aligned |
+| `src/components/LinkArrow.tsx` | Decorative inline SVG arrows | Link direction and glyphs | Keep the accessible text on the link |
 | `src/components/ContributionTile.tsx` | Color origin | Featured contributions | Home page only |
 | `src/components/ContributionList.tsx` | Local contribution search | Filter and result display | Open-source route |
 | `src/components/CaseStudyNav.tsx` | Contents links | Reading position | `src/systems/use-active-section.ts` |

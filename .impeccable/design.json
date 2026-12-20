@@ -428,7 +428,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Text fallback for the kinetic full name."
+        "purpose": "Saira at weight 800 with individual letter widths from 50 to 125. The font size and spacing tokens apply to the plain-text fallback."
       },
       "introduction": {
         "displayName": "Introduction",
@@ -484,12 +484,25 @@
         "name": "dock",
         "value": "480ms",
         "purpose": "One timing for tile growth and the U/N reveal."
+      },
+      {
+        "name": "name-intro",
+        "value": "1650ms",
+        "purpose": "Run the width change across the name once unless reduced motion is set."
       }
     ],
     "breakpoints": [
       {
         "name": "tablet-max",
         "value": "1100px"
+      },
+      {
+        "name": "process-list-max-width",
+        "value": "900px"
+      },
+      {
+        "name": "process-list-max-height",
+        "value": "510px"
       },
       {
         "name": "mobile-max",
@@ -534,9 +547,9 @@
       "name": "Contact Field",
       "kind": "input",
       "refersTo": "contact-input-light",
-      "description": "Native labeled field with complete light/dark fill and boundary roles.",
+      "description": "Labeled field with an underline and a visible focus indicator on the form surface.",
       "html": "<label class=\"ds-field\">Email<input type=\"email\" placeholder=\"you@example.com\"></label>",
-      "css": ".ds-field{display:grid;gap:.55rem;padding:1rem;background:var(--color-footer-bg);color:var(--color-footer-accent);font:.75rem Manrope,sans-serif}.ds-field input{padding:.85rem .9rem;border:1px solid var(--color-field-border);border-radius:0;background:var(--color-field-bg);color:var(--color-footer-primary);font:1rem Manrope,sans-serif;caret-color:var(--color-footer-accent)}.ds-field input::placeholder{color:var(--color-footer-placeholder)}.ds-field input:hover{border-color:var(--color-field-border-hover);background:var(--color-field-bg-hover)}.ds-field input:focus-visible{outline:2px solid var(--color-footer-accent);outline-offset:2px;border-color:var(--color-footer-accent)}"
+      "css": ".ds-field{display:grid;padding:1rem;background:var(--color-bg-secondary);color:var(--color-footer-primary);font:500 .75rem \"JetBrains Mono\",monospace;text-transform:uppercase}.ds-field input{padding:.4rem 0;min-height:2.75rem;border:0;border-bottom:1px solid var(--color-field-border);border-radius:0;background:transparent;color:inherit;font:500 1rem Manrope,sans-serif}.ds-field input::placeholder{color:var(--color-footer-placeholder)}.ds-field input:focus-visible{outline:2px solid var(--color-footer-accent);outline-offset:3px}"
     },
     {
       "name": "Theme menu",
@@ -573,9 +586,9 @@
       "name": "Approach Panel",
       "kind": "card",
       "refersTo": "approach-panel",
-      "description": "Bordered content panel; full main-red fill on hover-capable pointers.",
-      "html": "<article class=\"ds-approach\"><p class=\"ds-step\">01</p><h3>Understand the problem</h3><p>Approved working-approach copy stays in the content module.</p></article>",
-      "css": ".ds-approach{display:flex;flex-direction:column;align-items:start;gap:1rem;min-height:20rem;padding:2rem;border:1px solid var(--color-border);color:var(--color-text-primary);transition:background-color 220ms cubic-bezier(.22,1,.36,1),color 220ms cubic-bezier(.22,1,.36,1)}.ds-step{color:var(--color-brand-primary);font:.875rem \"JetBrains Mono\",monospace}.ds-approach h3{margin:1.5rem 0 0;font:500 1.75rem \"Space Grotesk\",sans-serif;line-height:1.2}.ds-approach p:last-child{color:var(--color-text-secondary);font:1rem Manrope,sans-serif;line-height:1.65}@media(hover:hover){.ds-approach:hover{background:var(--color-band-bg);color:var(--color-band-ink)}.ds-approach:hover .ds-step{color:var(--color-band-ink)}.ds-approach:hover p:last-child{color:var(--color-band-muted)}}@media(prefers-reduced-motion:reduce){.ds-approach{transition:none}}"
+      "description": "The first active step on desktop. The ring and its linked text share an icon and color.",
+      "html": "<article class=\"ds-approach\"><svg viewBox=\"0 0 52 40\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><circle cx=\"18\" cy=\"20\" r=\"16\"/><circle cx=\"34\" cy=\"20\" r=\"16\"/></svg><h3>Understand the problem</h3><p>I ask questions, write down constraints, and build an early version to test my understanding.</p></article>",
+      "css": ".ds-approach{display:grid;gap:1rem;padding:clamp(1.75rem,3vw,3.25rem);background:var(--color-brand-fill);color:var(--color-on-brand)}.ds-approach svg{width:3.2rem}.ds-approach h3{margin:0;font:550 clamp(1.85rem,3vw,3.1rem)/1.08 \"Space Grotesk\",sans-serif;letter-spacing:-.05em}.ds-approach p{margin:0;max-width:46ch;font:clamp(1rem,1.35vw,1.2rem)/1.55 Manrope,sans-serif}"
     }
   ],
   "narrative": {

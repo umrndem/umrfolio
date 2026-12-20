@@ -7,13 +7,17 @@ and DEM segments. Both header and bottom navigation render `LogoMark`. The
 bottom tile opens along the slash in that drawing. The left edge rises 170
 units while moving 44 units right. Keep `atan2(-44, 170)` in sync with the path.
 
-`KineticName` renders `profile.name` as the accessible heading. The decorative
-outlines come from `src/lib/lettering.ts`. Its wide composition is 1200 × 369,
-and its portrait composition is 600 × 503. Unknown letters or name structures
-fall back to regular text. `src/systems/animate-lettering.ts` varies the outlines
-within each row and brings U, slash and N into the original proportions. Keep
-the three paths continuous through the fold. A crossfade between two marks can
-show double edges on slow scrolling. Test forward, backward and reduced motion.
+`KineticName` draws the accessible heading from `profile.name`. It loads
+[Saira](https://fonts.google.com/specimen/Saira) with the `wdth` axis.
+`src/lib/lettering.ts` stores the 800-weight ink widths and bearings at
+50, 75, 100 and 125. Recheck these measurements if the typeface changes.
+Each row shares its available width between glyphs. The SVG layouts are
+about 1200 × 384 and 600 × 488. Unrecognized names or a failed font load
+fall back to ordinary text.
+
+`src/systems/animate-lettering.ts` moves the initials together, then reveals
+the original U/N paths along a single edge. Check the fold in both directions
+and verify that reduced motion leaves the full name in place.
 
 ## Project artwork
 
@@ -52,7 +56,10 @@ retains the full stack, with separate headings for services and integrations.
 
 ## Other graphics
 
-`ApproachDiagram` uses simple geometry for the three working steps.
+`ApproachDiagram` pairs three icons with original illustrations of a sketch,
+system layers and a code check. The same icons mark the mobile path.
+`LinkArrow` draws directional arrows as SVG so mobile emoji fonts cannot
+replace them.
 The original envelope SVG in `SiteFooter` tracks field completion and
 delivery. Keep its animation decorative and preserve the form’s text feedback.
 The contact email uses static PNG exports of this envelope and the U/N mark

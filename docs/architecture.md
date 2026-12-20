@@ -63,7 +63,7 @@ RootLayout
 │   ├── technical range            solid-red introduction and topic matrix
 │   ├── experience
 │   ├── open source
-│   ├── approach                   bordered two-column grid
+│   ├── approach                   linked process diagram and ordered steps
 │   ├── background
 │   └── SiteFooter                 contact form, email and social links
 ├── /acknowledgements              approved public thanks
@@ -164,19 +164,27 @@ separate file.
   per-frame progress off the dock's inherited styles. Other routes retain
   continuous progress. `CaseStudyNav` tracks its own links.
 - `ScrollToTop` handles new paths and preserves browser history for fragment links.
-- `SiteFooter` renders the contact form, email, socials and acknowledgements link.
+- `SiteFooter` renders the contact band and base. `ContactForm` sizes the
+  verification widget to its container. `CopyEmail` provides a selectable
+  address if clipboard access fails.
 
 ### Content display
 
-- `KineticName` draws the accessible name from `profile.name`. Only the
+- `KineticName` sets `profile.name` in Saira via `next/font` on the homepage.
+  The width axis controls the shape of each character. Only the
   visible SVG listens for scroll. Its cached fold distance and elapsed-time
   easing keep motion independent of the refresh rate. `ProfilePortrait`
   follows the opening.
 - `ProjectIndex` synchronizes the active illustration. `ProjectCard` renders
   disclosures and touch links from the same project. `ProjectArtwork` selects
   a local drawing by slug. `ContributionTile` stores the entry point for color.
-- `ProjectRange` and `RangeLine` are server components. Only the exact areas
-  covered by each project are marked. Keep the evidence module on the server.
+- `ProjectRange` and `RangeLine` keep the evidence module on the server.
+  Only the topic names and each published project's slug, title and exact
+  topic list pass to `RangeMatrix` for interactive comparison.
+- `ApproachProcess` uses the same `useActiveSection` hook as navigation.
+  Its ring links point to the three steps in reading order. The text and AI
+  disclosure remain visible without interaction. `NavigationGlyph` supplies
+  the same slashes to the heading and the dock.
 - `ContentImage` handles approved images. `StructuredData` serializes JSON-LD.
 
 ## Theme flow

@@ -31,7 +31,8 @@ palette against paper or charcoal.
 | Strong rule | `#858580` | `#767676` |
 | Footer background | `#eaeae6` | `#131313` |
 | Footer rule | `#c2c2bc` | `#464646` |
-| Transparent fields over footer | `#eaeae6` | `#131313` |
+| Contact band / type | `#c71616` / `#ffffff` | `#c71616` / `#ffffff` |
+| Contact form surface | `#ffffff` | `#161616` |
 | Field border | `#7b7b75` | `#767676` |
 | Field hover border | `#535353` | `#a3a39e` |
 | Dock background | `#ffffff` | `#111111` |
@@ -55,6 +56,7 @@ retains its original timing. The dock expands with the adjoining controls
 on a 480ms curve. Keep the slash and diagonal in agreement. See
 [brand artwork](brand-artwork.md) for the mark, lettering and project art.
 
+Saira sets the opening name at weight 800 with variable width.
 Space Grotesk headings, Manrope prose and JetBrains Mono metadata establish
 hierarchy. The footer email sits at a supporting size beside the social links.
 

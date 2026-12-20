@@ -42,11 +42,11 @@ colors:
   blue: "#2044f2"
 typography:
   display:
-    fontFamily: "Space Grotesk, Manrope, sans-serif"
+    fontFamily: "Saira, sans-serif"
     fontSize: "clamp(2rem, 8vw, 9rem)"
-    fontWeight: 500
-    lineHeight: 1.12
-    letterSpacing: "-0.035em"
+    fontWeight: 800
+    lineHeight: 0.96
+    letterSpacing: "-0.065em"
   introduction:
     fontFamily: "Space Grotesk, Manrope, sans-serif"
     fontSize: "clamp(1.75rem, 3.5vw, 3.4rem)"
@@ -60,7 +60,7 @@ typography:
     letterSpacing: "-0.04em"
   work-heading:
     fontFamily: "Space Grotesk, Manrope, sans-serif"
-    fontSize: "clamp(3.75rem, 10vw, 8rem)"
+    fontSize: "clamp(3.75rem, 8.5vw, 8rem)"
     fontWeight: 500
     lineHeight: 1.05
     letterSpacing: "-0.04em"
@@ -104,7 +104,6 @@ spacing:
   page-edge: "clamp(1.25rem, 4.5vw, 5rem)"
   section: "clamp(5rem, 9vw, 9rem)"
   section-tight: "clamp(3.5rem, 6vw, 6rem)"
-  footer: "clamp(4rem, 8vw, 8rem)"
 components:
   button-primary:
     backgroundColor: "{colors.red}"
@@ -135,12 +134,12 @@ components:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink-light}"
     rounded: "{rounded.square}"
-    padding: "0.85rem 0.9rem"
+    padding: "0.4rem 0"
   contact-input-dark:
-    backgroundColor: "{colors.surface-dark}"
+    backgroundColor: "{colors.secondary-surface-dark}"
     textColor: "{colors.ink-dark}"
     rounded: "{rounded.square}"
-    padding: "0.85rem 0.9rem"
+    padding: "0.4rem 0"
   theme-select-light:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink-light}"
@@ -172,8 +171,8 @@ components:
     height: "8rem"
   approach-panel:
     rounded: "{rounded.square}"
-    padding: "2rem"
-  approach-panel-hover:
+    padding: "clamp(1.75rem, 3vw, 3.25rem)"
+  approach-panel-first-active:
     backgroundColor: "{colors.red}"
     textColor: "{colors.white}"
   range-panel:
@@ -185,14 +184,19 @@ components:
 
 # Muhammad Umar Nadeem
 
-Lead with Muhammad Umar Nadeem’s name. Wide and portrait lettering responds
-to the pointer and resolves to U/N as the reader scrolls. Keep the approved
-portrait in the introduction. The original header mark retains its reveal.
+Set Muhammad Umar Nadeem’s name in Saira at weight 800. Vary the width
+of individual letters on entry, pointer movement and touch. Keep the outer
+edges fixed and fold the initials into the original U/N mark on scroll.
+Keep the approved photo in the introduction and the header mark’s reveal.
 
 Use a paper or charcoal ground with solid red actions. Each project has its
 own illustration and solid color, tied to the slug. Repeat those colors in the
-range table, timeline, open source, four How I build panels and social links.
+interactive range table, timeline, open source, How I build and social links.
 Use Space Grotesk, Manrope and JetBrains Mono for the reading hierarchy.
+
+Link the three steps in How I build with a sticky circular diagram. On narrow
+or short screens, connect the icons vertically beside the text. Use the red
+contact band to frame the theme-aware form and keep direct email available.
 
 The bottom bar has five equal tiles at rest. U/N opens from the actual slash
 angle on the same 480ms curve as the other links. Keep the theme menu labels

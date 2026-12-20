@@ -2,7 +2,7 @@
 
 ## Composition
 
-The opening sets Muhammad Umar Nadeem’s full name in responsive SVG lettering.
+The opening sets Muhammad Umar Nadeem’s full name in variable-width Saira.
 The work statement and Selected work link sit below it. The portrait and current
 work follow on the next screen. Keep the opening legible before hydration.
 The Alchemists reference informed the page rhythm, use of colored illustrations
@@ -35,19 +35,20 @@ renderers if the brand changes.
   prose and navigation. JetBrains Mono sets metadata. `layout.tsx` loads these
   through `next/font`.
 - Homepage and case-study headings start with the title. Keep numbers in
-  the project list, compact contents navigation and contact fields, where
-  they indicate order or progress.
+  the project list and compact contents navigation where they indicate order.
 - The name uses two lines on wide screens and three on tall screens. Its
   accessible name comes from `profile.name`. Keep the ordinary text fallback.
-  Taps and deliberate horizontal drags affect the outlines. Vertical swipes,
+  A single wave, taps and horizontal drags adjust glyph widths. Vertical swipes,
   pinch zoom and panning after zoom stay native. Static lettering is available
   with reduced motion.
 - Use solid red for the range introduction and key actions. The canvas and
   reading panels follow the theme. Project colors follow slugs, so reordering
   projects leaves the palette intact.
-- The four How I build panels use red, lilac, lime and rose. Their diagrams
-  convey the steps. On touch devices, color remains available without hover.
-  Experience milestones, contributions, diagrams and links reuse this palette.
+- How I build uses the three slashes from the dock. A sticky ring of
+  keyboard-accessible links follows the three steps. Under 901px wide or
+  511px tall, the same symbols run down a connected vertical path.
+  Keep the AI disclosure visible in rose. Touch milestones stay round
+  and contribution icons stay upright while scrolling.
 
 ## Navigation
 
@@ -85,17 +86,19 @@ icons, a moving highlight and a check on the saved choice.
   440ms in both directions. Keep the contents measurable through closing
   and exclude the list from scroll anchoring so the summary stays in place.
   Reduced motion uses the native disclosure without a transition.
-- The technical range table links each project to its case study. Each cell
-  uses exact topic membership. Individual diagrams connect adjacent covered
+- The range table links each project to its case study. Select a column
+  header to highlight and count exact matches. Select it again to reset.
+  Individual diagrams connect adjacent covered
   points only. Keep core stack, managed services and integrations separate.
 - Each case study uses its own illustration and a linked preview of the next
   project. The open-source page filters its approved local list by repository,
   number, title or summary.
 - `ContributionTile` stores the point where the pointer enters. The color
   expands from there to all four edges. Keyboard focus starts at the icon.
-- A numbered contact field turns into a checkmark when valid. The envelope
-  draws one line for each completed field. Only a confirmed delivery folds
-  it shut. Keep transparent fields, labels, errors and focus indicators legible.
+- Contact uses white type on red and a white or dark form. Each valid field
+  adds a line to the envelope. Only confirmed delivery shuts the flap.
+  The verification widget switches to compact below 300px of available width.
+  Keep field feedback and the email copy fallback keyboard accessible.
 - The address and arrow sit together at up to 2.65rem on desktop and 6cqi
   (up to 2.125rem) on smaller screens. Social icons reveal labels on hover
   and focus, show them alongside the icons on touch and open in new tabs.

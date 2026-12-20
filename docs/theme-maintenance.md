@@ -76,8 +76,9 @@ Light defaults to a neutral `#f6f6f2` canvas; dark uses neutral `#0c0c0c`.
 Components consume role tokens rather than defining their own palettes.
 
 - Header and hero use complete `--color-hero-*` families in both modes.
-- Transparent fields use the `--color-footer-bg` canvas. Borders, text,
-  placeholders, focus and error feedback have separate roles.
+- The red contact band uses white type. Transparent fields sit on the
+  `--color-bg-secondary` form. The email and social links use
+  `--color-footer-bg`. Check the verification widget after a theme change.
 - Dock uses complete `--color-dock-*` families, including inverse active states.
 - Reading surfaces and expanded project details follow neutral theme roles.
 - Main-red filled actions and range/approach panels remain `#c71616` with light
@@ -105,9 +106,8 @@ continue to support its light ink and visible focus after a color change.
 ## Contrast requirements
 
 Maintain 4.5:1 for ordinary text and 3:1 for large text and meaningful graphical
-boundaries. Current field borders exceed 3:1 against both the field fill and
-adjacent footer: light border `#7b7b75` against white/`#eaeae6`; dark border
-`#767676` against `#1c1c1c`/`#131313`. Recalculate after edits.
+boundaries. Check the light field border `#7b7b75` against white and the dark
+border `#767676` against `#161616` after edits.
 
 Also check muted labels, placeholders, the theme menu, active dock controls,
 open/closed project controls, red panels, and focus. Passing one page-ground
@@ -136,7 +136,7 @@ ratio does not certify a component on a different surface.
 ### Visual scope
 
 Check desktop/mobile homepage art, intro, all seven disclosures and touch links,
-range panel, approach grid, background, footer fields, and idle/expanded dock.
+range selector, process ring and mobile timeline, background, footer fields, and idle/expanded dock.
 Also inspect a private/sanitized and public case study, open source, and
 acknowledgements. Check keyboard focus, skip link, anchors, media/captions,
 manual-choice persistence, and bottom clearance.

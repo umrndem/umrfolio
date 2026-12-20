@@ -42,7 +42,6 @@ Edit `homeContent.hero` in `src/content/home.ts`:
 
 ```ts
 hero: {
-  kicker: "Islamabad · Data Science · Software systems",
   title: "I build software and data systems.",
   introduction: "a Data Science student ...",
   // ...
@@ -91,7 +90,8 @@ corrected or approved the underlying fact.
 
 The footer contact form posts to `/api/contact`. Configure the provider
 only on the server. A stub response retains the draft. Keep the direct
-`mailto:` fallback. Field rules live in `src/lib/contact.ts`.
+`mailto:` fallback and copy control aligned with `profile.email`. Field rules
+live in `src/lib/contact.ts`.
 
 `src/lib/email.ts` sends one message to the configured inbox with the
 visitor copied and the visitor’s address as Reply-To. Both recipients see
@@ -266,6 +266,14 @@ Edit `homeContent.experience` in `src/content/home.ts`:
 
 Responsibilities render in array order. Avoid invented outcomes and metrics.
 Update the source of truth/evidence only when new facts are explicitly supplied.
+
+## Update How I build
+
+Edit `homeContent.approach.steps` for the three titles and descriptions.
+The keys select the matching drawings, anchors and colors. Keep the order
+aligned with the guide in `ApproachProcess` and the artwork in
+`ApproachDiagram`. The unlabelled `boundary` paragraph discloses AI use and
+Umar’s responsibility for decisions and testing.
 
 ## Update education and GPA
 

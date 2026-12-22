@@ -66,9 +66,14 @@ retains the full stack, with separate headings for services and integrations.
 ## Other graphics
 
 `ApproachDiagram` pairs three icons with original illustrations of a sketch,
-system layers and a code check. The same icons mark the mobile path.
-`LinkArrow` draws directional arrows as SVG so mobile emoji fonts cannot
-replace them.
+system layers and a code check. The pencil moves, the layers assemble and
+the check draws when the corresponding step becomes current. The same icons
+mark the compact path on short screens.
+
+`LinkArrow` draws directional arrows as SVG. The compact case-study contents
+rotate a Unicode right arrow (U+2192) by 45 degrees. The email footer uses
+the same text character without rotation. Keep emoji variants out of links.
+
 The original envelope SVG in `SiteFooter` tracks field completion and
 delivery. Keep its animation decorative and preserve the form’s text feedback.
 The contact email uses static PNG exports of this envelope and the U/N mark

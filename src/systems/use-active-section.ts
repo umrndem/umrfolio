@@ -10,7 +10,7 @@ import { useEffect, useState, type RefObject } from "react";
  */
 export function useActiveSection(
   links: readonly { href: string }[],
-  offset: number,
+  offset: number | ((viewport: number) => number),
   dock?: RefObject<HTMLElement | null>,
 ) {
   const pathname = usePathname();
@@ -56,10 +56,11 @@ export function useActiveSection(
       distance = Math.max(0, document.documentElement.scrollHeight - viewport);
       // Reserve a little travel for the last tiles on very tall screens.
       const reserve = dock ? Math.min(viewport * 0.18, distance / (sections.length + 1)) : 0;
+      const readingLine = typeof offset === "number" ? viewport * offset : offset(viewport);
       stops = [0];
       for (const [index, element] of targets.entries()) {
         // Use the layout position, unaffected by the case study's entrance translation.
-        const anchor = element.offsetTop - viewport * offset;
+        const anchor = element.offsetTop - readingLine;
         const latest = distance - reserve * (sections.length - index);
         stops.push(Math.max(0, Math.min(anchor, latest)));
       }

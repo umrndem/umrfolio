@@ -171,8 +171,8 @@ components:
     height: "8rem"
   approach-panel:
     rounded: "{rounded.square}"
-    padding: "clamp(1.75rem, 3vw, 3.25rem)"
-  approach-panel-first-active:
+    padding: "min(var(--page-edge), 6svh) var(--page-edge)"
+  approach-panel-first:
     backgroundColor: "{colors.red}"
     textColor: "{colors.white}"
   range-panel:
@@ -194,9 +194,10 @@ own illustration and solid color, tied to the slug. Repeat those colors in the
 interactive range table, timeline, open source, How I build and social links.
 Use Space Grotesk, Manrope and JetBrains Mono for the reading hierarchy.
 
-Link the three steps in How I build with a sticky circular diagram. On narrow
-or short screens, connect the icons vertically beside the text. Use the red
-contact band to frame the theme-aware form and keep direct email available.
+Keep the How I build diagram pinned beside the red, lilac and lime steps.
+On narrow and portrait displays the diagram sits above the steps. Switch to
+a connected list when height is limited. Use the red contact band to frame
+the theme-aware form and keep direct email available.
 
 The bottom bar has five equal tiles at rest. U/N opens from the actual slash
 angle on the same 480ms curve as the other links. Keep the theme menu labels

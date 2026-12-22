@@ -27,12 +27,14 @@ function Illustration({ step }: { step: Stage }) {
           <path d="M45 50h63M45 64h89M45 169h54M45 182h76" />
           <path d="M46 82h90v69H46z" fill={lilac} />
           <path d="m47 82 89 69m0-69-89 69" strokeWidth="2" />
-          <g transform="rotate(37 181 120)">
-            <path d="M168 37h29v140l-14.5 29-14.5-29Z" fill={gold} />
-            <path d="M168 37h29v23h-29z" fill={red} />
-            <path d="M168 60h29v12h-29zM168 177h29l-14.5 29Z" />
-            <path d="M182 72v105" />
-            <path d="M178 195h9l-4.5 11Z" fill={ink} />
+          <g className="process-pencil">
+            <g transform="rotate(37 181 120)">
+              <path d="M168 37h29v140l-14.5 29-14.5-29Z" fill={gold} />
+              <path d="M168 37h29v23h-29z" fill={red} />
+              <path d="M168 60h29v12h-29zM168 177h29l-14.5 29Z" />
+              <path d="M182 72v105" />
+              <path d="M178 195h9l-4.5 11Z" fill={ink} />
+            </g>
           </g>
         </g>
       )}
@@ -40,10 +42,12 @@ function Illustration({ step }: { step: Stage }) {
         <>
           <path d="M45 62v116m75-94v120m75-142v116" strokeDasharray="5 6" stroke="currentColor" />
           {[lime, lilac, paper].map((fill, i) => (
-            <g key={fill} transform={`translate(120 ${172 - i * 58})`}>
-              <path d="M-89 0 0 39 89 0v10L0 49l-89-39Z" fill={ink} />
-              <path d="M-89 0 0-39 89 0 0 39Z" fill={fill} />
-              <path d="M-52 0 0-23 52 0 0 23Z" fill={i === 2 ? red : paper} />
+            <g key={fill} className="process-layer">
+              <g transform={`translate(120 ${172 - i * 58})`}>
+                <path d="M-89 0 0 39 89 0v10L0 49l-89-39Z" fill={ink} />
+                <path d="M-89 0 0-39 89 0 0 39Z" fill={fill} />
+                <path d="M-52 0 0-23 52 0 0 23Z" fill={i === 2 ? red : paper} />
+              </g>
             </g>
           ))}
         </>
@@ -56,7 +60,13 @@ function Illustration({ step }: { step: Stage }) {
           <path d="M37 54h7m6 0h7m6 0h7" strokeWidth="7" />
           <path d="m79 99-24 23 24 22m44-45 24 23-24 22m-14-53-16 62" fill="none" strokeWidth="7" />
           <circle cx="177" cy="165" r="44" fill={lime} />
-          <path d="m155 165 15 15 29-32" strokeWidth="9" fill="none" />
+          <path
+            className="process-check"
+            d="m155 165 15 15 29-32"
+            strokeWidth="9"
+            pathLength="1"
+            fill="none"
+          />
         </g>
       )}
     </svg>

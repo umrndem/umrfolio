@@ -182,9 +182,11 @@ separate file.
   Only the topic names and each published project's slug, title and exact
   topic list pass to `RangeMatrix` for interactive comparison.
 - `ApproachProcess` uses the same `useActiveSection` hook as navigation.
-  Its ring links point to the three steps in reading order. All three steps
-  remain visible without interaction. `NavigationGlyph` supplies
-  the same slashes to the heading and the dock.
+  The hook accepts a viewport fraction or a function that returns a pixel
+  position on layout changes. The process uses the midpoint of the visible
+  reading area beside or below the sticky guide. The ring links target
+  ordinary list items in document order. `NavigationGlyph` supplies the
+  slashes in the heading and the dock.
 - `ContentImage` handles approved images. `StructuredData` serializes JSON-LD.
 
 ## Theme flow

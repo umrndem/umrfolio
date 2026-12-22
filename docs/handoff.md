@@ -1,6 +1,6 @@
 # Maintainer handoff
 
-**Last reviewed:** 20 December 2026
+**Last reviewed:** 22 December 2026
 
 ## What this site is
 
@@ -12,12 +12,14 @@ It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
 
-## Portfolio interaction updates — 20 December 2026
+## Portfolio interaction updates — December 2026
 
 - The opening uses Saira’s width axis. Verify the one-time wave, touch
   gestures and fold into the U/N mark after font changes.
 - The project matrix highlights exact topic matches. How I build has a
-  linked process diagram on desktop and a connected list on mobile.
+  sticky diagram with full-width steps on phones and a two-column layout
+  on desktop. Verify both scrolling directions and all three anchor links.
+  Short screens use a connected list.
 - The contact band uses a theme-aware form. Test the Copy button, manual
   email fallback and narrow verification widget alongside field validation.
 - See [design system](design-system.md) and [decision 017](decisions.md).

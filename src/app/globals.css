@@ -4420,9 +4420,11 @@ svg {
   }
 
   .case-study__content > nav a::after {
-    content: "↘" / "";
-    font-size: 1.25rem;
-    line-height: 1;
+    /* The diagonal code point can select a color emoji font on iOS. */
+    content: "→" / "";
+    font: 500 1.25rem/1 var(--font-sans), sans-serif;
+    font-variant-emoji: text;
+    transform: rotate(45deg);
   }
 
   .case-study__content > nav a:is(:hover, :active, :focus-visible, [aria-current])::before {

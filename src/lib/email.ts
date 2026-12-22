@@ -164,7 +164,7 @@ function buildHtml(data: ContactMessage, site: URL): string {
             </tr>
             <tr>
               <td class="gutter" bgcolor="${colors.dock}" style="border-top:3px solid ${colors.accent};padding:0 20px;font:700 15px/22px ${sans};">
-                <a href="${origin}/" style="color:${colors.white};display:inline-block;text-decoration:none;padding:17px 0;">${escapeHtml(site.host)} &#8599;</a>
+                <a href="${origin}/" style="color:${colors.white};display:inline-block;text-decoration:none;padding:17px 0;">${escapeHtml(site.host)} &#8594;</a>
               </td>
             </tr>
           </table>

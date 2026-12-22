@@ -139,7 +139,9 @@ export function nameLines(name: string, compact: boolean) {
   const axes = compact ? [58, 75, 63] : [78, 62];
   const width = compact ? 600 : 1200;
   const gutter = compact ? 11 : 15;
-  let y = 0;
+  // Leave paint space above the caps as the font changes width. At y=0
+  // the first row can leave a hairline along the SVG viewport edge.
+  let y = 4;
   const rows = lines.map((word, index) => {
     const letters = [...word] as Glyph[];
     const gap = compact ? 6 : 9;

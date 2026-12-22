@@ -12,8 +12,10 @@ units while moving 44 units right. Keep `atan2(-44, 170)` in sync with the path.
 `src/lib/lettering.ts` stores the 800-weight ink widths and bearings at
 50, 75, 100 and 125. Recheck these measurements if the typeface changes.
 Each row shares its available width between glyphs. The SVG layouts are
-about 1200 × 384 and 600 × 488. Unrecognized names or a failed font load
-fall back to ordinary text.
+about 1200 × 388 and 600 × 492. Keep four units of clearance above the
+capitals and allow the SVG to paint beyond its edge to prevent hairlines
+during width changes. Unrecognized names or a failed font load fall back to
+ordinary text.
 
 `src/lib/lettering.ts` fits the U, slash and N to Saira at those widths.
 Each outline follows the absolute commands in `brandLogoPaths`. Keep the

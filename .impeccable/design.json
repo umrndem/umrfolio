@@ -590,9 +590,9 @@
       "name": "Approach Panel",
       "kind": "card",
       "refersTo": "approach-panel",
-      "description": "The first panel in the scroll sequence. Each step shares an icon and color with its link in the sticky diagram.",
+      "description": "The first step in its active state. Only the current step takes the fill color of its link in the sticky diagram.",
       "html": "<article class=\"ds-approach\"><svg viewBox=\"0 0 52 40\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><circle cx=\"18\" cy=\"20\" r=\"16\"/><circle cx=\"34\" cy=\"20\" r=\"16\"/></svg><h3>Understand the problem</h3><p>I ask questions, write down constraints, and build an early version to test my understanding.</p></article>",
-      "css": ".ds-approach{display:grid;align-content:center;gap:clamp(1rem,4svh,4rem);padding:min(var(--page-edge),6svh) var(--page-edge);background:var(--color-brand-fill);color:var(--color-on-brand)}.ds-approach svg{width:clamp(4.25rem,min(7.8vw,12svh),10rem)}.ds-approach h3{margin:0;max-width:12ch;font:550 clamp(2.6rem,min(5.9vw,11svh),9rem)/1 \"Space Grotesk\",sans-serif;letter-spacing:-.055em;text-wrap:balance}.ds-approach p{margin:0;max-width:38ch;font:clamp(1.25rem,min(2.05vw,3.8svh),2.8rem)/1.38 Manrope,sans-serif}"
+      "css": ".ds-approach{display:grid;align-content:center;min-height:clamp(20rem,42svh,25rem);padding:clamp(1.75rem,3vw,3.25rem);background:var(--color-brand-fill);color:var(--color-on-brand)}.ds-approach svg{width:clamp(3rem,4.2vw,4rem);margin-bottom:1.5rem}.ds-approach h3{margin:0;max-width:22ch;font:550 clamp(2rem,3.2vw,3.25rem)/1.05 \"Space Grotesk\",sans-serif;letter-spacing:-.045em;text-wrap:balance}.ds-approach p{margin:1rem 0 0;max-width:43ch;font:clamp(1rem,1.35vw,1.2rem)/1.55 Manrope,sans-serif}"
     }
   ],
   "narrative": {

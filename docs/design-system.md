@@ -44,10 +44,13 @@ renderers if the brand changes.
 - Use solid red for the range introduction and key actions. The canvas and
   reading panels follow the theme. Project colors follow slugs, so reordering
   projects leaves the palette intact.
-- How I build fills the width. The guide stays pinned above the dock for all
-  three panels. Wide displays place the steps beside the guide. At 900px
-  wide and below, or on square and portrait screens, the steps scroll below
-  it. At heights under 551px, or under 650px with a width of 900px or less,
+- How I build uses the Open source heading scale and Experience role titles
+  on desktop. Keep the diagram and steps inside the reading margins. Only
+  the current step gets a solid fill. The guide stays pinned as the shorter
+  steps pass its midpoint. Keep the scroll margins and progress timeline
+  aligned with the height of this guide. At 900px wide and below, or on
+  square and portrait screens, the steps scroll below it at full width.
+  At heights under 551px, or under 650px with a width of 900px or less,
   use the connected list to leave room for the text.
 - The ring links work by keyboard and touch. The arc follows scroll where
   view timelines are available. Reduced motion and older browsers use the

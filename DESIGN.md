@@ -171,7 +171,7 @@ components:
     height: "8rem"
   approach-panel:
     rounded: "{rounded.square}"
-    padding: "min(var(--page-edge), 6svh) var(--page-edge)"
+    padding: "clamp(1.75rem, 3vw, 3.25rem)"
   approach-panel-first:
     backgroundColor: "{colors.red}"
     textColor: "{colors.white}"
@@ -194,10 +194,11 @@ own illustration and solid color, tied to the slug. Repeat those colors in the
 interactive range table, timeline, open source, How I build and social links.
 Use Space Grotesk, Manrope and JetBrains Mono for the reading hierarchy.
 
-Keep the How I build diagram pinned beside the red, lilac and lime steps.
-On narrow and portrait displays the diagram sits above the steps. Switch to
-a connected list when height is limited. Use the red contact band to frame
-the theme-aware form and keep direct email available.
+Keep the How I build diagram pinned beside the steps within the reading
+margins. Match the step titles to Experience and fill only the active step
+with its color. On narrow and portrait displays the diagram sits above
+the steps. Switch to a connected list when height is limited. Use the red
+contact band to frame the theme-aware form and keep direct email available.
 
 The bottom bar has five equal tiles at rest. U/N opens from the actual slash
 angle on the same 480ms curve as the other links. Keep the theme menu labels

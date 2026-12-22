@@ -2788,18 +2788,23 @@ svg {
 }
 
 .approach-section {
-  --process-view: calc(100svh - var(--dock-height) - env(safe-area-inset-bottom));
+  --process-space: calc(100svh - var(--dock-height) - env(safe-area-inset-bottom));
+  --process-view: min(var(--process-space), 82svh, 49rem);
   --guide-height: var(--process-view);
-  --guide-title: clamp(3rem, min(6.5vw, 11svh), 8rem);
-  --guide-gap: clamp(1.25rem, 3.5svh, 3rem);
+  --guide-title: clamp(2.8rem, 5.4vw, 5rem);
+  --guide-gap: clamp(1.5rem, 4svh, 3rem);
+  --step-height: clamp(20rem, 42svh, 25rem);
+  /* Center the first and last steps on the guide at the ends of the pin. */
+  --step-inset: max(0px, (var(--process-view) - var(--step-height)) / 2);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spread);
   align-items: start;
-  padding: 0;
+  padding-block: 0;
   border-top: 1px solid var(--color-border);
   scroll-margin-top: calc(-1 * var(--header-offset));
   view-timeline: --build block;
-  view-timeline-inset: 0 calc(var(--dock-height) + env(safe-area-inset-bottom));
+  view-timeline-inset: 0 calc(100% - var(--process-view));
 }
 
 /* Release the entire reading frame together, including the text below
@@ -2859,7 +2864,7 @@ svg {
 
 .process-ring {
   position: relative;
-  width: min(92%, var(--guide-height) - var(--guide-title) - 2.5 * var(--guide-gap));
+  width: min(82%, 31rem, var(--guide-height) - var(--guide-title) - 2.5 * var(--guide-gap));
   aspect-ratio: 1;
 }
 
@@ -2879,8 +2884,10 @@ svg {
 
 .process-ring__illustration {
   position: absolute;
-  width: 68%;
-  inset: 16%;
+  /* Keep the drawing clear of the minimum touch targets on small rings. */
+  width: min(68%, 100% - 6rem);
+  inset: 0;
+  margin: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2994,6 +3001,7 @@ svg {
 }
 
 .process-copy {
+  margin-block: var(--step-inset);
   list-style: none;
 }
 
@@ -3001,41 +3009,54 @@ svg {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: var(--process-view);
-  padding: min(var(--page-edge), 6svh) var(--page-edge);
-  scroll-margin-top: calc(-1 * var(--header-offset));
-  background: var(--stage-fill);
-  color: var(--stage-ink);
+  min-height: var(--step-height);
+  padding: clamp(1.75rem, 3vw, 3.25rem);
+  scroll-margin-top: calc(var(--step-inset) - var(--header-offset));
+  transition: background-color 240ms, color 180ms;
+}
+
+.process-copy li:where([data-active]) {
+  --active-ink: var(--stage-ink);
+  background-color: var(--stage-fill);
+  color: var(--active-ink);
 }
 
 .process-copy .process-icon {
-  width: clamp(4.25rem, min(7.8vw, 12svh), 10rem);
-  margin-bottom: clamp(1.5rem, 6svh, 7rem);
+  width: clamp(3rem, 4.2vw, 4rem);
+  margin-bottom: 1.5rem;
+  color: var(--active-ink, var(--stage-icon));
+  transition: color 180ms;
 }
 
 .process-copy h3 {
-  max-width: 12ch;
-  font-size: clamp(2.6rem, min(5.9vw, 11svh), 9rem);
-  line-height: 1;
+  max-width: 22ch;
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  line-height: 1.05;
   font-weight: 550;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 .process-copy li p {
-  max-width: 38ch;
-  margin-top: clamp(1rem, 4svh, 4rem);
-  font-size: clamp(1.25rem, min(2.05vw, 3.8svh), 2.8rem);
-  line-height: 1.38;
+  max-width: 43ch;
+  margin-top: 1rem;
+  color: var(--active-ink, var(--color-text-secondary));
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
   text-wrap: pretty;
+  transition: color 180ms;
 }
 
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .approach-section {
-    --guide-height: min(54svh, 100vw + 3rem);
-    --guide-title: clamp(2.4rem, min(11.5vw, 7svh), 6rem);
-    --guide-gap: clamp(1.125rem, 2.4svh, 2rem);
+    --guide-height: min(44svh, 88vw + 1.75rem, 32rem, var(--process-space) - var(--step-height));
+    --guide-title: clamp(2.25rem, 10vw, 3.1rem);
+    --guide-gap: 1.25rem;
+    --step-height: clamp(16rem, 31svh, 19rem);
+    --step-inset: var(--guide-height);
+    --process-view: calc(var(--guide-height) + var(--step-height));
     grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
   }
 
   .process-pin,
@@ -3044,28 +3065,26 @@ svg {
   }
 
   .process-copy {
-    margin-top: var(--guide-height);
+    margin-block-end: 0;
   }
 
   .process-copy li {
-    min-height: calc(var(--process-view) - var(--guide-height));
-    padding: clamp(1.25rem, 3svh, 3rem) max(var(--page-edge), 6vw, (100% - 46rem) / 2);
-    scroll-margin-top: calc(var(--guide-height) - var(--header-offset));
+    padding: 1.5rem max(var(--page-edge), (100% - 38rem) / 2);
   }
 
   .process-copy .process-icon {
-    width: clamp(2.5rem, 6svh, 5rem);
-    margin-bottom: 1.125rem;
+    width: 2.5rem;
+    margin-bottom: 0.9rem;
   }
 
   .process-copy h3 {
     max-width: none;
-    font-size: clamp(1.85rem, min(8.5vw, 5.5svh), 4.5rem);
+    font-size: clamp(1.5rem, 6.5vw, 2.1rem);
   }
 
   .process-copy li p {
-    margin-top: 0.85rem;
-    font-size: clamp(1rem, min(4.5vw, 2.5svh), 1.75rem);
+    margin-top: 0.75rem;
+    font-size: clamp(1rem, 2.25vw, 1.2rem);
   }
 }
 
@@ -3092,7 +3111,7 @@ svg {
   }
 
   .process-copy {
-    margin-top: 0;
+    margin-block: 0;
     border: none;
   }
 

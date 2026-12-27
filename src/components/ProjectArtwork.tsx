@@ -15,12 +15,31 @@ const covers: Record<string, () => React.ReactNode> = {
   "financial-tick-pipeline": TickStream,
 };
 
-// The index defines each drawing once in its project row. The large preview
-// reuses those vectors. Case studies have their own self-contained drawings.
-export function ProjectArtwork({ slug, reuse = false }: { slug: string; reuse?: boolean }) {
+type ArtworkProps = {
+  slug: string;
+  source?: boolean;
+  reuse?: boolean;
+};
+
+export function ProjectArtwork({ slug, source, reuse }: ArtworkProps) {
   const Cover = covers[slug];
   if (!Cover) return null;
   const id = `drawing-${slug}`;
+  const drawing = (
+    <g id={id} className="project-artwork__drawing">
+      <Cover />
+    </g>
+  );
+
+  // Keep paint servers out of display:none ancestors at every breakpoint.
+  if (source) {
+    return (
+      <svg width="0" height="0" className="project-artwork-source" aria-hidden="true" focusable="false">
+        <defs>{drawing}</defs>
+      </svg>
+    );
+  }
+
   return (
     <svg
       className="project-artwork"
@@ -31,13 +50,7 @@ export function ProjectArtwork({ slug, reuse = false }: { slug: string; reuse?: 
       aria-hidden="true"
       focusable="false"
     >
-      {reuse ? (
-        <use href={`#${id}`} />
-      ) : (
-        <g id={id} className="project-artwork__drawing">
-          <Cover />
-        </g>
-      )}
+      {reuse ? <use href={`#${id}`} /> : drawing}
     </svg>
   );
 }

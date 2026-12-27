@@ -23,6 +23,7 @@ function ProjectHeading({ project }: { project: Project }) {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <div className="project-entry" data-project={project.slug} data-project-index={index}>
+      <ProjectArtwork slug={project.slug} source />
       <Link className="project-direct" href={`/work/${project.slug}`}>
         <ProjectArtwork slug={project.slug} reuse />
         <ProjectHeading project={project} />
@@ -55,7 +56,7 @@ function ProjectDisclosure({ project, index }: ProjectCardProps) {
   return (
     <details className="project-card" id={`project-${project.slug}`}>
       <summary className="project-card__row">
-        <ProjectArtwork slug={project.slug} />
+        <ProjectArtwork slug={project.slug} reuse />
         <span className="project-card__number" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>

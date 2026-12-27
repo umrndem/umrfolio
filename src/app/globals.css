@@ -1897,6 +1897,10 @@ svg {
   --print-text: var(--print-light);
 }
 
+.project-artwork-source {
+  position: absolute;
+}
+
 .project-artwork {
   display: block;
   width: 100%;
@@ -1931,10 +1935,14 @@ svg {
 
 [data-project="xm6bar"] {
   --print-paper: var(--color-print-aqua);
-  --print-ink: #131932;
+  --print-ink: #050505;
   --print-accent: #ff4b28;
-  --print-light: #f3fff9;
-  --print-tone: #39b6bd;
+  --print-light: #fcfcfc;
+  --print-tone: #2b2b2b;
+  --xm6-highlight: #646464;
+  --xm6-shade: #1b1b1b;
+  --xm6-shadow: #101010;
+  --xm6-lettering: #d9cca6;
 }
 
 [data-project="snakinesis"] {

@@ -48,9 +48,10 @@ screens, live records, sample metrics or claims of performance.
 
 Register new drawings by slug in `src/components/ProjectArtwork.tsx`. Modules
 under `src/components/artwork/` use the CSS roles exposed by `inks.ts`. Set
-those roles on `[data-project]` in `src/app/globals.css`. The homepage defines
-each drawing in its row and reuses it via `<use>` in the large preview and
-single-tap project links.
+those roles on `[data-project]` in `src/app/globals.css`. Each homepage row
+defines its drawing once in a zero-size SVG. Keep this SVG outside the
+responsive links and disclosures so hiding either one leaves gradients
+available to every `<use>` in the row, touch link and large preview.
 Case studies render their own drawings. Inspect both sizes, the next-project
 link, and both themes. Keep gallery assets subject to the separate
 [asset approval process](assets-guide.md).

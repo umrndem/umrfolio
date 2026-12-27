@@ -16,7 +16,7 @@ import { homeContent } from "@/content/home";
 import { openSourceLink, sectionIds } from "@/content/navigation";
 import { featuredContributions } from "@/content/open-source";
 import { profile, socialLinks } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { additionalProjects, projects, selectedProjects } from "@/content/projects";
 import { getSiteUrl, siteSettings } from "@/content/site-settings";
 import { buildPersonStructuredData } from "@/lib/structured-data";
 
@@ -71,6 +71,9 @@ export default function Home() {
           <SectionHeading id="work-title" {...homeContent.work} />
         </Reveal>
         <ProjectIndex
+          additional={additionalProjects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={selectedProjects.length + index} />
+          ))}
           previews={projects.map((project, index) => (
             <Link
               className="project-index__preview"
@@ -89,7 +92,7 @@ export default function Home() {
             </Link>
           ))}
         >
-          {projects.map((project, index) => (
+          {selectedProjects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </ProjectIndex>

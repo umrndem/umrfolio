@@ -85,6 +85,10 @@ icons, a moving highlight and a check on the saved choice.
 
 ## Work and contact
 
+- More projects uses a native disclosure after the initial rows. Show the
+  count and keep the control in place when it opens. Each additional project
+  uses the same illustration and controls as an initial row. The browser
+  history entry remembers the open group and cards when returning with Back.
 - Mouse and keyboard users can open native `details` rows. Hover, focus and
   opening a row select its illustration. At 961px and above the sticky preview
   also follows reading position. Only the current large preview can receive

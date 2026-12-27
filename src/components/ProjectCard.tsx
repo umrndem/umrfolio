@@ -53,7 +53,7 @@ function ProjectDisclosure({ project, index }: ProjectCardProps) {
   const integrationItems = (project.integrations ?? []).filter(isCurated);
 
   return (
-    <details className="project-card">
+    <details className="project-card" id={`project-${project.slug}`}>
       <summary className="project-card__row">
         <ProjectArtwork slug={project.slug} />
         <span className="project-card__number" aria-hidden="true">

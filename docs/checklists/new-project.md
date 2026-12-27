@@ -19,7 +19,7 @@ Use this entire checklist before publishing a new project.
 - [ ] `visibility` chosen deliberately:
       `public`, `private-case-study`, or `confidential`.
 - [ ] `display` chosen deliberately:
-      `featured`, `supporting`, or `hidden`.
+      `featured`, `supporting`, `additional` (More projects), or `hidden`.
 - [ ] Confidential entry uses `display: "hidden"`.
 - [ ] Private repository URL is omitted.
 - [ ] ETS/Sentinel-specific approval and restrictions were applied if relevant.

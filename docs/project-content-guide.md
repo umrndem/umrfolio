@@ -18,7 +18,7 @@ the intent behind each field; the type remains authoritative for syntax.
 | `context` | Yes | Employer/public/academic/collaboration context. Qualify uncertainty. |
 | `period` | Yes | Public month/year or range grounded in repository or user evidence. Use “Present” for active work; do not infer completion from the latest commit. |
 | `stage` | Yes | Human-readable current state such as “Versioned releases available.” Never imply production without evidence. |
-| `display` | Yes | `"featured"`, `"supporting"`, or `"hidden"`. Controls prominence/publication. |
+| `display` | Yes | `"featured"`, `"supporting"`, `"additional"`, or `"hidden"`. Controls prominence/publication. |
 | `visibility` | Yes | `"public"`, `"private-case-study"`, or `"confidential"`. Controls publication boundary. |
 | `range` | Yes | Exact non-empty set of supported areas on the declared systems programming → people axis, listed once each in forward order. |
 | `technologies` | Yes | Non-empty, unique core-stack labels actually demonstrated. Primary badge row. |
@@ -130,14 +130,19 @@ before deployment. There is no redirect configuration today.
 
 ### `featured`
 
-Renders the expanded featured-card treatment. Use for the few projects that best
-support the portfolio’s positioning. The first published object also receives the
-strongest maroon lead-card treatment.
+Appears in the initial list and receives higher sitemap priority. Use for
+the few projects that best support the portfolio’s positioning.
 
 ### `supporting`
 
-Renders the quieter standard card. Supporting does not mean unimportant; it means
-the project needs less homepage space.
+Appears in the initial list with standard sitemap priority.
+
+### `additional`
+
+Appears under More projects on the homepage. The full technical range, case
+study navigation and sitemap still include these projects. Both groups keep
+their order from `allProjects`, with additional projects following the initial
+list. The disclosure appears only when it has entries.
 
 ### `hidden`
 

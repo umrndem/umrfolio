@@ -10,9 +10,6 @@ Published Selected Work order in `src/content/projects.ts`:
 4. **XM6 Bar** — a released macOS utility that connects a native interface to
    headphone controls over Bluetooth.
 5. **Snakinesis** — webcam gesture control, tagged releases and tests.
-6. **RideFlow** — relational modelling and a multi-role web application.
-7. **DataPulse** — analytics and forecasting.
-8. **Financial Tick Data Pipeline** — process coordination and concurrency.
 
 ### Why XM6 Bar leads the projects with public source
 
@@ -23,9 +20,8 @@ reading to a released app. The public code and tests show how the app checks
 a setting on the headphones and handles an interrupted edit. A linked demo
 lets readers see the interaction without the hardware.
 
-Snakinesis follows with a second example of designing around noisy hardware
-input. RideFlow then returns to databases before DataPulse and the systems
-pipeline. See the [project evidence notes](project-evidence-notes.md).
+Snakinesis closes the initial list with webcam gesture controls, calibration and tests.
+See the [project evidence notes](project-evidence-notes.md).
 
 Project colors follow slugs. See the [design system](design-system.md).
 
@@ -41,6 +37,13 @@ Project colors follow slugs. See the [design system](design-system.md).
 
 - **Dua Education** shows multilingual navigation and publishing.
 - **Snakinesis** shows calibrated computer vision and hands-free interaction.
+
+## More projects
+
+On 27 December 2026, Umar chose to group the following projects under
+More projects. They remain in the technical range and retain their case
+studies in this order.
+
 - **RideFlow** demonstrates Express and MySQL. Its hosted demo is offline.
 - **DataPulse** covers ingestion, dashboards and forecasting. Forecast evaluation, role enforcement and current live availability remain open.
 - **Financial Tick Data Pipeline** demonstrates IPC and worker coordination.

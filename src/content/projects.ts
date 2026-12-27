@@ -231,7 +231,7 @@ export const allProjects: readonly Project[] = [
     context: "With Muhammad Rafay Mir Khattak",
     period: "May 2026",
     stage: "Public prototype · not currently active",
-    display: "supporting",
+    display: "additional",
     visibility: "public",
     range: ["data", "databases", "product", "people"],
     technologies: ["Express", "JavaScript", "MySQL"],
@@ -276,7 +276,7 @@ export const allProjects: readonly Project[] = [
     context: "Public project",
     period: "May 2026",
     stage: "Public prototype",
-    display: "supporting",
+    display: "additional",
     visibility: "public",
     range: ["data", "databases", "product", "people"],
     technologies: ["Python", "Pandas", "Streamlit", "Plotly", "Prophet"],
@@ -316,7 +316,7 @@ export const allProjects: readonly Project[] = [
     context: "Public technical project",
     period: "May 2026",
     stage: "Completed project",
-    display: "supporting",
+    display: "additional",
     visibility: "public",
     range: ["systems programming", "data"],
     technologies: ["C++17", "POSIX IPC", "pthreads", "CMake"],
@@ -353,7 +353,17 @@ export const visibilityLabels: Record<ProjectVisibility, string> = {
 };
 
 // Hidden and confidential entries remain editable without generating public routes.
-export const projects = allProjects.filter(
+const publishedProjects = allProjects.filter(
   (project) =>
     project.display !== "hidden" && project.visibility !== "confidential",
 );
+
+export const selectedProjects = publishedProjects.filter(
+  (project) => project.display !== "additional",
+);
+export const additionalProjects = publishedProjects.filter(
+  (project) => project.display === "additional",
+);
+
+// Keep the range, case study numbers and next links in the expanded homepage order.
+export const projects = [...selectedProjects, ...additionalProjects];

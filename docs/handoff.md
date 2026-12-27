@@ -12,6 +12,14 @@ It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
 
+## Selected work — 27 December 2026
+
+- The homepage shows five projects first. More projects reveals RideFlow,
+  DataPulse and Financial Tick Data Pipeline. All eight remain in the
+  technical range, case study navigation and sitemap.
+- Check the disclosure with a keyboard and touch. Collapsing it should
+  leave the desktop preview on a visible project.
+
 ## XM6 Bar — 27 December 2026
 
 - XM6 Bar follows Dua Education and leads the projects with public source.
@@ -72,7 +80,7 @@ or remote content service.
   shared footer base.
 - Typed content split by editing responsibility, including optional project
   `deployment`, `integrations`, and `infrastructureNote` fields.
-- Explicit featured/supporting/hidden and
+- Explicit featured/supporting/additional/hidden and
   public/private-case-study/confidential project states.
 - Conditional profile portrait, résumé link, project covers, and project
   galleries.

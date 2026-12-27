@@ -1,15 +1,32 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 type ProjectIndexProps = {
   children: ReactNode;
+  additional: ReactNode[];
   previews: ReactNode[];
 };
 
-export function ProjectIndex({ children, previews }: ProjectIndexProps) {
+export function ProjectIndex({ children, additional, previews }: ProjectIndexProps) {
   const [{ active, previous }, setSelection] = useState({ active: 0, previous: -1 });
   const list = useRef<HTMLDivElement>(null);
+
+  // Back needs both the group and its open cards to restore the same scroll position.
+  useLayoutEffect(() => {
+    const rows = list.current;
+    if (!rows) return;
+    const panels = Array.from(rows.querySelectorAll("details"));
+    for (const panel of panels) {
+      if (history.state?.openProjectPanels?.includes(panel.id)) panel.open = true;
+    }
+    const remember = () => {
+      const openProjectPanels = panels.filter((panel) => panel.open).map((panel) => panel.id);
+      history.replaceState({ ...history.state, openProjectPanels }, "");
+    };
+    rows.addEventListener("toggle", remember, true);
+    return () => rows.removeEventListener("toggle", remember, true);
+  }, []);
 
   const preview = useCallback((target: EventTarget) => {
     if (!(target instanceof Element) || target.closest(".project-direct")) return;
@@ -71,7 +88,7 @@ export function ProjectIndex({ children, previews }: ProjectIndexProps) {
       },
       { rootMargin: "-39% 0px -60% 0px" },
     );
-    for (const row of rows.children) observer.observe(row);
+    for (const row of rows.querySelectorAll(".project-entry")) observer.observe(row);
     inline.addEventListener("change", selectRow);
     motion.addEventListener("change", selectRow);
     return () => {
@@ -95,6 +112,29 @@ export function ProjectIndex({ children, previews }: ProjectIndexProps) {
         onClick={(event) => preview(event.target)}
       >
         {children}
+        {additional.length > 0 && (
+          <details
+            className="project-more"
+            id="more-projects"
+            onToggle={(event) => {
+              if (event.currentTarget.open) return;
+              const lastSelected = previews.length - additional.length - 1;
+              setSelection((current) =>
+                current.active > lastSelected
+                  ? { active: lastSelected, previous: current.active }
+                  : current,
+              );
+            }}
+          >
+            <summary>
+              More projects ({additional.length})
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 9 7 7 7-7" stroke="currentColor" strokeWidth="2" />
+              </svg>
+            </summary>
+            {additional}
+          </details>
+        )}
       </div>
       <div className="project-index__stage" data-direction={active < previous ? "up" : "down"}>
         {/* Keep the outgoing print behind the incoming one during the wipe.

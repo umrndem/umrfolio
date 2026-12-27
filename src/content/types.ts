@@ -5,7 +5,7 @@ export type RangePoint =
   | "product"
   | "people";
 
-export type ProjectDisplay = "featured" | "supporting" | "hidden";
+export type ProjectDisplay = "featured" | "supporting" | "additional" | "hidden";
 
 export type ProjectVisibility =
   | "public"

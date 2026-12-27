@@ -144,7 +144,7 @@ The editable modules have distinct responsibilities:
 - `navigation.ts` — labels and canonical homepage anchor IDs.
 - `home.ts` — homepage narrative and experience copy.
 - `projects.ts` — project order, visibility, proof, limitations, technologies,
-  media, and case-study sections.
+  media, external demo links for public projects, and case-study sections.
 - `site-settings.ts` — global title, descriptions, availability, and site URL.
 - `types.ts` — shared content contracts.
 - `validation.ts` — runtime integrity and publication-safety rules.

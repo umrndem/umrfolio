@@ -135,7 +135,7 @@ ratio does not certify a component on a different surface.
 
 ### Visual scope
 
-Check desktop/mobile homepage art, intro, all seven disclosures and touch links,
+Check desktop/mobile homepage art, intro, all project disclosures and touch links,
 range selector, process ring and mobile timeline, background, footer fields, and idle/expanded dock.
 Also inspect a private/sanitized and public case study, open source, and
 acknowledgements. Check keyboard focus, skip link, anchors, media/captions,

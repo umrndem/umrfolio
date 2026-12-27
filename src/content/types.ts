@@ -57,6 +57,8 @@ export type Project = {
   /** Maintainer claim-review note; not rendered in the public interface. */
   limitation: string;
   liveUrl?: string;
+  /** Public walkthrough for a project visitors may be unable to run locally. */
+  demoUrl?: string;
   repositoryUrl?: string;
   coverImage?: ImageAsset;
   gallery?: readonly ImageAsset[];

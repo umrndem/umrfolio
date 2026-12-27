@@ -67,6 +67,7 @@
   --color-print-rose: #fc9ccb;
   --color-print-gold: #ffca22;
   --color-print-sky: #9cbfff;
+  --color-print-aqua: #85e5df;
   --color-print-blue: #2044f2;
   --color-rose-link: #a12158;
   --color-gold-link: #875000;
@@ -1926,6 +1927,14 @@ svg {
   --print-accent: #fc4928;
   --print-light: #fffef3;
   --print-tone: #94b9ff;
+}
+
+[data-project="xm6bar"] {
+  --print-paper: var(--color-print-aqua);
+  --print-ink: #131932;
+  --print-accent: #ff4b28;
+  --print-light: #f3fff9;
+  --print-tone: #39b6bd;
 }
 
 [data-project="snakinesis"] {
@@ -4298,6 +4307,13 @@ svg {
   font-size: clamp(1.05rem, 1.5vw, 1.4rem);
   letter-spacing: -0.025em;
   line-height: 1.55;
+}
+
+.case-study__title .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 0.75rem;
+  font-weight: 600;
 }
 
 .case-study__meta {

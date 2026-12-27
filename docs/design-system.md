@@ -89,7 +89,7 @@ icons, a moving highlight and a check on the saved choice.
   opening a row select its illustration. At 961px and above the sticky preview
   also follows reading position. Only the current large preview can receive
   focus. Touch layouts through 1100px link the entire row to the case study.
-  Keep all seven titles, drawings and links visible without a first tap to
+  Keep all project titles, drawings and links visible without a first tap to
   reveal an action. Back should restore the reader’s position.
 - With motion enabled, `::details-content` animates a single grid row for
   440ms in both directions. Keep the contents measurable through closing

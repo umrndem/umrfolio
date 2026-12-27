@@ -23,6 +23,18 @@ export const technologyIcons: Record<string, TechnologyIcon> = {
   TypeScript: { iconLight: "/icons/technologies/typescript.svg" },
   Drizzle: { iconLight: "/icons/technologies/drizzle.svg" },
   Zod: { iconLight: "/icons/technologies/zod.svg" },
+  "Objective-C": {
+    iconLight: "/icons/technologies/objective-c.svg",
+    iconDark: "/icons/technologies/objective-c-dark.svg",
+  },
+  AppKit: {
+    iconLight: "/icons/technologies/appkit.svg",
+    iconDark: "/icons/technologies/appkit-dark.svg",
+  },
+  IOBluetooth: {
+    iconLight: "/icons/technologies/iobluetooth.svg",
+    iconDark: "/icons/technologies/iobluetooth-dark.svg",
+  },
   Python: { iconLight: "/icons/technologies/python.svg" },
   OpenCV: { iconLight: "/icons/technologies/opencv.svg" },
   MediaPipe: { iconLight: "/icons/technologies/mediapipe.svg" },

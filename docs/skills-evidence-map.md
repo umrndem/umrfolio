@@ -12,6 +12,8 @@ Evidence labels used in notes: **repository-verified**, **user-verified**, **inf
 | Authentication and authorization | Sessions, password hashing, roles, scoped queries, media authorization | Sentinel | Strong | Conditional | Do not expose security-sensitive implementation details |
 | Payload CMS architecture | Collections, relationships, public routes, admin customizations | ETS | Strong | Conditional | Requires business/client permission |
 | Content/media systems | Media room, documents, storage adapter, content components | ETS | Strong | Conditional | Use generic screenshots only |
+| Native macOS tools | Objective-C, AppKit menu bar panel, wear and battery logs, live EQ editor | XM6 Bar | Strong | Yes | Repository-verified with a demo using sample readings |
+| Bluetooth device integration | IOBluetooth RFCOMM reader, command confirmation and session isolation | XM6 Bar | Strong | Yes | Repository-verified with offline tests for delayed replies and disconnects |
 | Python computer vision | MediaPipe FaceMesh landmarks and OpenCV frame loop | Snakinesis | Strong | Yes | Runtime demo recommended |
 | Gesture calibration and control logic | Baseline calibration, thresholds, neutral re-arm, direction selection | Snakinesis | Strong | Yes | Supported by tests |
 | Python game systems | Modes, menus, timing, collision, food, score, audio | Snakinesis | Moderate | Yes | Collaborator split needs confirmation |

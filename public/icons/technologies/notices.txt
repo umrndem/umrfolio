@@ -1,9 +1,13 @@
 Prophet (prophet.svg and prophet-dark.svg)
 https://github.com/meta/prophet/blob/main/docs/static/logo.svg
 
-Tabler Icons (posix-ipc.svg, pthreads.svg and their dark variants)
+Tabler Icons (posix-ipc.svg, pthreads.svg, objective-c.svg, appkit.svg,
+iobluetooth.svg and their dark variants)
 https://github.com/tabler/tabler-icons/blob/main/icons/outline/exchange.svg
 https://github.com/tabler/tabler-icons/blob/main/icons/outline/arrows-split-2.svg
+https://github.com/tabler/tabler-icons/blob/main/icons/outline/code.svg
+https://github.com/tabler/tabler-icons/blob/main/icons/outline/app-window.svg
+https://github.com/tabler/tabler-icons/blob/main/icons/outline/bluetooth.svg
 
 Both sets of SVGs retain the source paths with light and dark color variants.
 

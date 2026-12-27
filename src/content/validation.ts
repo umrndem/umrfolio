@@ -138,6 +138,13 @@ function validateProject(
     requireHttpsUrl(project.liveUrl, `${field}.liveUrl`, errors);
   }
 
+  if (project.demoUrl !== undefined) {
+    if (project.visibility !== "public") {
+      errors.push(`${field}.demoUrl is reserved for public projects.`);
+    }
+    requireHttpsUrl(project.demoUrl, `${field}.demoUrl`, errors);
+  }
+
   if (project.repositoryUrl) {
     requireHttpsUrl(project.repositoryUrl, `${field}.repositoryUrl`, errors);
   }

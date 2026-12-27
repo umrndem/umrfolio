@@ -80,6 +80,23 @@ Evidence labels: **repository-verified**, **user-verified**, **inferred**,
   context: unresolved.
 - Whether any specific public demo URL may be republished: unresolved.
 
+## XM6 Bar
+
+- **User-verified** on 27 December 2026. Umar requested inclusion and ranking.
+- **Repository-verified** at [v2.6](https://github.com/umrndem/XM6Bar/releases/tag/v2.6).
+  The README documents the desk incident and Terminal reader. The public
+  [Homebrew cask](https://github.com/umrndem/homebrew-tap/blob/main/Casks/xm6bar.rb)
+  points to the same source revision.
+- **Repository-verified** in `menu.m`, `reader.h`, `transactions.h` and
+  `preview.h`. The AppKit interface uses IOBluetooth, checks the headset's
+  reported settings, and offers manual recovery after a lost connection.
+  `test_session.m`, `test_transactions.m` and `test_preview.m` simulate
+  stale replies, confirmation and interrupted edits.
+- **Unresolved** across firmware versions. Avoid claims about general
+  compatibility, automatic recovery or sensor accuracy. The demo uses
+  sample readings and contains Sony photos excluded from the code license.
+  Link to it on GitHub and use the original drawing on the portfolio.
+
 ## Snakinesis
 
 - GitHub creation and latest observed repository activity both fall in May 2026:

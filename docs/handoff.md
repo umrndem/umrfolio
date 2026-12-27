@@ -1,16 +1,23 @@
 # Maintainer handoff
 
-**Last reviewed:** 22 December 2026
+**Last reviewed:** 27 December 2026
 
 ## What this site is
 
-Muhammad Umar Nadeem’s evidence-backed personal portfolio. It presents seven
+Muhammad Umar Nadeem’s evidence-backed personal portfolio. It presents eight
 selected software/data projects through problems, systems, proof, and explicit
 claim boundaries.
 
 It is a Next.js App Router application maintained directly through the
 repository. There is no CMS, database, admin panel, authentication, analytics,
 or remote content service.
+
+## XM6 Bar — 27 December 2026
+
+- XM6 Bar follows Dua Education and leads the projects with public source.
+  Verify the headphones in the work list, the preview and the case study.
+- The optional `demoUrl` links to an external walkthrough from public case
+  studies. XM6 Bar links to its GitHub demo. Keep the Sony photos there.
 
 ## Portfolio interaction updates — December 2026
 
@@ -60,7 +67,7 @@ or remote content service.
 
 - Responsive homepage with introduction, selected work, technical range,
   experience, approach, education, and contact.
-- Seven statically generated project case-study routes.
+- Eight statically generated project case-study routes.
 - Dedicated privacy-gated `/acknowledgements` route linked quietly from the
   shared footer base.
 - Typed content split by editing responsibility, including optional project

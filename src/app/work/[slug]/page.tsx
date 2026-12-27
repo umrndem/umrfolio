@@ -70,7 +70,14 @@ export default async function WorkPage({ params }: WorkPageProps) {
           </nav>
           <div className="case-study__title">
             <h1>{project.title}</h1>
-            <p>{project.summary}</p>
+            <p>
+              {project.summary}
+              {project.demoUrl ? (
+                <a className="text-link" href={project.demoUrl}>
+                  View demo <LinkArrow />
+                </a>
+              ) : null}
+            </p>
           </div>
           <ProjectArtwork slug={project.slug} />
 

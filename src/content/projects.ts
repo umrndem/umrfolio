@@ -144,6 +144,48 @@ export const allProjects: readonly Project[] = [
     ],
   },
   {
+    slug: "xm6bar",
+    title: "XM6 Bar",
+    eyebrow: "macOS · Bluetooth",
+    summary:
+      "A Mac menu bar app for Sony WH-1000XM6 headphones with live ten-band EQ, noise cancellation controls, and logs for battery and wear sensor readings.",
+    context: "Independent open-source project",
+    period: "December 2026",
+    stage: "GitHub releases · Homebrew tap",
+    display: "featured",
+    visibility: "public",
+    range: ["systems programming", "product", "people"],
+    technologies: ["Objective-C", "AppKit", "IOBluetooth"],
+    proof:
+      "My headphones were lying on my desk, but the music kept playing. I built a Terminal tool to check the wear sensor. It still said “Worn.”",
+    limitation:
+      "I report the headset’s readings and cannot correct false detections. An interrupted preview can leave changes on the device. I make no claims about Sony endorsement, adoption, or test coverage across firmware versions.",
+    repositoryUrl: "https://github.com/umrndem/XM6Bar",
+    demoUrl: "https://github.com/umrndem/XM6Bar#demo",
+    sections: [
+      {
+        title: "From Terminal to the menu bar",
+        body:
+          "I added timestamps to see how long the headphones took to notice I’d taken them off. Then I moved the readout into the Mac menu bar. Clicking the timer opens a log of recent changes, so I can check what happened after the fact.",
+      },
+      {
+        title: "Waiting for the headphones",
+        body:
+          "The headphones can acknowledge a Bluetooth command before the setting changes. I use IOBluetooth to read the settings over an RFCOMM connection. The app waits for the headphones to report the new value before it confirms an edit.",
+      },
+      {
+        title: "Trying a new sound",
+        body:
+          "I wanted to hear each adjustment as I dragged a slider and still be able to go back. I kept the original EQ curve separate from the preview. The editor enables Apply when the preset and all ten bands on the headphones match the edit.",
+      },
+      {
+        title: "When Bluetooth drops",
+        body:
+          "If Bluetooth drops mid-edit, the preview can stay on the headphones. I added a way to restore the previous custom curve after reconnecting. Each connection gets a new session so the app can ignore old replies and queued edits. Offline tests simulate those interruptions.",
+      },
+    ],
+  },
+  {
     slug: "snakinesis",
     title: "Snakinesis",
     eyebrow: "Computer vision",

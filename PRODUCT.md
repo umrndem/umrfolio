@@ -16,7 +16,7 @@ People exploring Umar’s work and software/data opportunities. Their precise ro
 
 ## Capabilities and Constraints
 
-Repository-verified: Next.js App Router, typed local content, seven public project case studies, open-source and acknowledgements pages, theme selection, public portrait, and contact form. Preserve all existing content, routes, project ordering, external links, privacy filters, and AI-assistance disclosure. No new backend, CMS, dependencies, private assets, or professional claims are required.
+The repository includes Next.js App Router, typed local content, eight public project case studies, open-source and acknowledgements pages, theme selection, public portrait, and contact form. Preserve all existing content, routes, project ordering, external links, privacy filters, and AI-assistance disclosure. No new backend, CMS, dependencies, private assets, or professional claims are required.
 
 ## Brand Commitments
 

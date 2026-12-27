@@ -40,6 +40,7 @@ screens, live records, sample metrics or claims of performance.
 | `ets-website` | Publishing a page to the web | `Publishing.tsx` |
 | `sentinel` | A locked folder for controlled access | `Publishing.tsx` |
 | `dua-ac` | An open book with bilingual lettering | `Publishing.tsx` |
+| `xm6bar` | Over-ear headphones and ten equalizer bars | `Audio.tsx` |
 | `snakinesis` | Head tracking and a pixel snake | `Simulations.tsx` |
 | `rideflow` | A cab following a route across a street map | `Simulations.tsx` |
 | `datapulse` | An analytical chart with a dashed forecast | `Analytics.tsx` |
@@ -57,8 +58,8 @@ link, and both themes. Keep gallery assets subject to the separate
 ## Technology badges
 
 The [local asset credits](../public/icons/technologies/notices.txt) cover the
-Prophet and Pillow marks and the Tabler icons used for POSIX IPC and pthreads.
-The latter depict communication and parallel paths. Keep the technology names
+Prophet and Pillow marks and the Tabler icons used for POSIX IPC, pthreads,
+Objective-C, AppKit and IOBluetooth. Keep the technology names
 visible beside or below them. The homepage filters each stack using
 `homepageTechnologies` and aligns the groups in one row. The case study
 retains the full stack, with separate headings for services and integrations.

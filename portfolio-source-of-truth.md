@@ -4,7 +4,7 @@ Canonical human-provided identity and project facts for Muhammad Umar Nadeem’s
 portfolio. Live content in `src/content/` must stay within these boundaries.
 Do not invent missing details. Prefer recording uncertainty over assumption.
 
-**Last updated:** 14 December 2026
+**Last updated:** 27 December 2026
 
 ## Evidence labels
 
@@ -110,6 +110,15 @@ Unresolved: contribution split, exact project start/end dates, enrollment, sales
 and educational outcomes. No private source, records, or repository URL approved
 for publication. Public narrative stays at feature level.
 
+### XM6 Bar — public macOS project
+
+| Category | Items | Evidence |
+|---|---|---|
+| Inclusion | Umar requested the project and its placement in Selected work | user-verified (27 December 2026) |
+| Public repository | [XM6 Bar](https://github.com/umrndem/XM6Bar), including a demo with sample readings | repository-verified |
+| Scope | Objective-C and AppKit menu bar app using IOBluetooth over RFCOMM for Sony WH-1000XM6 controls, wear and battery logs, and live ten-band EQ previews | repository-verified |
+| Publication | December 2026 GitHub releases and a Homebrew tap | repository-verified |
+
 ### DataPulse — public supporting project
 
 | Category | Items | Evidence |
@@ -192,14 +201,16 @@ Published Selected Work order (also recorded in `docs/project-selection.md`):
 1. ETS Website
 2. Sentinel
 3. Dua Education
-4. Snakinesis
-5. RideFlow
-6. DataPulse
-7. Financial Tick Data Pipeline
+4. XM6 Bar
+5. Snakinesis
+6. RideFlow
+7. DataPulse
+8. Financial Tick Data Pipeline
 
-RideFlow sits after Snakinesis because Snakinesis is the stronger public
-demonstration; RideFlow continues the public web/database/deployment thread
-before analytics and systems notes.
+XM6 Bar leads the projects with public source. Its position is an editorial
+choice based on the public release, native interface and Bluetooth integration.
+Snakinesis follows with a second example of hardware interaction before
+RideFlow, DataPulse and the systems pipeline.
 
 ## Related documents
 

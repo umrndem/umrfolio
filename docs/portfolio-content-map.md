@@ -8,7 +8,7 @@ modules. For editing steps, use `docs/content-management.md`.
 | Introduction | `src/content/home.ts` + `src/content/profile.ts` | Name, location, degree direction, C++ foundation, and transparent AI-assisted practice are approved/evidence-backed | Final voice review |
 | Current experience | `src/content/home.ts` | User-verified full-time Data Science student and Software Development Apprentice at Eastern Testing Services, following a completed IT internship | Keep responsibilities qualitative and bounded |
 | Technical range | `src/content/projects.ts` | Exact coverage by topic, from systems programming to data and people | Visitor comprehension review |
-| Selected work | `src/content/projects.ts` | Order: ETS Website, Sentinel, Dua Education, Snakinesis, RideFlow, DataPulse, Financial Tick Data Pipeline | Final lead choice; approved media |
+| Selected work | `src/content/projects.ts` | ETS Website, Sentinel, Dua Education, XM6 Bar, Snakinesis, RideFlow, DataPulse, Financial Tick Data Pipeline | Approved media |
 | Project-card surfaces | Semantic tokens in `src/app/globals.css` | Neutral reading surfaces and slug-specific drawings in both themes | Recheck contrast when tokens change |
 | Core / deployment / integration tags | `technologies`, `deployment`, `integrations` on each project | Core stack remains primary; managed services and Turnstile are user-verified where listed | Live URL publication decisions |
 | Case studies | Each project’s `sections` + optional `infrastructureNote` | Proof and limitation are both required; private work is sanitized | Contribution splits and public-safe artifacts |

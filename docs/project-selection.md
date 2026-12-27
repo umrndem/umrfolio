@@ -7,31 +7,27 @@ Published Selected Work order in `src/content/projects.ts`:
 1. **ETS Website** — lead professional product/CMS case study.
 2. **Sentinel** — lead professional domain/authorization case study.
 3. **Dua Education** — user-approved live multilingual education website.
-4. **Snakinesis** — strongest public demonstration (computer vision / HCI), with
-   versioned releases and tests.
-5. **RideFlow** — public relational / deployed web backend after the strongest
-   public interactive project.
-6. **DataPulse** — degree-aligned analytics and forecasting workflow.
-7. **Financial Tick Data Pipeline** — compact systems/concurrency closing note.
+4. **XM6 Bar** — a released macOS utility that connects a native interface to
+   headphone controls over Bluetooth.
+5. **Snakinesis** — webcam gesture control, tagged releases and tests.
+6. **RideFlow** — relational modelling and a multi-role web application.
+7. **DataPulse** — analytics and forecasting.
+8. **Financial Tick Data Pipeline** — process coordination and concurrency.
 
-### Why RideFlow follows Snakinesis
+### Why XM6 Bar leads the projects with public source
 
-RideFlow is not left at the end merely because it was added later, and it is not
-placed ahead of Snakinesis. Placement follows portfolio narrative and evidence:
+ETS Website and Sentinel lead with professional work. Umar requested that
+Dua Education follow Sentinel directly on 10 November 2026. XM6 Bar earns
+the next spot because a visitor can follow a specific problem from a sensor
+reading to a released app. The public code and tests show how the app checks
+a setting on the headphones and handles an interrupted edit. A linked demo
+lets readers see the interaction without the hardware.
 
-- ETS and Sentinel stay first as professional internship work.
-- Dua Education follows Sentinel at Umar’s explicit request (10 November 2026).
-- Snakinesis follows the websites with distinct interaction work and strong
-  public evidence (releases, tests, clearer interactive story).
-- RideFlow follows as the public Express / MySQL / Railway story—continuing the
-  web and database thread after the CV turn, without overtaking Snakinesis on
-  evidence quality. Contribution split and live demo status remain unresolved.
-- DataPulse then carries the analytics / forecasting arc.
-- The financial pipeline closes as systems depth rather than a visual flagship.
+Snakinesis follows with a second example of designing around noisy hardware
+input. RideFlow then returns to databases before DataPulse and the systems
+pipeline. See the [project evidence notes](project-evidence-notes.md).
 
-Project panels use neutral surfaces in both themes. Narrative order and
-featured/supporting status do not assign colors; no surface scale needs updating
-when the published count changes. See `docs/design-system.md`.
+Project colors follow slugs. See the [design system](design-system.md).
 
 ## Flagship case studies
 
@@ -39,13 +35,15 @@ when the published count changes. See `docs/design-system.md`.
 
 2. **Sentinel — conditional technical flagship.** It is the strongest evidence of domain modelling, authorization, transactional workflow, and security-conscious backend work, with the same managed-platform set as ETS. Its weakness is confidentiality and the lack of independently verified production outcomes. Present only as a sanitized private-work case study with approved abstractions.
 
-3. **DataPulse — data-science supporting project.** It aligns with the academic context and covers ingestion through dashboard and forecasting. Streamlit Community Cloud and Supabase deployment are user-verified; forecast evaluation, role enforcement, and current live availability remain open.
+3. **XM6 Bar** is the featured open-source project. The [source and demo](https://github.com/umrndem/XM6Bar#demo) show the AppKit panel, wear log and EQ editor. Keep product photos on the originating site.
 
-## Featured / supporting projects
+## Supporting projects
 
-- **Snakinesis:** best public interactive demonstration; it adds computer vision and human-computer interaction distinct from web work. Homepage position 4.
-- **RideFlow:** public database/domain example with Railway + Aiven MySQL deployment (user-verified). Homepage position 5. Contribution division and current live demo status remain unresolved.
-- **Financial Tick Data Pipeline:** concise systems/concurrency evidence; include as a technical note rather than a large visual case study. Homepage position 7.
+- **Dua Education** shows multilingual navigation and publishing.
+- **Snakinesis** shows calibrated computer vision and hands-free interaction.
+- **RideFlow** demonstrates Express and MySQL. Its hosted demo is offline.
+- **DataPulse** covers ingestion, dashboards and forecasting. Forecast evaluation, role enforcement and current live availability remain open.
+- **Financial Tick Data Pipeline** demonstrates IPC and worker coordination.
 
 ## Academic work
 
@@ -57,8 +55,4 @@ Sentinel and ETS may be discussed only with permission and redaction. The Matoot
 
 ## Exclude
 
-Do not include the Matootoo project as a normal public project. Do not include all seven repositories simply to increase count. Do not show metrics, “live users,” production scale, AI expertise, or business impact until verified. Do not inflate managed-platform deployment into DevOps / SRE / cloud-architect claims.
-
-## Portfolio set recommendation
-
-The strongest distinct set is: ETS and Sentinel (approved private professional case studies), Dua Education, Snakinesis, RideFlow, DataPulse, and the compact systems pipeline—in that homepage order. This demonstrates web architecture, managed-platform deployment practice, interaction engineering, relational systems, data work, and systems breadth without inventing production outcomes.
+Do not include the Matootoo project as a normal public project. Add projects when they demonstrate distinct work. Do not show metrics, “live users,” production scale, AI expertise, or business impact until verified. Do not inflate managed-platform deployment into DevOps / SRE / cloud-architect claims.

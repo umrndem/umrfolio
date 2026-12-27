@@ -1,4 +1,5 @@
 import { Forecast, TickStream } from "./artwork/Analytics";
+import { Headphones } from "./artwork/Audio";
 import { Publishing, Records, Education } from "./artwork/Publishing";
 import { HeadControl, Journey } from "./artwork/Simulations";
 import { ink } from "./artwork/inks";
@@ -7,6 +8,7 @@ const covers: Record<string, () => React.ReactNode> = {
   "ets-website": Publishing,
   sentinel: Records,
   "dua-ac": Education,
+  xm6bar: Headphones,
   snakinesis: HeadControl,
   rideflow: Journey,
   datapulse: Forecast,

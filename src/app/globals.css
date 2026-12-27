@@ -67,7 +67,7 @@
   --color-print-rose: #fc9ccb;
   --color-print-gold: #ffca22;
   --color-print-sky: #9cbfff;
-  --color-print-aqua: #85e5df;
+  --color-print-gray: #d4d4d4;
   --color-print-blue: #2044f2;
   --color-rose-link: #a12158;
   --color-gold-link: #875000;
@@ -1934,7 +1934,7 @@ svg {
 }
 
 [data-project="xm6bar"] {
-  --print-paper: var(--color-print-aqua);
+  --print-paper: var(--color-print-gray);
   --print-ink: #050505;
   --print-accent: #ff4b28;
   --print-light: #fcfcfc;

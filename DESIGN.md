@@ -39,7 +39,7 @@ colors:
   rose: "#fc9ccb"
   gold: "#ffca22"
   sky: "#9cbfff"
-  aqua: "#85e5df"
+  gray: "#d4d4d4"
   blue: "#2044f2"
 typography:
   display:

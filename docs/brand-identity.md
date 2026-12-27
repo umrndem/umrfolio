@@ -42,7 +42,7 @@ palette against paper or charcoal.
 | Display red / progress | `#d91811` | `#ff3527` |
 
 The shared illustration palette includes lilac `#c3adff`, lime `#ccff49`,
-rose `#fc9ccb`, gold `#ffca22`, sky `#9cbfff`, aqua `#85e5df` and blue `#2044f2`. Use the
+rose `#fc9ccb`, gold `#ffca22`, sky `#9cbfff`, gray `#d4d4d4` and blue `#2044f2`. Use the
 paired link tokens for small text. Dock hovers follow the section colors.
 
 The deeper maroon token (`#701823`) remains available to existing secondary

@@ -40,7 +40,7 @@ screens, live records, sample metrics or claims of performance.
 | `ets-website` | Publishing a page to the web | `Publishing.tsx` |
 | `sentinel` | A locked folder for controlled access | `Publishing.tsx` |
 | `dua-ac` | An open book with bilingual lettering | `Publishing.tsx` |
-| `xm6bar` | Over-ear headphones and ten equalizer bars | `Audio.tsx` |
+| `xm6bar` | Sony WH-1000XM6 in three-quarter view with folding hinges and ten equalizer bars | `Audio.tsx` |
 | `snakinesis` | Head tracking and a pixel snake | `Simulations.tsx` |
 | `rideflow` | A cab following a route across a street map | `Simulations.tsx` |
 | `datapulse` | An analytical chart with a dashed forecast | `Analytics.tsx` |

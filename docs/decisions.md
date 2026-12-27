@@ -265,3 +265,16 @@ the client. Each count comes from exact topic membership. The process ring
 uses ordinary fragment links and the shared reading-position hook. All steps
 remain readable on a single page, including the connected mobile layout.
 The contact form retains shared validation and server-side delivery.
+
+## 018 — Serve readable pages without JavaScript
+
+**Status** Implemented on 27 December 2026
+
+The root loading boundary put a placeholder and a hidden copy of each page
+in the generated HTML. Visitors with scripting disabled never reached the
+page. Keep the main content in the initial document. The public build check
+rejects duplicate main landmarks and the hidden segment seen in that output.
+
+Use native links, project disclosures and direct email as the baseline.
+JavaScript adds filtering, moving previews, theme controls and verified form
+delivery. The direct email link remains available without the form.

@@ -16,8 +16,8 @@ export const homeContent = {
   },
   range: {
     title: "From C++ systems to web applications.",
-    description:
-      "Large dots show the areas each project covers. Select a column to highlight matching projects.",
+    description: "Large dots show the areas each project covers.",
+    filterHint: "Select a column to highlight matching projects.",
   },
   work: {
     title: "Selected work",

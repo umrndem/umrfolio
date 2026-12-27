@@ -191,7 +191,9 @@ npm run check
 It runs lint, type checking, tests, the build and `npm run validate:public-build`
 in order. The last step checks generated browser chunks and static responses for
 complete project review notes. It also compares built case-study pages to the
-publication-safe list. The script reads the local Next build only. Run it again
+publication-safe list and checks for duplicate or hidden main content from a
+streamed loading fallback. Test the built pages in a browser with scripting
+disabled as well. The script reads the local Next build only. Run it again
 after building if you change a server or client component boundary. A text check
 cannot detect paraphrases or replace review of the publication rules.
 

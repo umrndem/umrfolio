@@ -32,6 +32,7 @@ export function RangeMatrix({ topics, rows }: RangeMatrixProps) {
           </th>
           {topics.map((point) => (
             <th scope="col" key={point}>
+              <noscript><span>{point}</span></noscript>
               <button
                 type="button"
                 aria-pressed={selected === point}

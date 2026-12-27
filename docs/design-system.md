@@ -95,10 +95,15 @@ icons, a moving highlight and a check on the saved choice.
   focus. Touch layouts through 1100px link the entire row to the case study.
   Keep all project titles, drawings and links visible without a first tap to
   reveal an action. Back should restore the reader’s position.
-- With motion enabled, `::details-content` animates a single grid row for
-  440ms in both directions. Keep the contents measurable through closing
-  and exclude the list from scroll anchoring so the summary stays in place.
+- With motion enabled, `::details-content` animates a single grid row in both
+  directions. Individual cards take 440ms. More projects rolls all three
+  rows together over 480ms in sync with its chevron. Keep the contents
+  measurable through closing and the summary in place. Test reversing
+  mid-roll and tabbing past a closed group with an expanded card inside.
   Reduced motion uses the native disclosure without a transition.
+- With scripting disabled, show inline artwork, the full table with static
+  column labels, the connected process steps and the direct email link.
+  The theme menu, filters, copy control and verified form require scripts.
 - The range table links each project to its case study. Select a column
   header to highlight and count exact matches. Select it again to reset.
   Individual diagrams connect adjacent covered

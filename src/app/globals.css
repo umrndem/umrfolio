@@ -1646,7 +1646,7 @@ svg {
     padding-bottom: 0.75rem;
   }
 
-  .range-table thead button span {
+  .range-table thead :is(button, noscript) span {
     display: inline-block;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
@@ -2151,7 +2151,8 @@ svg {
   @supports selector(details::details-content) {
     /* Keep the content measurable until the row has folded shut. WebKit
        can discard its intrinsic height as soon as the open attribute goes. */
-    .project-card::details-content {
+    .project-card::details-content,
+    .project-more::details-content {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: minmax(0, 0fr);
@@ -2163,12 +2164,28 @@ svg {
         visibility 440ms linear;
     }
 
-    .project-card[open]::details-content {
-      grid-template-rows: minmax(0, 1fr);
-      visibility: visible;
+    .project-more::details-content {
+      /* Clip the roll vertically while leaving room for row focus outlines. */
+      overflow: visible clip;
+      transition:
+        grid-template-rows var(--roll-duration) var(--roll-ease),
+        visibility var(--roll-duration) linear;
     }
 
-    .project-card__detail {
+    .project-card[open]::details-content,
+    .project-more[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      visibility: inherit;
+      /* An open card must inherit the group's hidden state without a second delay. */
+      transition-property: grid-template-rows;
+    }
+
+    .project-more:not([open]) .project-more__rows {
+      interactivity: inert;
+    }
+
+    .project-card__detail,
+    .project-more__rows {
       align-self: start;
     }
   }
@@ -2271,6 +2288,11 @@ svg {
   border-bottom: 1px solid var(--color-border);
 }
 
+.project-more {
+  --roll-duration: 480ms;
+  --roll-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .project-more > summary {
   display: flex;
   align-items: center;
@@ -2299,7 +2321,7 @@ svg {
 
 @media (prefers-reduced-motion: no-preference) {
   .project-more > summary svg {
-    transition: transform 240ms var(--ease-out);
+    transition: transform var(--roll-duration) var(--roll-ease);
   }
 }
 
@@ -2423,7 +2445,7 @@ svg {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 960px), (scripting: none) {
   .project-index {
     display: block;
   }
@@ -3129,7 +3151,7 @@ svg {
   }
 }
 
-@media (max-height: 550px), (max-width: 900px) and (max-height: 649px) {
+@media (max-height: 550px), (max-width: 900px) and (max-height: 649px), (scripting: none) {
   .approach-section {
     display: block;
     padding: 2.5rem var(--reading-edge);
@@ -3201,6 +3223,13 @@ svg {
 
   .process-copy li:last-child {
     padding-bottom: 0;
+  }
+}
+
+@media (scripting: none) and (min-width: 901px) and (orientation: landscape) {
+  .approach-section {
+    display: grid;
+    padding-block: var(--section-space-tight);
   }
 }
 
@@ -5631,5 +5660,36 @@ textarea {
 
   .about-section {
     border-top: 0;
+  }
+}
+
+/* Native links, disclosures and direct email work without client scripts. */
+@media (scripting: none) {
+  .theme-toggle,
+  .site-header__identity time,
+  .range-section__hint,
+  .range-table thead button,
+  .oss__filter,
+  .contact-form,
+  .site-footer__copy {
+    display: none;
+  }
+
+  .range-table thead noscript {
+    display: block;
+    padding-bottom: 1rem;
+  }
+
+  .site-footer__lead {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__lead h2 {
+    grid-column: 1;
+  }
+
+  .site-footer__envelope {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 }

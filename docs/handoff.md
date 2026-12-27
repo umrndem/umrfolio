@@ -14,6 +14,10 @@ or remote content service.
 
 ## Selected work — 27 December 2026
 
+- Check direct navigation with JavaScript disabled. The homepage, all case
+  studies, Open source and Acknowledgements must display immediately.
+  Verify direct email and both directions of the More projects disclosure.
+  See [decision 018](decisions.md).
 - The homepage shows five projects first. More projects reveals RideFlow,
   DataPulse and Financial Tick Data Pipeline. All eight remain in the
   technical range, case study navigation and sitemap.

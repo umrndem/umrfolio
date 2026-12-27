@@ -132,7 +132,7 @@ export function ProjectIndex({ children, additional, previews }: ProjectIndexPro
                 <path d="m5 9 7 7 7-7" stroke="currentColor" strokeWidth="2" />
               </svg>
             </summary>
-            {additional}
+            <div className="project-more__rows">{additional}</div>
           </details>
         )}
       </div>

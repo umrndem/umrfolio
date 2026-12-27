@@ -300,6 +300,7 @@ export function ContactForm() {
   return (
     <form
       className="contact-form"
+      method="post"
       data-state={status.state}
       aria-busy={busy}
       onSubmit={handleSubmit}

@@ -52,7 +52,6 @@ framework files are intentionally not documented line by line.
 | `src/app/robots.ts` | `/robots.txt` | Crawler policy or sitemap location changes | Do not treat robots as access control |
 | `src/app/icon.svg` | Browser favicon | Identity mark changes | This is an App Router metadata asset, not a `public/icons/` file |
 | `src/app/error.tsx` | Runtime error fallback | Recovery interaction changes | Never reveal stack traces or private details |
-| `src/app/loading.tsx` | Route loading fallback | Loading language changes | Keep content available under reduced motion |
 | `src/app/not-found.tsx` | Unknown/hidden route response | 404 behavior changes | Do not reveal whether a confidential slug exists |
 | `src/app/globals.css` | All tokens, layout, components, responsive rules, motion | Any visual-system change | Use semantic variables; test both themes and responsive widths |
 

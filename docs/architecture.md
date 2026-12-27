@@ -86,8 +86,12 @@ RootLayout
 ├── /icon.svg                      App Router favicon
 ├── /sitemap.xml                   generated from published projects
 ├── /robots.txt                    generated crawler policy
-└── framework status routes        loading, error, not-found
+└── framework status routes        error, not-found
 ```
+
+Each public page sends its main content in the initial HTML. The root layout
+has no loading boundary. That boundary previously left the page hidden until
+a client script replaced the loading message. See [decision 018](decisions.md).
 
 `generateStaticParams()` in `src/app/work/[slug]/page.tsx` reads the filtered
 `projects` export. A project with `display: "hidden"` or

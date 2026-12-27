@@ -19,6 +19,13 @@ for (const { root, pattern } of files) {
   for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !pattern.test(entry.name)) continue;
     const contents = readFileSync(join(entry.parentPath, entry.name), "utf8");
+    if (entry.name.endsWith(".html") && entry.name !== "_global-error.html") {
+      // A streamed fallback can leave the real main in a hidden segment until JS runs.
+      const mains = contents.match(/<main\b[^>]*\bid="main-content"/g);
+      if (mains?.length !== 1 || /<div hidden[^>]*>\s*<main\b/.test(contents)) {
+        throw new Error(`${entry.name} must serve one visible main without JavaScript.`);
+      }
+    }
     if (notes.some((note) => contents.includes(note))) {
       throw new Error(
         "A project review note reached public output. Check client imports and props.",

@@ -7,7 +7,10 @@ export function ProjectRange() {
     <section className="range-section" aria-labelledby="range-title">
       <div className="range-section__intro">
         <h2 id="range-title">{homeContent.range.title}</h2>
-        <p>{homeContent.range.description}</p>
+        <p>
+          {homeContent.range.description}{" "}
+          <span className="range-section__hint">{homeContent.range.filterHint}</span>
+        </p>
       </div>
       <RangeMatrix
         topics={rangePoints}
